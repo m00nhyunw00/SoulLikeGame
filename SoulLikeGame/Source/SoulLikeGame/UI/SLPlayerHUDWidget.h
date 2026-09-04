@@ -3,17 +3,20 @@
 #include "CoreMinimal.h"
 #include "SLDefine.h"
 #include "Blueprint/UserWidget.h"
+// Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLPlayerHUDWidget.generated.h"
 
-/**
- * 
- */
+// 헤더 의존성을 줄이기 위한 전방 선언
+class USLStatBarWidget;
+
+/** 캐릭터 Attribute 변화를 화면에 반영하는 플레이어 HUD */
 UCLASS()
 class SOULLIKEGAME_API USLPlayerHUDWidget : public UUserWidget
 {
 	GENERATED_BODY()
 	
 protected:
+	// 동일한 이름의 WBP 자식 위젯과 자동 바인딩
 	UPROPERTY(meta = (BindWidget), BlueprintReadWrite)
 	USLStatBarWidget* StaminaBarWidget;
 	
@@ -21,8 +24,9 @@ public:
 	USLPlayerHUDWidget(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 
 public:
-		virtual void NativeConstruct() override;
+	virtual void NativeConstruct() override;
 	
 protected:
+	// Attribute 타입에 맞는 HUD 요소 갱신
 	void OnAttributeChanged(ESLAttributeType AttributeType, float InValue);
 };

@@ -2,11 +2,15 @@
 
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "Blueprint/UserWidget.h"
 #include "Camera/CameraComponent.h"
 #include "Components/SLAttributeComponent.h"
+#include "Components/SLStateComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/InputSettings.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "UI/SLPlayerHUDWidget.h"
+#include "SLGameplayTags.h"
 
 ASLCharacter::ASLCharacter()
 {
@@ -37,11 +41,25 @@ ASLCharacter::ASLCharacter()
 
 	// 스태미나 관리 컴포넌트 생성
 	AttributeComponent = CreateDefaultSubobject<USLAttributeComponent>(TEXT("Attribute"));
+
+	// 상태와 이동 입력 관리 컴포넌트 생성
+	StateComponent = CreateDefaultSubobject<USLStateComponent>(TEXT("State"));
 }
 
 void ASLCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// 지정된 HUD 클래스로 위젯 인스턴스 생성
+	if (PlayerHUDWidgetClass)
+	{
+		PlayerHUDWidget = CreateWidget<USLPlayerHUDWidget>(GetWorld(), PlayerHUDWidgetClass);
+		if (PlayerHUDWidget)
+		{
+			// 생성된 HUD를 플레이어 화면에 표시
+			PlayerHUDWidget->AddToViewport();
+		}
+	}
 }
 
 void ASLCharacter::Tick(float DeltaTime)
@@ -50,8 +68,8 @@ void ASLCharacter::Tick(float DeltaTime)
 
 	// 스태미나와 현재 이동 속도 확인용 화면 디버그 출력
 	// 서로 다른 Key(0, 2)로 두 메시지를 동시에 유지
-	GEngine->AddOnScreenDebugMessage(0, 1.5f, FColor::Cyan, FString::Printf(TEXT("Stamina : %f"), AttributeComponent->GetBaseStamina()));
-	GEngine->AddOnScreenDebugMessage(2, 1.5f, FColor::Cyan, FString::Printf(TEXT("MaxWalkSpeed : %f"), GetCharacterMovement()->MaxWalkSpeed));
+	// GEngine->AddOnScreenDebugMessage(0, 1.5f, FColor::Cyan, FString::Printf(TEXT("Stamina : %f"), AttributeComponent->GetBaseStamina()));
+	// GEngine->AddOnScreenDebugMessage(2, 1.5f, FColor::Cyan, FString::Printf(TEXT("MaxWalkSpeed : %f"), GetCharacterMovement()->MaxWalkSpeed));
 }
 
 void ASLCharacter::NotifyControllerChanged()
@@ -78,9 +96,12 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ThisClass::Move);
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &ThisClass::Look);
 
-		// 입력 유지 중 질주, 입력 해제 시 일반 속도 복원
-		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Triggered, this, &ThisClass::Sprinting);
-		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Completed, this, &ThisClass::StopSprint);
+		// Hold 트리거 성립 시 질주, 입력 해제 시 질주 종료
+		EnhancedInputComponent->BindAction(SprintRollingAction, ETriggerEvent::Triggered, this, &ThisClass::Sprinting);
+		EnhancedInputComponent->BindAction(SprintRollingAction, ETriggerEvent::Completed, this, &ThisClass::StopSprint);
+
+		// Hold 성립 전 입력이 끝나면 짧은 입력으로 판단해 구르기
+		EnhancedInputComponent->BindAction(SprintRollingAction, ETriggerEvent::Canceled, this, &ThisClass::Rolling);
 	}
 }
 
@@ -96,6 +117,14 @@ bool ASLCharacter::IsMoving() const
 
 void ASLCharacter::Move(const FInputActionValue& Values)
 {
+	check(StateComponent);
+
+	// 구르기 등 이동이 잠긴 상태에서는 입력 무시
+	if (StateComponent->MovementInputEnabled() == false)
+	{
+		return;
+	}
+
 	FVector2D MovementVector = Values.Get<FVector2D>();
 
 	if (Controller != nullptr)
@@ -150,4 +179,33 @@ void ASLCharacter::StopSprint()
 
 	// 질주 종료 후 지연 회복 요청
 	AttributeComponent->ToggleStaminaRegeneration(true);
+}
+
+void ASLCharacter::Rolling()
+{
+	// 구르기에 필요한 컴포넌트가 항상 존재하는지 검증
+	check(AttributeComponent);
+	check(StateComponent);
+
+	// 필요한 스태미나를 보유한 경우에만 구르기 시작
+	if (AttributeComponent->CheckHasEnoughStamina(15.f))
+	{
+		// 구르기 처리 중 스태미나 회복 중단
+		AttributeComponent->ToggleStaminaRegeneration(false);
+
+		// 몽타주가 끝날 때까지 일반 이동 입력 차단
+		StateComponent->ToggleMovementInput(false);
+
+		// 구르기 비용 차감
+		AttributeComponent->DecreaseStamina(15.f);
+
+		// 구르기 애니메이션 재생
+		PlayAnimMontage(RollingMontage);
+
+		// 다른 시스템에서 확인할 수 있도록 구르기 상태 기록
+		StateComponent->SetState(SLGameplayTags::Character_State_Rolling);
+
+		// 구르기 처리 후 지연된 스태미나 회복 요청
+		AttributeComponent->ToggleStaminaRegeneration(true);
+	}
 }

@@ -6,6 +6,8 @@
 #include "SLCharacter.generated.h"
 
 // 헤더 의존성을 줄이기 위한 전방 선언
+class USLStateComponent;
+class USLPlayerHUDWidget;
 struct FInputActionValue;
 class UInputAction;
 class UInputMappingContext;
@@ -37,14 +39,27 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* LookAction;
 
-	// 질주 시작과 종료를 감지할 Input Action
+	// 길게 누르면 질주, 짧게 누르면 구르기를 처리할 Input Action
 	UPROPERTY(EditAnywhere, Category = "Input")
-	UInputAction* SprintAction;
+	UInputAction* SprintRollingAction;
 
 private:
 	// 스태미나 수치와 소비를 관리하는 ActorComponent
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	USLAttributeComponent* AttributeComponent;
+
+	// 캐릭터 상태와 이동 입력 허용 여부를 관리
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	USLStateComponent* StateComponent;
+
+protected:
+	// BeginPlay에서 생성할 플레이어 HUD 위젯 클래스
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UUserWidget> PlayerHUDWidgetClass;
+
+	// 생성된 HUD 인스턴스의 가비지 컬렉션 추적
+	UPROPERTY()
+	USLPlayerHUDWidget* PlayerHUDWidget;
 
 protected:
 	// CharacterMovement에 적용할 질주 속도
@@ -54,6 +69,11 @@ protected:
 	// 질주 종료 시 복원할 일반 속도
 	UPROPERTY(EditAnywhere, Category = "Sprinting")
 	float NormalSpeed = 500.f;
+
+protected:
+	// 구르기 동작에 사용할 애니메이션 몽타주
+	UPROPERTY(EditAnywhere, Category = "Montage")
+	UAnimMontage* RollingMontage;
 	
 public:
 	ASLCharacter();
@@ -69,6 +89,10 @@ public:
 
 	// Input Action과 C++ 처리 함수 바인딩
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+public:
+	// AnimInstance 등 외부 객체에서 상태 컴포넌트 조회
+	FORCEINLINE USLStateComponent* GetStateComponent() const { return StateComponent; }
 
 protected:
 	// 속도와 가속도를 함께 확인한 실제 이동 여부
@@ -86,4 +110,7 @@ protected:
 
 	// 일반 이동 속도로 복원
 	void StopSprint();
+
+	// 스태미나를 소비하고 구르기 동작 시작
+	void Rolling();
 };

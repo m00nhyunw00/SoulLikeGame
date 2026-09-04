@@ -1,5 +1,7 @@
 #include "Animation/SLAnimInstance.h"
 
+#include "Character/SLCharacter.h"
+#include "Components/SLStateComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
@@ -44,4 +46,13 @@ void USLAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	
 	// CharacterMovement의 공중 상태
 	bIsFalling = MovementComponent->IsFalling();
+}
+
+void USLAnimInstance::AnimNotify_ResetMovementInput()
+{
+	// Notify를 재생한 캐릭터의 상태 컴포넌트에 복구 요청
+	if (ASLCharacter* LocalCharacter = Cast<ASLCharacter>(GetOwningActor()))
+	{
+		LocalCharacter->GetStateComponent()->ToggleMovementInput(true);
+	}
 }
