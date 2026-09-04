@@ -20,7 +20,7 @@
 | 주요 언어 | C++ / Unreal Blueprint |
 | IDE | JetBrains Rider 2026.2 |
 | AI 도구 | OpenAI Codex 및 Unreal/Rider MCP |
-| 현재 단계 | 기반 시스템 프로토타이핑 |
+| 현재 단계 | 스태미나·질주·구르기·상태/HUD 프로토타이핑 |
 
 ## 2. 프로젝트 목표
 
@@ -177,16 +177,16 @@
 
 ## 6. 조작안
 
-아래 키는 초기 기획안이며 구현 및 테스트 과정에서 변경될 수 있다.
+아래 표는 현재 `IMC_DefaultMappingContext`의 실제 매핑과 이후 조작 계획을 함께 나타낸다. 아직 연결되지 않은 게임패드 키는 기획안이며 구현 과정에서 변경될 수 있다.
 
 | 행동 | 키보드/마우스 | 게임패드 | 상태 |
 | --- | --- | --- | --- |
-| 이동 | W/A/S/D | 왼쪽 스틱 | 구현 |
-| 카메라 | 마우스 | 오른쪽 스틱 | 구현 |
-| 약공격 | 마우스 왼쪽 | RB | 예정 |
+| 이동 | W/A/S/D | 왼쪽 스틱(예정) | 키보드 구현, 게임패드 미연결 |
+| 카메라 | 마우스 | 오른쪽 스틱(예정) | 마우스 구현, 게임패드 미연결 |
+| 질주/구르기 | Space 길게/짧게 누르기 | B/Circle(예정) | 프로토타입 구현 |
+| 약공격 | Left Ctrl | RB(예정) | Input Action·매핑·몽타주 에셋 준비, 처리 로직 예정 |
 | 강공격 | Shift + 마우스 왼쪽 | RT | 검토 |
 | 방어/패링 | 마우스 오른쪽 | LT | 예정 |
-| 구르기 | Space | B/Circle | 예정 |
 | 타겟 고정 | 마우스 휠 클릭 | 오른쪽 스틱 클릭 | 예정 |
 | 상호작용 | E | X/Square | 예정 |
 | 포션 | R | D-Pad Down | 예정 |
@@ -216,17 +216,24 @@
 
 ```text
 SoulLikeGame/
-├─ Config/                       # 입력, 렌더링, 기본 맵과 게임 모드 설정
+├─ Config/                       # 입력, 렌더링, 기본 맵/게임 모드, Gameplay Tag 설정
 ├─ Content/
-│  ├─ Blueprints/                # 플레이어, 게임 모드, 컨트롤러, Animation BP
+│  ├─ _Game/
+│  │  ├─ Blueprints/             # 플레이어, 게임 모드, 컨트롤러, Animation BP
+│  │  ├─ Input/                  # Enhanced Input Action/Mapping Context
+│  │  ├─ Maps/DevMap.umap        # 기본 개발 맵
+│  │  └─ UI/                     # 플레이어 HUD와 공용 상태 바 위젯
+│  ├─ _Assets/Animations/        # 전투·구르기용 추가 애니메이션 에셋
 │  ├─ Characters/Mannequins/     # 캐릭터 메시와 애니메이션
-│  ├─ Input/                     # Enhanced Input Action/Mapping Context
-│  └─ Maps/DevMap.umap           # 기본 개발 맵
+│  └─ ThirdPerson/               # Unreal 기본 3인칭 템플릿 콘텐츠
 ├─ Source/SoulLikeGame/
 │  ├─ Animation/                 # 네이티브 AnimInstance
 │  ├─ Character/                 # 플레이어 Character
+│  ├─ Components/                # 스태미나와 행동 상태 컴포넌트
 │  ├─ GameModes/                 # GameMode 기반 클래스
-│  └─ Player/                    # PlayerController 기반 클래스
+│  ├─ Player/                    # PlayerController 기반 클래스
+│  ├─ UI/                        # HUD와 상태 바 네이티브 위젯
+│  └─ SLGameplayTags.*           # 네이티브 캐릭터 상태 태그
 └─ SoulLikeGame.uproject
 ```
 
@@ -234,13 +241,28 @@ SoulLikeGame/
 
 | 이름 | 역할 | 현재 상태 |
 | --- | --- | --- |
-| `ASLCharacter` | 카메라, Enhanced Input, 이동 및 시점 처리 | 구현 |
+| `ASLCharacter` | 카메라, Enhanced Input, 이동, 질주, 구르기 및 HUD 생성 | 프로토타입 구현 |
 | `USLAnimInstance` | 속도, 이동 여부, 낙하 여부를 Animation BP에 전달 | 구현 |
+| `USLAttributeComponent` | 스태미나 소비·지연 회복과 변경 이벤트 제공 | 프로토타입 구현 |
+| `USLStateComponent` | 현재 Gameplay Tag와 구르기 중 이동 입력 잠금 관리 | 프로토타입 구현 |
+| `SLGameplayTags` | `Character.State.Attacking`, `Character.State.Rolling` 네이티브 태그 선언 | 구현 (`Rolling` 사용 중) |
+| `USLPlayerHUDWidget` | Attribute 변경 이벤트를 받아 스태미나 HUD 갱신 | 프로토타입 구현 |
+| `USLStatBarWidget` | 정규화된 수치를 UMG ProgressBar에 표시 | 구현 |
 | `ASLPlayerController` | 플레이어 컨트롤러 확장 지점 | 골격 생성 |
 | `ASLGameModeBase` | 게임 규칙 확장 지점 | 골격 생성 |
-| `BP_Player` | C++ 캐릭터의 에셋 구성 | 구현 중 |
-| `ABP_Player` | Locomotion/Fall/Land 애니메이션 상태 머신 | 구현 중 |
+| `BP_Player` | C++ 캐릭터와 입력·구르기 몽타주·HUD 에셋 연결 | 프로토타입 구현 |
+| `ABP_Player` | Locomotion/Fall/Land 및 구르기 애니메이션 연결 | 프로토타입 구현 |
+| `WBP_PlayerHUD` / `WBP_StatBar` | 플레이어 스태미나 바 구성 | 프로토타입 구현 |
 | `DevMap` | 기능 개발 및 확인용 맵 | 사용 중 |
+
+### 현재 구현 범위와 확인 사항
+
+- `IA_Sprint_Rolling`의 Hold 트리거를 이용해 긴 입력은 질주, Hold 성립 전 끝난 짧은 입력은 구르기로 처리한다.
+- 질주는 이동 중이고 스태미나가 충분할 때만 활성화되며, 구르기는 스태미나 15를 소비하고 몽타주 재생 중 일반 이동 입력을 잠근다.
+- 구르기 종료 시 `AnimNotify_ResetMovementInput`이 이동 입력과 현재 상태를 복구한다. 따라서 몽타주의 해당 Notify 연결은 구르기 흐름의 필수 조건이다.
+- 현재 Attribute 구현과 HUD 표시는 스태미나만 지원한다. `Health` 열거 값은 확장 지점이며 체력 수치·체력 바 로직은 아직 없다.
+- 공격 Input Action과 콤보/몽타주 에셋은 존재하지만, `ASLCharacter`의 공격 입력 바인딩·콤보·충돌·피해 로직은 아직 구현되지 않았다. `Character.State.Attacking` 태그도 선언만 된 상태다.
+- 2026-09-04의 최신 에디터 로그에서 `DevMap` PIE가 반복 실행되었고 Blueprint 재컴파일 및 런타임 오류는 기록되지 않았다. 다만 기본 `ThirdPerson` 샘플 맵의 External Actor 중복 경고는 정리 대상으로 남아 있다.
 
 ## 9. 개발 환경
 
@@ -270,7 +292,8 @@ SoulLikeGame/
    - MSVC v143 x64/x86 build tools
    - Windows 11 SDK
 4. Git
-5. 그래픽 드라이버 최신 안정 버전
+5. Git LFS
+6. 그래픽 드라이버 최신 안정 버전
 
 ### 프로젝트 실행
 
@@ -278,10 +301,10 @@ SoulLikeGame/
 2. `SoulLikeGame.uproject`의 엔진 연결이 Unreal Engine 5.8인지 확인한다.
 3. `SoulLikeGame.uproject` 또는 `SoulLikeGame.slnx`를 Rider에서 연다.
 4. `Development Editor | Win64` 구성을 빌드한다.
-5. Unreal Editor에서 `/Game/Maps/DevMap`을 연다.
+5. Unreal Editor에서 `/Game/_Game/Maps/DevMap`을 연다.
 6. PIE(Play In Editor)를 실행해 입력과 애니메이션을 확인한다.
 
-빌드 산출물인 `Binaries`, `DerivedDataCache`, `Intermediate`, `Saved`는 삭제 후 재생성할 수 있다. 팀 또는 원격 저장소 운영 전에는 적절한 Unreal Engine용 `.gitignore` 정책을 확정해야 한다.
+빌드 산출물인 `Binaries`, `DerivedDataCache`, `Intermediate`, `Saved`는 `.gitignore`에서 제외되어 있으며 삭제 후 재생성할 수 있다. `*.uasset`과 `*.umap`은 Git LFS로 추적하므로 최초 복제 후 에셋이 내려받아지지 않았다면 `git lfs install`과 `git lfs pull`을 실행한다.
 
 ## 10. MCP 및 AI 활용 원칙
 
@@ -309,12 +332,12 @@ MCP는 개발 초반부터 남용하기 위해 설정하는 것이 아니라, �
 
 | 단계 | 주요 결과물 | 상태 |
 | --- | --- | --- |
-| 1. 프로젝트 기반 | 프로젝트/모듈, 개발 맵, GameMode, PlayerController | 진행 중 |
+| 1. 프로젝트 기반 | 프로젝트/모듈, 개발 맵, GameMode, PlayerController 기반 | 구현 |
 | 2. 입력과 이동 | Enhanced Input, 카메라 기준 이동 및 회전 | 구현 |
-| 3. 애니메이션 | Idle/Walk/Run, Fall/Land 상태 머신 | 진행 중 |
-| 4. 스태미나/상태 | 스태미나 컴포넌트, HUD, 행동 상태 관리, 구르기 | 예정 |
+| 3. 애니메이션 | Idle/Walk/Run, Fall/Land 상태 머신 | 기본 구현, 조정 중 |
+| 4. 스태미나/상태 | 스태미나 컴포넌트, 질주, 구르기, 이동 잠금, 스태미나 HUD | 프로토타입 구현 |
 | 5. 무기/상호작용 | 장비 탐색, 획득, 교체, 장착/해제 | 예정 |
-| 6. 전투 | 콤보, 충돌, 피해, Hit Reaction, 사망 | 예정 |
+| 6. 전투 | 콤보, 충돌, 피해, Hit Reaction, 사망 | 입력·애니메이션 에셋 준비, 로직 예정 |
 | 7. 적 AI | 인식, 추적, 공격 Behavior Tree | 예정 |
 | 8. 방어구/방패 | 파츠 장비, 방어, 패링, 가드 브레이크 | 예정 |
 | 9. 포션 | 회복 아이템, 사용 애니메이션, 수량 UI | 예정 |
@@ -355,6 +378,13 @@ MCP는 개발 초반부터 남용하기 위해 설정하는 것이 아니라, �
 | 상태 수 증가 | 불가능한 행동 조합과 상태 고착 | 전이 규칙 중앙화 및 디버그 표시 추가 |
 | AI 자동화 조기 의존 | 학습 효과 저하 | 초기 직접 구현, 설명 가능한 코드만 반영 |
 | 대용량 바이너리 에셋 | 저장소 용량과 충돌 증가 | Git LFS 및 에셋 소유/수정 규칙 검토 |
+| 외부 에셋의 라이선스 불명확 | 배포·포트폴리오 공개 제한 | 출처와 허용 범위를 기록하고 재배포 가능 여부 확인 |
+
+### 에셋 및 저작권 원칙
+
+- 외부 에셋은 사용 및 저장소 배포가 허용된 라이선스 범위에서만 사용하고 출처와 라이선스를 기록한다.
+- 상용 게임에서 추출한 모델, 텍스처, 애니메이션, 음원은 권리자의 명시적 허가나 이를 허용하는 라이선스가 없는 한 프로젝트에 가져오거나 저장소에 커밋하지 않는다.
+- 개인 학습 또는 비영리 목적은 에셋의 사용·재배포 허가를 대신하지 않는다.
 
 ## 15. 문서 관리
 
@@ -367,6 +397,7 @@ MCP는 개발 초반부터 남용하기 위해 설정하는 것이 아니라, �
 
 | 버전 | 날짜 | 내용 |
 | --- | --- | --- |
+| 0.2 | 2026-09-04 | 스태미나·질주·구르기·Gameplay Tag·HUD 구현 현황, 실제 콘텐츠 경로, Git LFS 및 에셋 정책 반영 |
 | 0.1 | 2026-09-02 | 초기 게임 기획, 개발 환경, 학습 중심 MCP 운영 원칙 및 로드맵 작성 |
 
 ## 16. 참고 자료
