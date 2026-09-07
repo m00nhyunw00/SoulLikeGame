@@ -1,3 +1,4 @@
+#include "SLCharacter.h"
 #include "Character/SLCharacter.h"
 
 #include "EnhancedInputComponent.h"
@@ -6,11 +7,14 @@
 #include "Camera/CameraComponent.h"
 #include "Components/SLAttributeComponent.h"
 #include "Components/SLStateComponent.h"
+#include "Components/SLCombatComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/InputSettings.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "UI/SLPlayerHUDWidget.h"
 #include "SLGameplayTags.h"
+#include "Interfaces/SLInteract.h"
+#include "Kismet/KismetSystemLibrary.h"
 
 ASLCharacter::ASLCharacter()
 {
@@ -44,6 +48,9 @@ ASLCharacter::ASLCharacter()
 
 	// 상태와 이동 입력 관리 컴포넌트 생성
 	StateComponent = CreateDefaultSubobject<USLStateComponent>(TEXT("State"));
+	
+	// 주 무기를 관리할 전투 컴포넌트 생성
+	CombatComponent = CreateDefaultSubobject<USLCombatComponent>(TEXT("Combat"));
 }
 
 void ASLCharacter::BeginPlay()
@@ -102,7 +109,9 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 
 		// Hold 성립 전 입력이 끝나면 짧은 입력으로 판단해 구르기
 		EnhancedInputComponent->BindAction(SprintRollingAction, ETriggerEvent::Canceled, this, &ThisClass::Rolling);
-	}
+		
+		// 입력 시작 시 상호작용 대상 탐색
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &ThisClass::Interact);}
 }
 
 bool ASLCharacter::IsMoving() const
@@ -207,5 +216,47 @@ void ASLCharacter::Rolling()
 
 		// 구르기 처리 후 지연된 스태미나 회복 요청
 		AttributeComponent->ToggleStaminaRegeneration(true);
+	}
+}
+
+void ASLCharacter::Interact()
+{
+	FHitResult OutHit;
+	// 시작점과 끝점을 같게 지정해 캐릭터 주변 구형 영역 검사
+	const FVector Start = GetActorLocation();
+	const FVector End = Start;
+	constexpr float Radius = 100.f;
+	
+	TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes;
+	// WorldStatic 오브젝트 타입만 검출 대상으로 지정
+	ObjectTypes.Add(UEngineTypes::ConvertToObjectType(COLLISION_OBJECT_INTERACTION));
+	
+	TArray<AActor*> ActorsToIgnore;
+	
+	// 자신을 제외한 단일 히트 검사 및 디버그 표시
+	bool bHit = UKismetSystemLibrary::SphereTraceSingleForObjects(
+	this,
+	Start,
+	End,
+	Radius,
+	ObjectTypes,
+	false,
+	ActorsToIgnore,
+	EDrawDebugTrace::ForDuration,
+	OutHit,
+	true
+	);
+	
+	// 검출된 액터에서 상호작용 인터페이스 조회
+	if (bHit)
+	{
+		if (AActor* HitActor = OutHit.GetActor())
+		{
+			if (ISLInteract* Interaction = Cast<ISLInteract>(HitActor))
+			{
+				// 요청자로 자신을 전달하고 대상의 상호작용 구현 호출
+				Interaction->Interact(this);
+			}
+		}
 	}
 }

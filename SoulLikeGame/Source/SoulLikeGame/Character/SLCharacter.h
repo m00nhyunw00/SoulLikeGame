@@ -14,6 +14,7 @@ class UInputMappingContext;
 class USpringArmComponent;
 class UCameraComponent;
 class USLAttributeComponent;
+class USLCombatComponent;
 
 /** 카메라와 Enhanced Input을 구성하는 3인칭 플레이어 캐릭터 */
 UCLASS()
@@ -43,6 +44,10 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* SprintRollingAction;
 
+	// 주변 상호작용 대상 탐색용 입력
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* InteractAction;
+	
 private:
 	// 스태미나 수치와 소비를 관리하는 ActorComponent
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
@@ -51,6 +56,10 @@ private:
 	// 캐릭터 상태와 이동 입력 허용 여부를 관리
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	USLStateComponent* StateComponent;
+	
+	// 캐릭터의 주 무기 참조 관리
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	USLCombatComponent* CombatComponent;
 
 protected:
 	// BeginPlay에서 생성할 플레이어 HUD 위젯 클래스
@@ -113,4 +122,7 @@ protected:
 
 	// 스태미나를 소비하고 구르기 동작 시작
 	void Rolling();
+	
+	// 물체와 상호작용
+	void Interact();
 };
