@@ -49,4 +49,8 @@ public:
 	// 구르기 몽타주 Notify에서 이동 입력과 상태 복구
 	UFUNCTION()
 	void AnimNotify_ResetMovementInput();
+	
+	// State를 EmptyTag로 초기화
+	UFUNCTION()
+	void AnimNotify_ResetState();
 };

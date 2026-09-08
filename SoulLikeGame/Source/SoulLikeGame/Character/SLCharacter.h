@@ -60,6 +60,10 @@ private:
 	// 캐릭터의 주 무기 참조 관리
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	USLCombatComponent* CombatComponent;
+	
+	// 무기 장착·해제 동작을 요청할 입력
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	UInputAction* ToggleCombatAction;
 
 protected:
 	// BeginPlay에서 생성할 플레이어 HUD 위젯 클래스
@@ -106,8 +110,10 @@ public:
 protected:
 	// 속도와 가속도를 함께 확인한 실제 이동 여부
 	bool IsMoving() const;
-
-protected:
+	
+	// 현재 캐릭터 상태에서 장착·해제 동작을 시작할 수 있는지 확인
+	bool CanToggleCombat() const;
+	
 	// Axis2D 입력을 카메라 기준 이동 방향으로 변환
 	void Move(const FInputActionValue& Values);
 
@@ -125,4 +131,7 @@ protected:
 	
 	// 물체와 상호작용
 	void Interact();
+	
+	// 현재 전투 모드에 따라 장착 또는 해제 몽타주 재생
+	void ToggleCombat();
 };

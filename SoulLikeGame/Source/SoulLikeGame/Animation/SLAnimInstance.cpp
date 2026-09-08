@@ -56,3 +56,11 @@ void USLAnimInstance::AnimNotify_ResetMovementInput()
 		LocalCharacter->GetStateComponent()->ToggleMovementInput(true);
 	}
 }
+
+void USLAnimInstance::AnimNotify_ResetState()
+{
+	if (const ASLCharacter* LocalCharacter = Cast<ASLCharacter>(GetOwningActor()))
+	{
+		LocalCharacter->GetStateComponent()->ClearState();
+	}
+}

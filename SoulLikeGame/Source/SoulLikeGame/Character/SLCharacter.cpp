@@ -13,6 +13,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "UI/SLPlayerHUDWidget.h"
 #include "SLGameplayTags.h"
+#include "Equipments/SLWeapon.h"
 #include "Interfaces/SLInteract.h"
 #include "Kismet/KismetSystemLibrary.h"
 
@@ -111,7 +112,11 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		EnhancedInputComponent->BindAction(SprintRollingAction, ETriggerEvent::Canceled, this, &ThisClass::Rolling);
 		
 		// 입력 시작 시 상호작용 대상 탐색
-		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &ThisClass::Interact);}
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &ThisClass::Interact);
+	
+		// 입력 시작 시 무기 장착·해제 동작 요청
+		EnhancedInputComponent->BindAction(ToggleCombatAction, ETriggerEvent::Started, this, &ThisClass::ToggleCombat);
+	}
 }
 
 bool ASLCharacter::IsMoving() const
@@ -122,6 +127,19 @@ bool ASLCharacter::IsMoving() const
 		return MovementComp->Velocity.Size2D() > 3.f && MovementComp->GetCurrentAcceleration() != FVector::Zero();
 	}
 	return false;
+}
+
+bool ASLCharacter::CanToggleCombat() const
+{
+	check(StateComponent)
+	
+	// 공격·구르기·일반 행동 진행 중에는 장착·해제 시작 차단
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Attacking);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
+	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
+	
+	return StateComponent->IsCurrentStateEqualToAny(CheckTags) == false;
 }
 
 void ASLCharacter::Move(const FInputActionValue& Values)
@@ -228,7 +246,7 @@ void ASLCharacter::Interact()
 	constexpr float Radius = 100.f;
 	
 	TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes;
-	// WorldStatic 오브젝트 타입만 검출 대상으로 지정
+	// 상호작용 전용 오브젝트 타입만 검출 대상으로 지정
 	ObjectTypes.Add(UEngineTypes::ConvertToObjectType(COLLISION_OBJECT_INTERACTION));
 	
 	TArray<AActor*> ActorsToIgnore;
@@ -256,6 +274,35 @@ void ASLCharacter::Interact()
 			{
 				// 요청자로 자신을 전달하고 대상의 상호작용 구현 호출
 				Interaction->Interact(this);
+			}
+		}
+	}
+}
+
+void ASLCharacter::ToggleCombat()
+{
+	check(CombatComponent);
+	check(StateComponent);
+	
+	if (CombatComponent)
+	{
+		if (const ASLWeapon* Weapon = CombatComponent->GetMainWeapon())
+		{
+			if (CanToggleCombat())
+			{
+				// 전환 동작 중 재입력을 막기 위한 일반 행동 상태 설정
+				StateComponent->SetState(SLGameplayTags::Character_State_GeneralAction);
+				
+				// 현재 전투 모드에 따라 해제 또는 장착 몽타주 선택
+				if (CombatComponent->IsCombatEnabled())
+				{
+					PlayAnimMontage(Weapon->GetMontageForTag(SLGameplayTags::Character_Action_Unequip));
+				}
+				else
+				{
+					PlayAnimMontage(Weapon->GetMontageForTag(SLGameplayTags::Character_Action_Equip));
+
+				}
 			}
 		}
 	}

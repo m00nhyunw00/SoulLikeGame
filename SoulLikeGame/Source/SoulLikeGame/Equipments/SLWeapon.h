@@ -4,6 +4,9 @@
 #include "Equipments/SLEquipment.h"
 #include "SLWeapon.generated.h"
 
+class USLMontageActionData;
+struct FGameplayTag;
+
 class USLCombatComponent;
 /** 전투 컴포넌트에 등록하고 장착·보관 소켓으로 배치할 무기 */
 UCLASS()
@@ -20,6 +23,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment | Socket")
 	FName UnequipSocketName;
 	
+	// 무기별 행동 태그와 몽타주 목록을 연결하는 데이터 에셋
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment | Animation")
+	USLMontageActionData* MontageActionData;
+	
 protected:
 	// 소유 액터의 전투 컴포넌트 참조 캐싱
 	UPROPERTY()
@@ -28,8 +35,13 @@ public:
 	ASLWeapon();
 	
 public:
-	// 주 무기로 등록하고 보관 소켓에 부착
+	// 주 무기로 등록하고 현재 전투 모드에 맞는 소켓에 부착
 	virtual void EquipItem() override;
-	// 장착 해제 처리 확장 지점; 현재 부모 호출만 수행
-	virtual void UnequipItem() override;
+	
+	// 행동 태그와 인덱스로 무기별 몽타주 조회
+	UAnimMontage* GetMontageForTag(const FGameplayTag& Tag, const int32 Index = 0) const;
+	
+	// 외부 장착·해제 처리에서 사용할 소켓 이름 조회
+	FORCEINLINE FName GetEquipSocketName() const {return EquipSocketName;}
+	FORCEINLINE FName GetUnequipSocketName() const {return UnequipSocketName;}
 };
