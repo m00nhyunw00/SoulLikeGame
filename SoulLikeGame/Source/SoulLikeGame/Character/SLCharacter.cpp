@@ -116,6 +116,15 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	
 		// 입력 시작 시 무기 장착·해제 동작 요청
 		EnhancedInputComponent->BindAction(ToggleCombatAction, ETriggerEvent::Started, this, &ThisClass::ToggleCombat);
+		
+		// Combat 상태로 자동 전환
+		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Started, this, &ThisClass::AutoToggleCombat);
+		// 일반공격
+		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Canceled, this, &ThisClass::Attack);
+		// 특수공격
+		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Triggered, this, &ThisClass::SpecialAttack);
+		// 강공격
+		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Started, this, &ThisClass::HeavyAttack);
 	}
 }
 
@@ -306,4 +315,182 @@ void ASLCharacter::ToggleCombat()
 			}
 		}
 	}
+}
+
+void ASLCharacter::AutoToggleCombat()
+{
+	if (CombatComponent)
+	{
+		// 무기를 손에 들고 있지 않아도 강제로 손에 들도록 함
+		if (!CombatComponent->IsCombatEnabled())
+		{
+			ToggleCombat();
+		}
+	}
+}
+
+void ASLCharacter::Attack()
+{
+	const FGameplayTag AttackTypeTag = GetAttackPerform();
+	
+	if (CanPerformAttack(AttackTypeTag))
+	{
+		ExecuteComboAttack(AttackTypeTag);
+	}
+}
+
+void ASLCharacter::SpecialAttack()
+{
+	const FGameplayTag AttackTypeTag = SLGameplayTags::Character_Attack_Special;
+	
+	if (CanPerformAttack(AttackTypeTag))
+	{
+		ExecuteComboAttack(AttackTypeTag);
+	}
+}
+
+void ASLCharacter::HeavyAttack()
+{
+	const FGameplayTag AttackTypeTag = SLGameplayTags::Character_Attack_Heavy;
+	
+	if (CanPerformAttack(AttackTypeTag))
+	{
+		ExecuteComboAttack(AttackTypeTag);
+	}
+}
+
+FGameplayTag ASLCharacter::GetAttackPerform() const
+{
+	if (IsSprinting())
+	{
+		return SLGameplayTags::Character_Attack_Running;
+	}
+	
+	return SLGameplayTags::Character_Attack_Light;
+}
+
+bool ASLCharacter::CanPerformAttack(const FGameplayTag& AttackTypeTag) const
+{
+	check(StateComponent);
+	check(CombatComponent);
+	check(AttributeComponent);
+	
+	if (IsValid(CombatComponent->GetMainWeapon()) == false)
+	{
+		return false;
+	}
+	
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
+	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
+	
+	const float StaminaCost = CombatComponent->GetMainWeapon()->GetStaminaCost(AttackTypeTag);
+	
+	return StateComponent->IsCurrentStateEqualToAny(CheckTags) == false
+		&& CombatComponent->IsCombatEnabled()
+		&& AttributeComponent->CheckHasEnoughStamina(StaminaCost);
+}
+
+void ASLCharacter::DoAttack(const FGameplayTag& AttackTypeTag)
+{
+	check(StateComponent);
+	check(AttributeComponent);
+	check(CombatComponent);
+	
+	if (const ASLWeapon* Weapon = CombatComponent->GetMainWeapon())
+	{
+		StateComponent->SetState(SLGameplayTags::Character_State_Attacking);
+		StateComponent->ToggleMovementInput(false);
+		CombatComponent->SetLastAttackType(AttackTypeTag);
+		
+		AttributeComponent->ToggleStaminaRegeneration(false);
+		
+		UAnimMontage* Montage = Weapon->GetMontageForTag(AttackTypeTag, ComboCounter);
+		if (!Montage)
+		{
+			// 콤보 한계 도달
+			ComboCounter = 0;
+			Montage = Weapon->GetMontageForTag(AttackTypeTag, ComboCounter);
+		}
+		
+		PlayAnimMontage(Montage);
+	
+		const float StaminaCost = Weapon->GetStaminaCost(AttackTypeTag);
+		AttributeComponent->DecreaseStamina(StaminaCost);
+		AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
+	}
+}
+
+void ASLCharacter::ExecuteComboAttack(const FGameplayTag& AttackTypeTag)
+{
+	if (StateComponent->GetCurrentState() != SLGameplayTags::Character_State_Attacking)
+	{
+		if (bComboSequenceRunning && bCanComboInput == false)
+		{
+			// 애니메이션은 끝났지만 아직 콤보 시퀀스가 유효할 때 -> 추가 입력 기회
+			ComboCounter++;
+			UE_LOG(LogTemp, Warning, TEXT("Additional input : Combo Counter == %d"), ComboCounter);
+		}
+		else
+		{
+			UE_LOG(LogTemp, Warning, TEXT(">>> Combo Sequence Started <<<"));
+			ResetCombo();
+			bComboSequenceRunning = true;
+		}
+		
+		DoAttack(AttackTypeTag);
+		GetWorld()->GetTimerManager().ClearTimer(ComboResetTimerHandle);
+	}
+	else if (bCanComboInput)
+	{
+		// 콤보 윈도우가 열려있을 때 -> 최적의 타이밍
+		bSavedComboInput = true;
+	}
+}
+
+void ASLCharacter::ResetCombo()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Combo Reset"));
+	
+	bComboSequenceRunning = false;
+	bCanComboInput = false;
+	bSavedComboInput = false;
+	ComboCounter = 0;
+}
+
+void ASLCharacter::EnableComboWindow()
+{
+	bCanComboInput = true;
+	UE_LOG(LogTemp, Warning, TEXT("Combo Window Opened: Combo Counter == %d"), ComboCounter);
+}
+
+void ASLCharacter::DisableComboWindow()
+{
+	check(CombatComponent);
+	
+	bCanComboInput = false;
+	
+	if (bSavedComboInput)
+	{
+		bSavedComboInput = false;
+		ComboCounter++;
+		UE_LOG(LogTemp, Warning, TEXT("Combo Window Closed: Advancing to next combo == %d"), ComboCounter);
+		DoAttack(CombatComponent->GetLastAttackType());
+	}
+	else
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Combo Window Closed: No input received"));
+	}
+}
+
+void ASLCharacter::AttackFinished(const float ComboResetDelay)
+{
+	UE_LOG(LogTemp, Warning, TEXT("Attack Finished"));
+	
+	if (StateComponent)
+	{
+		StateComponent->ToggleMovementInput(true);
+	}
+	// ComboResetDelay 후에 콤보 시퀀스 종료
+	GetWorld()->GetTimerManager().SetTimer(ComboResetTimerHandle, this, &ThisClass::ResetCombo, ComboResetDelay, false);
 }

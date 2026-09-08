@@ -16,6 +16,13 @@ namespace SLGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_Equip);
 	// 장착 해제 행동 식별 및 몽타주 그룹 조회용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_Unequip);
-
-
+	
+	// 일반공격용 태그
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Light);
+	// 질주공격용 태그
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Running);
+	// 특수공격용 태그
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Special);
+	// 강공격용 태그
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Heavy);
 }

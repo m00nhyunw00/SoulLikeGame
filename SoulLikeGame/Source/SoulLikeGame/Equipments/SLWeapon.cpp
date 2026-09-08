@@ -1,11 +1,16 @@
 #include "Equipments/SLWeapon.h"
 
+#include "SLGameplayTags.h"
 #include "Components/SLCombatComponent.h"
 #include "Data/SLMontageActionData.h"
 
 ASLWeapon::ASLWeapon()
 {
-	
+	// 공격별 소모 스태미나값 Set
+	StaminaCostMap.Add(SLGameplayTags::Character_Attack_Light, 7.f);
+	StaminaCostMap.Add(SLGameplayTags::Character_Attack_Running, 12.f);
+	StaminaCostMap.Add(SLGameplayTags::Character_Attack_Special, 15.f);
+	StaminaCostMap.Add(SLGameplayTags::Character_Attack_Heavy, 20.f);
 }
 
 void ASLWeapon::EquipItem()
@@ -31,4 +36,14 @@ UAnimMontage* ASLWeapon::GetMontageForTag(const FGameplayTag& Tag, const int32 I
 {
 	// 지정된 데이터 에셋에 몽타주 조회 위임
 	return MontageActionData->GetMontageForTag(Tag, Index);
+}
+
+float ASLWeapon::GetStaminaCost(const FGameplayTag& InTag) const
+{
+	if (StaminaCostMap.Contains(InTag))
+	{
+		return StaminaCostMap[InTag];
+	}
+	
+	return 0.f;
 }
