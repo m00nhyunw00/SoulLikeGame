@@ -124,7 +124,7 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		// 특수공격
 		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Triggered, this, &ThisClass::SpecialAttack);
 		// 강공격
-		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Started, this, &ThisClass::HeavyAttack);
+		EnhancedInputComponent->BindAction(HeavyAttackAction, ETriggerEvent::Started, this, &ThisClass::HeavyAttack);
 	}
 }
 
@@ -199,6 +199,8 @@ void ASLCharacter::Sprinting()
 		AttributeComponent->ToggleStaminaRegeneration(false);
 
 		GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+		
+		bSprinting = true;
 
 		// Triggered 호출마다 스태미나 차감
 		AttributeComponent->DecreaseStamina(0.1f);
@@ -212,6 +214,8 @@ void ASLCharacter::Sprinting()
 void ASLCharacter::StopSprint()
 {
 	GetCharacterMovement()->MaxWalkSpeed = NormalSpeed;
+	
+	bSprinting = false;
 
 	// 질주 종료 후 지연 회복 요청
 	AttributeComponent->ToggleStaminaRegeneration(true);
