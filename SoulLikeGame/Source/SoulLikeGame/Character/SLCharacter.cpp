@@ -226,6 +226,13 @@ void ASLCharacter::Rolling()
 	// 구르기에 필요한 컴포넌트가 항상 존재하는지 검증
 	check(AttributeComponent);
 	check(StateComponent);
+	
+	// 구르기 중에는 추가 구르기 입력을 무시
+	if (StateComponent->GetCurrentState()
+		== SLGameplayTags::Character_State_Rolling)
+	{
+		return;
+	}
 
 	// 필요한 스태미나를 보유한 경우에만 구르기 시작
 	if (AttributeComponent->CheckHasEnoughStamina(15.f))
