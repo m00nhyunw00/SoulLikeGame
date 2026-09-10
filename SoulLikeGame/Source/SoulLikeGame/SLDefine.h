@@ -1,11 +1,22 @@
 #pragma once
 
-// Collision - Object Type : Interaction  
+// 프로젝트의 Interaction 오브젝트 채널을 코드에서 참조할 별칭
 #define COLLISION_OBJECT_INTERACTION ECC_GameTraceChannel1
 
+// 능력치 변경 알림과 UI 갱신 대상을 구분하는 타입
 UENUM(BlueprintType)
 enum class ESLAttributeType : uint8
 {
 	Stamina,
 	Health,
+};
+
+// 피격 캐릭터의 정면을 기준으로 구분한 공격자 방향
+UENUM(BlueprintType)
+enum class EHitDirection : uint8
+{
+	Front,
+	Back,
+	Left,
+	Right,
 };

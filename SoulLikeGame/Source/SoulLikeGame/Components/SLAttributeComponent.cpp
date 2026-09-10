@@ -1,6 +1,8 @@
 #include "Components/SLAttributeComponent.h"
 
 #include "SLDefine.h"
+#include "SLGameplayTags.h"
+#include "SLStateComponent.h"
 
 USLAttributeComponent::USLAttributeComponent()
 {
@@ -59,10 +61,35 @@ void USLAttributeComponent::BroadcastAttributeChanged(ESLAttributeType InAttribu
 			Ratio = GetStaminaRatio();
 			break;
 		case ESLAttributeType::Health:
+			// 체력 비율 계산 미구현; 현재 기본값 0 전달
 			break;
 		}
 		
+		// HUD 등 구독자에게 능력치 종류와 비율 전달
 		OnAttributeChanged.Broadcast(InAttributeType, Ratio);
+	}
+}
+
+void USLAttributeComponent::TakeDamageAmount(float DamageAmount)
+{
+	// 체력 차감 후 유효 범위 제한
+	BaseHealth = FMath::Clamp(BaseHealth - DamageAmount, 0.f, MaxHealth);
+	
+	BroadcastAttributeChanged(ESLAttributeType::Health);
+	
+	if (BaseHealth <= 0.f)
+	{
+		// 구독 중인 캐릭터의 사망 처리 호출
+		if (OnDeath.IsBound())
+		{
+			OnDeath.Broadcast();
+		}
+		
+		// 사망 알림 처리 후 소유 액터의 상태를 사망으로 기록
+		if (USLStateComponent* StateComp = GetOwner()->FindComponentByClass<USLStateComponent>())
+		{
+			StateComp->SetState(SLGameplayTags::Character_State_Death);
+		}
 	}
 }
 

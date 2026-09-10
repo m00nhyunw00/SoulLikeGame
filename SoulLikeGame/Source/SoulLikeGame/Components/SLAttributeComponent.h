@@ -7,8 +7,9 @@
 #include "SLAttributeComponent.generated.h"
 
 DECLARE_MULTICAST_DELEGATE_TwoParams(FDelegateOnAttributeChanged, ESLAttributeType, float);
+DECLARE_MULTICAST_DELEGATE(FOnDeath);
 
-/** 캐릭터의 스태미나 수치와 소비를 관리하는 ActorComponent */
+/** 체력·스태미나 관리와 능력치 변경·사망 알림을 담당하는 ActorComponent */
 // BlueprintSpawnableComponent: 블루프린트에서 추가 가능한 컴포넌트
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class SOULLIKEGAME_API USLAttributeComponent : public UActorComponent
@@ -16,8 +17,10 @@ class SOULLIKEGAME_API USLAttributeComponent : public UActorComponent
 	GENERATED_BODY()
 	
 public:
-	// 
+	// 능력치 종류와 표시 비율을 구독자에게 전달
 	FDelegateOnAttributeChanged OnAttributeChanged;
+	// 체력 소진 시 사망 처리 구독자에게 알림
+	FOnDeath OnDeath;
 	
 protected:
 	// 현재 스태미나
@@ -32,6 +35,14 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Stamina")
 	float StaminaRegenRate = 0.2f;
 	
+	// 현재 체력
+	UPROPERTY(EditAnywhere, Category="Health")
+	float BaseHealth = 100.f;
+
+	// 체력 상한값
+	UPROPERTY(EditAnywhere, Category="Health")
+	float MaxHealth = 100.f;
+	
 	// 중복 실행 방지와 타이머 해제에 사용할 핸들
 	FTimerHandle StaminaRegenTimerHandle;
 
@@ -45,10 +56,12 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 public:
-	// FORCEINLINE: 호출부에 함수 본문을 삽입하도록 컴파일러에 요청
 	FORCEINLINE float GetBaseStamina() const { return BaseStamina; }
 	FORCEINLINE float GetMaxStamina() const { return MaxStamina; }
+	FORCEINLINE float GetBaseHealth() const { return BaseHealth; }
+	FORCEINLINE float GetMaxHealth() const { return MaxHealth; }
 	
+	// UI에 전달할 현재 스태미나 비율 계산
 	FORCEINLINE float GetStaminaRatio() const { return BaseStamina / MaxStamina; }
 	
 	// 지정 비용을 지불할 수 있는지 확인
@@ -60,8 +73,11 @@ public:
 	// 지연 시간을 적용한 스태미나 회복 타이머 제어
 	void ToggleStaminaRegeneration(bool bEnable, float StartDelay = 2.f);
 	
-	// 
+	// 지정 능력치의 비율을 변경 알림으로 전달
 	void BroadcastAttributeChanged(ESLAttributeType InAttributeType) const;
+	
+	// 체력 차감 후 소진 여부에 따라 사망 알림과 상태 설정
+	void TakeDamageAmount(float DamageAmount);
 	
 private:
 	// 타이머 주기마다 실행할 스태미나 회복 처리
