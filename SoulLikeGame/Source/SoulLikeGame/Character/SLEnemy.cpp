@@ -1,5 +1,6 @@
 #include "Character/SLEnemy.h"
 
+#include "SLGameplayTags.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SLAttributeComponent.h"
 #include "Components/SLStateComponent.h"
@@ -11,6 +12,21 @@
 ASLEnemy::ASLEnemy()
 {
 	PrimaryActorTick.bCanEverTick = true;
+	
+	// 타겟팅 전용 구체 구성; 카메라의 Visibility 트레이스에 검출되도록 설정
+	TargetingSphereComponent = CreateDefaultSubobject<USphereComponent>(TEXT("TargetingSphere"));
+	TargetingSphereComponent->SetupAttachment(GetRootComponent());
+	TargetingSphereComponent->SetCollisionObjectType(COLLISION_OBJECT_TARGETING);
+	TargetingSphereComponent->SetCollisionResponseToAllChannels(ECR_Ignore);
+	TargetingSphereComponent->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+	
+	// 적을 따라가는 화면 공간 록온 위젯 구성; 초기에는 숨김
+	LockOnWidgetComponent = CreateDefaultSubobject<UWidgetComponent>(TEXT("LockOnWidgetComponent"));
+	LockOnWidgetComponent->SetupAttachment(GetRootComponent());
+	LockOnWidgetComponent->SetRelativeLocation(FVector(0.f, 0.f, 50.f));
+	LockOnWidgetComponent->SetDrawSize(FVector2D(30.f,30.f));
+	LockOnWidgetComponent->SetWidgetSpace(EWidgetSpace::Screen);
+	LockOnWidgetComponent->SetVisibility(false);
 
 	// 적의 캡슐과 메시가 카메라를 가로막지 않도록 설정
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
@@ -162,5 +178,26 @@ UAnimMontage* ASLEnemy::GetHitReactAnimation(const AActor* Attacker) const
 	}
 	
 	return SelectedMontage;
+}
+
+void ASLEnemy::OnTargeted(bool bTargeted)
+{
+	if (LockOnWidgetComponent)
+	{
+		LockOnWidgetComponent->SetVisibility(bTargeted);
+	}
+}
+
+bool ASLEnemy::CanBeTargeted()
+{
+	if (!StateComponent)
+	{
+		return false;
+	}
+	
+	// 사망한 적을 LockOn 후보 및 추적 대상에서 제외
+	FGameplayTagContainer TagCheck;
+	TagCheck.AddTag(SLGameplayTags::Character_State_Death);
+	return StateComponent->IsCurrentStateEqualToAny(TagCheck) == false;
 }
 

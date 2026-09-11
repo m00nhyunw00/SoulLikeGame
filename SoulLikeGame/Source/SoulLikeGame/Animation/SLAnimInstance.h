@@ -36,6 +36,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement Data")
 	bool bIsFalling;
 	
+	// 캐릭터 정면 기준 수평 이동 각도; 전후좌우 이동 애니메이션 선택용
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement Data")
+	float Direction;
+	
 public:
 	USLAnimInstance();
 	
@@ -46,11 +50,11 @@ public:
 	virtual void NativeUpdateAnimation(float DeltaSeconds) override;
 
 public:
-	// 구르기 몽타주 Notify에서 이동 입력과 상태 복구
+	// ResetMovementInput Notify 수신 시 이동 입력 허용 복구
 	UFUNCTION()
 	void AnimNotify_ResetMovementInput();
 	
-	// State를 EmptyTag로 초기화
+	// ResetState Notify 수신 시 캐릭터 상태 태그 초기화
 	UFUNCTION()
 	void AnimNotify_ResetState();
 };

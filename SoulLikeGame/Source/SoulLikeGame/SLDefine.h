@@ -2,6 +2,8 @@
 
 // 프로젝트의 Interaction 오브젝트 채널을 코드에서 참조할 별칭
 #define COLLISION_OBJECT_INTERACTION ECC_GameTraceChannel1
+// 프로젝트의 Targeting 오브젝트 채널을 코드에서 참조할 별칭
+#define COLLISION_OBJECT_TARGETING ECC_GameTraceChannel2
 
 // 능력치 변경 알림과 UI 갱신 대상을 구분하는 타입
 UENUM(BlueprintType)
@@ -17,6 +19,15 @@ enum class EHitDirection : uint8
 {
 	Front,
 	Back,
+	Left,
+	Right,
+};
+
+// LockOn 후보 선택 방향; None은 좌우 조건 없이 탐색
+UENUM(BlueprintType)
+enum class ESwitchingDirection : uint8
+{
+	None,
 	Left,
 	Right,
 };

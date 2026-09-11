@@ -1,7 +1,10 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/SphereComponent.h"
+#include "Components/WidgetComponent.h"
 #include "GameFramework/Character.h"
+#include "Interfaces/SLTargeting.h"
 #include "SLEnemy.generated.h"
 
 class USLStateComponent;
@@ -9,11 +12,15 @@ class USLAttributeComponent;
 
 /** 데미지 수신, 방향별 피격 반응과 사망 처리를 담당하는 적 캐릭터 */
 UCLASS()
-class SOULLIKEGAME_API ASLEnemy : public ACharacter
+class SOULLIKEGAME_API ASLEnemy : public ACharacter, public ISLTargeting
 {
 	GENERATED_BODY()
 	
 protected:
+	// LockOn 후보 탐색과 Visibility 검사에 사용할 충돌 구체
+	UPROPERTY(VisibleAnywhere)
+	USphereComponent* TargetingSphereComponent;
+	
 	// 체력 차감과 사망 알림을 담당하는 능력치 컴포넌트
 	UPROPERTY(VisibleAnywhere)
 	USLAttributeComponent* AttributeComponent;
@@ -21,8 +28,12 @@ protected:
 	// 사망 등 다른 시스템에서 조회할 캐릭터 상태 관리
 	UPROPERTY(VisibleAnywhere)
 	USLStateComponent* StateComponent;
+	
+	// LockOn 선택 시 표시할 화면 공간 위젯
+	UPROPERTY(VisibleAnywhere)
+	UWidgetComponent* LockOnWidgetComponent;
 
-// 타격 접촉 지점에 재생할 사운드와 파티클
+// Effect Section
 protected:
 	UPROPERTY(EditAnywhere, Category="Effect")
 	USoundCue* ImpactSound;
@@ -30,7 +41,7 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Effect")
 	UParticleSystem* ImpactParticle;
 	
-// 적의 정면을 기준으로 공격자 위치에 따라 선택할 피격 몽타주
+// Montage Section
 protected:
 	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
 	UAnimMontage* HitReactAnimFront;
@@ -67,4 +78,10 @@ protected:
 	void HitReaction(const AActor* Attacker);
 	// 공격자와의 수평 각도 차이로 전후좌우 피격 몽타주 선택
 	UAnimMontage* GetHitReactAnimation(const AActor* Attacker) const;
+	
+public:
+	// 록온 선택 여부에 따라 표시 위젯 갱신
+	virtual void OnTargeted(bool bTargeted) override;
+	// 상태 컴포넌트가 존재하고 사망 상태가 아닌 경우 선택 허용
+	virtual bool CanBeTargeted() override;
 };

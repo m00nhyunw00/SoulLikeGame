@@ -6,6 +6,7 @@
 // Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLCharacter.generated.h"
 
+class USLTargetingComponent;
 // 헤더 의존성을 줄이기 위한 전방 선언
 class USLStateComponent;
 class USLPlayerHUDWidget;
@@ -61,6 +62,18 @@ private:
 	UPROPERTY(EditAnywhere,Category = "Input")
 	UInputAction* HeavyAttackAction;
 	
+	// LockOn 시작·해제 입력
+	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	UInputAction* LockOnTargetAction;
+	
+	// 왼쪽으로 타겟 전환
+	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	UInputAction* LeftTargetAction;
+	
+	// 오른쪽으로 타겟 전환
+	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	UInputAction* RightTargetAction;
+	
 private:
 	// 스태미나 수치와 소비를 관리하는 ActorComponent
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
@@ -73,6 +86,10 @@ private:
 	// 캐릭터의 주 무기 참조 관리
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	USLCombatComponent* CombatComponent;
+	
+	// 록온 대상 탐색·전환과 추적 회전 관리
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	USLTargetingComponent* TargetingComponent;
 	
 protected:
 	// BeginPlay에서 생성할 플레이어 HUD 위젯 클래스
@@ -170,6 +187,11 @@ protected:
 	void Attack();
 	void SpecialAttack();
 	void HeavyAttack();
+	
+	// 입력 요청을 타겟팅 컴포넌트의 록온 토글 및 좌우 전환에 전달
+	void LockOnTarget();
+	void LeftTarget();
+	void RightTarget();
 	
 protected:
 	// 현재 상태에서 수행 가능한 일반공격

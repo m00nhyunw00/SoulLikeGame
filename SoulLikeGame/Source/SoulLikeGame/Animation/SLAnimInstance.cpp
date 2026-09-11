@@ -1,5 +1,6 @@
 #include "Animation/SLAnimInstance.h"
 
+#include "KismetAnimationLibrary.h"
 #include "Character/SLCharacter.h"
 #include "Components/SLStateComponent.h"
 #include "GameFramework/Character.h"
@@ -46,6 +47,9 @@ void USLAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	
 	// CharacterMovement의 공중 상태
 	bIsFalling = MovementComponent->IsFalling();
+	
+	// 월드 속도를 캐릭터 회전 기준 이동 각도로 변환; 정면 0도, 오른쪽 +90도, 왼쪽 -90도
+	Direction = UKismetAnimationLibrary::CalculateDirection(Velocity, Character->GetActorRotation());
 }
 
 void USLAnimInstance::AnimNotify_ResetMovementInput()
@@ -59,6 +63,7 @@ void USLAnimInstance::AnimNotify_ResetMovementInput()
 
 void USLAnimInstance::AnimNotify_ResetState()
 {
+	// 동작 종료 시 남아 있는 공격·구르기 등의 상태 태그 해제
 	if (const ASLCharacter* LocalCharacter = Cast<ASLCharacter>(GetOwningActor()))
 	{
 		LocalCharacter->GetStateComponent()->ClearState();

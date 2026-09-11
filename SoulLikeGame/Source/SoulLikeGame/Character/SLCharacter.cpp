@@ -13,6 +13,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "UI/SLPlayerHUDWidget.h"
 #include "SLGameplayTags.h"
+#include "Components/SLTargetingComponent.h"
 #include "Equipments/SLWeapon.h"
 #include "Interfaces/SLInteract.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -52,6 +53,9 @@ ASLCharacter::ASLCharacter()
 	
 	// 주 무기를 관리할 전투 컴포넌트 생성
 	CombatComponent = CreateDefaultSubobject<USLCombatComponent>(TEXT("Combat"));
+	
+	// 록온 대상과 추적 회전을 관리할 컴포넌트 생성
+	TargetingComponent = CreateDefaultSubobject<USLTargetingComponent>(TEXT("Targeting"));
 }
 
 void ASLCharacter::BeginPlay()
@@ -125,6 +129,11 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Triggered, this, &ThisClass::SpecialAttack);
 		// 강공격
 		EnhancedInputComponent->BindAction(HeavyAttackAction, ETriggerEvent::Started, this, &ThisClass::HeavyAttack);
+		
+		// 입력 시작 시 록온 토글 또는 카메라 기준 좌우 대상 전환
+		EnhancedInputComponent->BindAction(LockOnTargetAction, ETriggerEvent::Started, this, &ThisClass::LockOnTarget);
+		EnhancedInputComponent->BindAction(LeftTargetAction, ETriggerEvent::Started, this, &ThisClass::LeftTarget);
+		EnhancedInputComponent->BindAction(RightTargetAction, ETriggerEvent::Started, this, &ThisClass::RightTarget);
 	}
 }
 
@@ -180,6 +189,12 @@ void ASLCharacter::Move(const FInputActionValue& Values)
 
 void ASLCharacter::Look(const FInputActionValue& Values)
 {
+	// 록온 추적 회전과 충돌하지 않도록 수동 시점 입력 차단
+	if (TargetingComponent && TargetingComponent->IsLockOn())
+	{
+		return;
+	}
+	
 	FVector2D LookDirection = Values.Get<FVector2D>();
 
 	if (Controller != nullptr)
@@ -368,6 +383,21 @@ void ASLCharacter::HeavyAttack()
 	{
 		ExecuteComboAttack(AttackTypeTag);
 	}
+}
+
+void ASLCharacter::LockOnTarget()
+{
+	TargetingComponent->ToggleLockOn();
+}
+
+void ASLCharacter::LeftTarget()
+{
+	TargetingComponent->SwitchingLockedOnActor(ESwitchingDirection::Left);
+}
+
+void ASLCharacter::RightTarget()
+{
+	TargetingComponent->SwitchingLockedOnActor(ESwitchingDirection::Right);
 }
 
 FGameplayTag ASLCharacter::GetAttackPerform() const
