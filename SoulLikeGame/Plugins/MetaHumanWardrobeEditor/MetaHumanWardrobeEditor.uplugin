@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "SoulLikeGame MetaHuman Wardrobe",
+  "Description": "Preserves Torso, Legs and Feet clothing component names when assembling the project's Nasim peasant outfit.",
+  "Category": "Editor",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [{"Name": "MetaHumanWardrobeEditor", "Type": "Editor", "LoadingPhase": "PostEngineInit"}],
+  "Plugins": [{"Name": "MetaHumanCharacter", "Enabled": true}]
+}
