@@ -8,6 +8,7 @@ def schedule(script_name):
     root = Path(unreal.Paths.project_dir())
     script = root / 'Tools/MetaHuman' / script_name
     status = root / 'Saved/MetaHumanOutfitWork' / (script.stem + '_status.json')
+    status.parent.mkdir(parents=True, exist_ok=True)
     status.write_text(json.dumps({'state': 'scheduled'}))
     handle = None
     def run_once(_delta):

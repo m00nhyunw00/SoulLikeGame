@@ -14,21 +14,6 @@ items=[]
 for role in ['Torso','Legs','Feet']:
     mesh=unreal.load_asset(DEST+'/Nasim/Meshes/SK_Nasim_Peasant_'+role)
     assert mesh and mesh.get_bounds().sphere_radius>5, 'Invalid clothing units: '+role
-    tex_name='T_Nasim_Peasant_'+role+'_BodyHidden'
-    tex_path=DEST+'/Nasim/Masks/'+tex_name
-    if not unreal.EditorAssetLibrary.does_asset_exist(tex_path):
-        task=unreal.AssetImportTask()
-        task.filename=str(ROOT/'SourceAssets/Characters/MedievalPeasant/Nasim'/(tex_name+'.png'))
-        task.destination_path=DEST+'/Nasim/Masks'
-        task.destination_name=tex_name
-        task.automated=True
-        task.factory=unreal.TextureFactory()
-        task.save=True
-        tools.import_asset_tasks([task])
-    mask=unreal.load_asset(tex_path)
-    mask.set_editor_property('srgb',False)
-    mask.set_editor_property('compression_settings',unreal.TextureCompressionSettings.TC_MASKS)
-    mask.set_editor_property('virtual_texture_streaming',False)
     name='WI_Nasim_Peasant_'+role
     path=DEST+'/Nasim/Wardrobe/'+name
     wardrobe=unreal.load_asset(path) if unreal.EditorAssetLibrary.does_asset_exist(path) else tools.create_asset(name,DEST+'/Nasim/Wardrobe',unreal.MetaHumanWardrobeItem,unreal.MetaHumanWardrobeItemFactory())
@@ -39,10 +24,9 @@ for role in ['Torso','Legs','Feet']:
     editor_type=unreal.load_class(None,'/Script/MetaHumanDefaultEditorPipeline.MetaHumanSkeletalMeshEditorPipeline')
     editor=unreal.new_object(editor_type,outer=pipeline)
     face_map=unreal.HiddenFaceMapTexture()
-    face_map.set_editor_property('texture',mask)
-    settings=face_map.get_editor_property('settings')
-    settings.set_editor_property('max_shrink_distance',0.6)
-    face_map.set_editor_property('settings',settings)
+    # Keep skin beneath this loose outfit: cuffs and moving hems expose it.
+    # Historical removal masks remain available, but are no longer applied.
+    face_map.set_editor_property('texture',None)
     editor.set_editor_property('BodyHiddenFaceMapTexture',face_map)
     pipeline.set_editor_property('editor_pipeline',editor)
     wardrobe.set_editor_property('pipeline',pipeline)

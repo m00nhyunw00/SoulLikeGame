@@ -3,12 +3,14 @@ Binaries/
 DerivedDataCache/
 Intermediate/
 Saved/
+**/Build/Receipts/
 
 # Visual Studio / Rider
 .vs/
 .idea/
 .vscode/
 *.sln
+*.slnx
 *.suo
 *.opensdf
 *.sdf
@@ -17,7 +19,6 @@ Saved/
 *.code-workspace
 
 # Build artifacts
-Build/Receipts/
 *.target
 *.modules
 *.dll
@@ -49,27 +50,8 @@ Desktop.ini
 *.tmp
 *.temp
 
-# Optional: plugin-generated files
-Plugins/*/Binaries/
-Plugins/*/Intermediate/
+# Machine-specific MCP configuration
+**/.codex/config.toml
 
-# Keep project and source assets
-!*.uproject
-!Config/**
-!Content/**
-!Source/**
-!Plugins/**
-
-# Plugin generated folders remain ignored
-Plugins/**/Binaries/
-Plugins/**/Intermediate/
-
-# =========================
-# Codex / MCP
-# =========================
-
-# Machine-specific MCP endpoints / ports
-.codex/config.toml
-
-# JetBrains RiderLink (local IDE integration)
-Plugins/Developer/RiderLink/
+# RiderLink: installed separately on each PC
+**/Plugins/Developer/RiderLink/
