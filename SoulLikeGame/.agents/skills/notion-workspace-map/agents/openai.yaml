@@ -1,4 +1,0 @@
-interface:
-  display_name: "노션 구조 파악"
-  short_description: "프로젝트의 노션 페이지 구조와 DB 속성을 확인하고 재사용"
-  default_prompt: "$notion-workspace-map 현재 프로젝트의 노션 구조와 문서 작성 위치를 확인해줘."

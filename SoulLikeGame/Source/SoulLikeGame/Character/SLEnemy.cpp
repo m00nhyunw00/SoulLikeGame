@@ -5,8 +5,11 @@
 #include "Components/SLAttributeComponent.h"
 #include "Components/SLStateComponent.h"
 #include "Engine/DamageEvents.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "PhysicsEngine/BodyInstance.h"
+#include "PhysicsEngine/ConstraintInstance.h"
 #include "Sound/SoundCue.h"
 
 ASLEnemy::ASLEnemy()
@@ -55,8 +58,41 @@ void ASLEnemy::Tick(float DeltaTime)
 float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator,
 	AActor* DamageCauser)
 {
+	// 이미 사망한 적의 추가 타격에 따른 사망 충격 중복 적용 방지
+	if (bDeathHandled)
+	{
+		return 0.f;
+	}
+
 	// 부모의 데미지 처리 결과를 체력 차감량으로 사용
-	float ActualDamage = Super::TakeDamage(Damage, DamageEvent, EventInstigator, DamageCauser);
+	const float ActualDamage = Super::TakeDamage(Damage, DamageEvent, EventInstigator, DamageCauser);
+	if (ActualDamage <= 0.f)
+	{
+		return ActualDamage;
+	}
+
+	const FPointDamageEvent* PointDamageEvent = DamageEvent.IsOfType(FPointDamageEvent::ClassID)
+		? static_cast<const FPointDamageEvent*>(&DamageEvent) : nullptr;
+	const AActor* Attacker = EventInstigator ? EventInstigator->GetPawn() : DamageCauser;
+
+	// TakeDamageAmount 안에서 OnDeath가 즉시 호출되므로, 체력 차감 전에 이번 타격 정보 기록
+	// 위치 정보가 없는 데미지로 사망할 때 과거 타격 정보 재사용 방지
+	bHasDeathHit = PointDamageEvent && PointDamageEvent->HitInfo.GetActor() == this;
+	if (bHasDeathHit)
+	{
+		LastHitLocation = PointDamageEvent->HitInfo.ImpactPoint;
+		LastHitBoneName = PointDamageEvent->HitInfo.GetComponent() == GetMesh()
+			? PointDamageEvent->HitInfo.BoneName : NAME_None;
+		LastHitDirection = PointDamageEvent->ShotDirection.GetSafeNormal();
+		if (LastHitDirection.IsNearlyZero() && Attacker)
+		{
+			LastHitDirection = (GetActorLocation() - Attacker->GetActorLocation()).GetSafeNormal();
+		}
+		if (LastHitDirection.IsNearlyZero())
+		{
+			LastHitDirection = -PointDamageEvent->HitInfo.ImpactNormal.GetSafeNormal();
+		}
+	}
 	
 	if (AttributeComponent)
 	{
@@ -65,24 +101,16 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 	}
 	
 	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근
-	if (DamageEvent.IsOfType(FPointDamageEvent::ClassID))
+	if (PointDamageEvent)
 	{
-		const FPointDamageEvent* PointDamageEvent = static_cast<const FPointDamageEvent*>(&DamageEvent);
-		
-		// 데미지 방향
-		FVector ShotDirection = PointDamageEvent->ShotDirection;
-		// 히트 위치 (표면 접촉 관점)
-		FVector ImpactPoint = PointDamageEvent->HitInfo.ImpactPoint;
-		// 접촉 표면의 법선 방향
-		FVector ImpactDirection = PointDamageEvent->HitInfo.ImpactNormal;
-		// 충돌 시 스윕 도형의 위치; 구형 트레이스에서는 구체 중심
-		FVector HitLocation = PointDamageEvent->HitInfo.Location;
-		
 		// 실제 접촉 지점에 타격 효과 재생
-		ImpactEffect(ImpactPoint);
+		ImpactEffect(PointDamageEvent->HitInfo.ImpactPoint);
 		
-		// 가해 컨트롤러의 Pawn 위치를 기준으로 피격 방향 판정
-		HitReaction(EventInstigator->GetPawn());
+		// 사망한 프레임에 래그돌 위로 피격 몽타주 재생 방지
+		if (!bDeathHandled && Attacker)
+		{
+			HitReaction(Attacker);
+		}
 	}
 	
 	return ActualDamage;
@@ -90,6 +118,16 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 
 void ASLEnemy::OnDeath()
 {
+	if (bDeathHandled)
+	{
+		return;
+	}
+	bDeathHandled = true;
+
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->DisableMovement();
+	StopAnimMontage();
+
 	// 캐릭터 이동용 캡슐 충돌 해제
 	if (UCapsuleComponent* CapsuleComp = GetCapsuleComponent())
 	{
@@ -99,10 +137,70 @@ void ASLEnemy::OnDeath()
 	// 메시를 물리 시뮬레이션 기반 래그돌로 전환
 	if (USkeletalMeshComponent* MeshComp = GetMesh())
 	{
-		MeshComp->SetCollisionProfileName("Ragdoll");
+		// 바닥 등과 충돌하도록 설정
+		MeshComp->SetCollisionProfileName(TEXT("Ragdoll"));
 		MeshComp->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+
+		// 사망 후 관절이 자세를 붙잡지 않도록 설정
+		MeshComp->SetConstraintProfileForAll(TEXT("Ragdoll"), true);
+
 		MeshComp->SetSimulatePhysics(true);
+
+		// 프로필 적용 후 위치 보정 강도를 낮춰, 바닥에 접힌 래그돌의 잔떨림을 줄임
+		// 이름 있는 프로필이 없는 보조 관절에도 동일한 값을 적용
+		constexpr float RagdollProjectionLinearAlpha = 0.1f;
+		for (FConstraintInstance* Constraint : MeshComp->Constraints)
+		{
+			if (Constraint)
+			{
+				const FConstraintProfileProperties& Profile = Constraint->ProfileInstance;
+				Constraint->SetProjectionParams(
+					Constraint->IsProjectionEnabled(),
+					RagdollProjectionLinearAlpha,
+					Profile.ProjectionAngularAlpha,
+					Profile.ProjectionLinearTolerance,
+					Profile.ProjectionAngularTolerance);
+			}
+		}
+
+		ApplyDeathImpulse();
 	}
+	bHasDeathHit = false;
+}
+
+void ASLEnemy::ApplyDeathImpulse()
+{
+	USkeletalMeshComponent* MeshComp = GetMesh();
+	if (!MeshComp || !bHasDeathHit || LastHitDirection.IsNearlyZero())
+	{
+		return;
+	}
+
+	FName ImpulseBone = LastHitBoneName;
+	FVector ImpulseLocation = LastHitLocation;
+	FBodyInstance* HitBody = ImpulseBone.IsNone() ? nullptr : MeshComp->GetBodyInstance(ImpulseBone);
+	if (!HitBody || !MeshComp->IsSimulatingPhysics(ImpulseBone))
+	{
+		// 무기가 캡슐/옷에 맞았거나 해당 뼈에 물리 바디가 없으면 가까운 몸의 표면으로 충격 위치 이동
+		FVector SurfaceNormal;
+		float Distance;
+		if (!MeshComp->K2_GetClosestPointOnPhysicsAsset(LastHitLocation, ImpulseLocation, SurfaceNormal, ImpulseBone, Distance))
+		{
+			return;
+		}
+		HitBody = MeshComp->GetBodyInstance(ImpulseBone);
+	}
+	if (!HitBody || !MeshComp->IsSimulatingPhysics(ImpulseBone))
+	{
+		return;
+	}
+
+	const float MinSpeed = FMath::Max(0.f, FMath::Min(DeathImpulseSpeedRange.X, DeathImpulseSpeedRange.Y));
+	const float MaxSpeed = FMath::Max(MinSpeed, FMath::Max(DeathImpulseSpeedRange.X, DeathImpulseSpeedRange.Y));
+	const float ConeAngle = FMath::DegreesToRadians(FMath::Clamp(DeathImpulseConeHalfAngle, 0.f, 45.f));
+	const FVector ImpulseDirection = FMath::VRandCone(LastHitDirection, ConeAngle);
+	const FVector Impulse = ImpulseDirection * FMath::FRandRange(MinSpeed, MaxSpeed) * HitBody->GetBodyMass();
+	MeshComp->AddImpulseAtLocation(Impulse, ImpulseLocation, ImpulseBone);
 }
 
 void ASLEnemy::ImpactEffect(const FVector& Location)

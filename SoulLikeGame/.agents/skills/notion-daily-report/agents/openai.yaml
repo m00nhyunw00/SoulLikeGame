@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notion 일일보고서"
+  short_description: "Rider와 Unreal의 변경 근거로 노션 개발 일일보고서 작성"
+  default_prompt: "$notion-daily-report 오늘 작업을 확인해서 노션에 일일보고서를 작성해줘."

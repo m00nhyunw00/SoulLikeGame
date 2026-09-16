@@ -54,6 +54,23 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
 	UAnimMontage* HitReactAnimRight;
+
+// Ragdoll Section
+protected:
+	// 맞은 부위의 질량에 곱할 속도 변화 범위(cm/s). 작은 부위가 과하게 튀는 것을 방지한다.
+	UPROPERTY(EditDefaultsOnly, Category="Ragdoll|Death Impulse", meta=(ClampMin="0", Units="cm/s"))
+	FVector2D DeathImpulseSpeedRange = FVector2D(100.f, 180.f);
+
+	// 마지막 공격 방향을 중심으로 허용할 무작위 방향 편차(도).
+	UPROPERTY(EditDefaultsOnly, Category="Ragdoll|Death Impulse", meta=(ClampMin="0", ClampMax="45", Units="deg"))
+	float DeathImpulseConeHalfAngle = 10.f;
+
+private:
+	FVector LastHitLocation = FVector::ZeroVector;
+	FVector LastHitDirection = FVector::ZeroVector;
+	FName LastHitBoneName = NAME_None;
+	bool bHasDeathHit = false;
+	bool bDeathHandled = false;
 	
 public:
 	ASLEnemy();
@@ -72,6 +89,9 @@ public:
 	virtual void OnDeath();
 	
 protected:
+	// 래그돌 전환 후 마지막 피격 부위에 한 번만 충격을 준다.
+	void ApplyDeathImpulse();
+
 	// 타격 위치에 사운드와 파티클 재생
 	void ImpactEffect(const FVector& Location);
 	// 공격자 위치에 맞는 피격 몽타주 재생
