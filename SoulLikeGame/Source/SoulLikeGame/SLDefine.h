@@ -31,3 +31,24 @@ enum class ESwitchingDirection : uint8
 	Left,
 	Right,
 };
+
+// 무기별 애니메이션 선택에 사용할 전투 스타일; 전투 모드 활성 여부와는 별개
+UENUM(BlueprintType)
+enum class ECombatType : uint8
+{
+	None,
+	SwordShield,
+	TwoHanded,
+	MeleeFists
+};
+
+// 활성화·비활성화할 무기 타격 판정 선택; None은 판정 변경 없음
+UENUM(BlueprintType)
+enum class EWeaponCollisionType : uint8
+{
+	None,
+	MainCollision,
+	SecondCollision,
+};
+
+

@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
+#include "SLDefine.h"
 #include "Components/SLWeaponCollisionComponent.h"
 #include "Equipments/SLEquipment.h"
 #include "SLWeapon.generated.h"
@@ -24,15 +25,22 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment | Socket")
 	FName UnequipSocketName;
 	
+	// 장착 시 애니메이션 그래프에 전달할 무기의 전투 스타일
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment")
+	ECombatType CombatType = ECombatType::SwordShield;
+	
 	// 무기별 행동 태그와 몽타주 목록을 연결하는 데이터 에셋
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment | Animation")
 	USLMontageActionData* MontageActionData;
 	
 // Component Section
 protected:
-	// 무기 소켓 트레이스와 타격 대상 검출 담당
+	// 주 무기의 소켓 트레이스와 타격 대상 검출 담당
 	UPROPERTY(VisibleAnywhere)
-	USLWeaponCollisionComponent* WeaponCollision;
+	USLWeaponCollisionComponent* WeaponCollision;	
+	// 쌍수 무기 등에서 사용할 독립적인 보조 타격 판정
+	UPROPERTY(VisibleAnywhere)
+	USLWeaponCollisionComponent* SecondWeaponCollision;
 	
 protected:
 	// 소유 액터의 전투 컴포넌트 참조 캐싱
@@ -49,7 +57,7 @@ protected:
 	UPROPERTY(EditAnywhere)
 	float BaseDamage = 15.f;
 	
-	// 데미지 승수
+	// 공격 태그별 기본 데미지 배율
 	UPROPERTY(EditAnywhere)
 	TMap<FGameplayTag, float> DamageMultiplierMap; 
 	
@@ -71,8 +79,16 @@ public:
 	// 외부 장착·해제 처리에서 사용할 소켓 이름 조회
 	FORCEINLINE FName GetEquipSocketName() const {return EquipSocketName;}
 	FORCEINLINE FName GetUnequipSocketName() const {return UnequipSocketName;}
-	// AnimNotifyState에서 타격 구간을 제어할 컴포넌트 조회
+	// AnimNotifyState에서 주 무기의 타격 구간을 제어할 컴포넌트 조회
 	FORCEINLINE USLWeaponCollisionComponent* GetCollision() const {return WeaponCollision;}
+	// 무기에 지정된 전투 스타일 조회; 전투 모드 활성 여부와는 별개
+	FORCEINLINE ECombatType GetCombatType() const {return CombatType;}
+	
+public:
+	// 지정한 주·보조 판정의 타격 기록 초기화 후 트레이스 시작
+	virtual void ActivateCollision(EWeaponCollisionType InCollisionType);
+	// 지정한 주·보조 판정의 트레이스 중단
+	virtual void DeactivateCollision(EWeaponCollisionType InCollisionType);
 	
 public:
 	// 무기의 Collision에 검출된 Actor에 Damage를 전달

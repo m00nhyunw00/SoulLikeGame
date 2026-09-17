@@ -2,6 +2,7 @@
 
 #include "KismetAnimationLibrary.h"
 #include "Character/SLCharacter.h"
+#include "Components/SLCombatComponent.h"
 #include "Components/SLStateComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -21,6 +22,12 @@ void USLAnimInstance::NativeInitializeAnimation()
 	{
 		// 속도와 이동 상태 조회에 사용할 컴포넌트 캐싱
 		MovementComponent = Character->GetCharacterMovement();
+		
+		// 전투 모드 갱신 알림을 이 AnimInstance의 콜백에 연결
+		if (USLCombatComponent* CombatComponent = Character->GetComponentByClass<USLCombatComponent>())
+		{
+			CombatComponent->OnChangedCombat.AddUObject(this, &ThisClass::OnChangedCombat);
+		}
 	}
 }
 
@@ -68,4 +75,14 @@ void USLAnimInstance::AnimNotify_ResetState()
 	{
 		LocalCharacter->GetStateComponent()->ClearState();
 	}
+}
+
+void USLAnimInstance::UpdateCombatMode(const ECombatType InCombatType)
+{
+	CombatType = InCombatType;
+}
+
+void USLAnimInstance::OnChangedCombat(const bool bInCombatEnabled)
+{
+	bCombatEnabled = bInCombatEnabled;
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "SLDefine.h"
 #include "Animation/AnimInstance.h"
 // Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLAnimInstance.generated.h"
@@ -8,7 +9,7 @@
 // 헤더 의존성을 줄이기 위한 전방 선언
 class UCharacterMovementComponent;
 
-/** 캐릭터의 이동 상태를 애니메이션 그래프에 전달하는 AnimInstance */
+/** 캐릭터의 이동 상태와 전투 모드·스타일을 애니메이션 그래프에 전달하는 AnimInstance */
 UCLASS()
 class SOULLIKEGAME_API USLAnimInstance : public UAnimInstance
 {
@@ -40,10 +41,19 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement Data")
 	float Direction;
 	
+protected:
+	// 전투·비전투 애니메이션 전환 기준; 전투 컴포넌트 알림으로 갱신
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat Data")
+	bool bCombatEnabled = false;
+	
+	// 검·방패, 양손 무기 등 무기별 애니메이션 선택 기준
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat Data")
+	ECombatType CombatType = ECombatType::None;
+	
 public:
 	USLAnimInstance();
 	
-	// 소유 캐릭터와 이동 컴포넌트 참조 캐싱
+	// 캐릭터·이동 컴포넌트 참조 캐싱 및 전투 모드 알림 구독
 	virtual void NativeInitializeAnimation() override;
 
 	// 애니메이션 그래프에 전달할 이동 상태 갱신
@@ -57,4 +67,13 @@ public:
 	// ResetState Notify 수신 시 캐릭터 상태 태그 초기화
 	UFUNCTION()
 	void AnimNotify_ResetState();
+	
+// Animation
+public:
+	// 무기 장착 시 전달받은 전투 스타일 갱신
+	void UpdateCombatMode(const ECombatType InCombatType);
+	
+protected:
+	// 전투 컴포넌트의 델리게이트를 수신해 애니메이션용 전투 모드 동기화
+	void OnChangedCombat(const bool bInCombatEnabled);
 };

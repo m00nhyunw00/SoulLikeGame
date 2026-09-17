@@ -35,6 +35,7 @@ void UAnimNotify_SLEquipWeapon::Notify(USkeletalMeshComponent* MeshComp, UAnimSe
 					WeaponSocketName = MainWeapon->GetUnequipSocketName();
 				} 
 				
+				// AttachToPlayer 함수보다 먼저 호출해야됨
 				CombatComponent->SetCombatEnabled(bCombatEnabled);
 				MainWeapon->AttachToOwner(WeaponSocketName);
 			}

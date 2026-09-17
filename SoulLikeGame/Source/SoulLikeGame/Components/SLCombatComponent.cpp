@@ -47,3 +47,13 @@ void USLCombatComponent::SetWeapon(ASLWeapon* NewWeapon)
 	MainWeapon = NewWeapon;
 }
 
+void USLCombatComponent::SetCombatEnabled(const bool bEnabled)
+{
+	bCombatEnabled = bEnabled;
+	// 전투 모드 값을 구독 중인 AnimInstance 등에 전달
+	if (OnChangedCombat.IsBound())
+	{
+		OnChangedCombat.Broadcast(bCombatEnabled);
+	}
+}
+

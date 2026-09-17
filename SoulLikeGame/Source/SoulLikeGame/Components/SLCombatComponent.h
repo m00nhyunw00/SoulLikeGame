@@ -8,11 +8,18 @@
 
 class ASLWeapon;
 
-/** 소유 캐릭터의 주 무기 참조를 관리하는 전투 컴포넌트 */
+// 전투 모드 활성 여부(bool)를 여러 구독자에게 전달하는 C++ 델리게이트 타입
+DECLARE_MULTICAST_DELEGATE_OneParam(FDelegateOnChangedCombat, bool);
+
+/** 주 무기와 전투 모드를 관리하고 모드 갱신을 알리는 전투 컴포넌트 */
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class SOULLIKEGAME_API USLCombatComponent : public UActorComponent
 {
 	GENERATED_BODY()
+
+public:
+	// AnimInstance 등에서 구독할 전투 모드 갱신 알림
+	FDelegateOnChangedCombat OnChangedCombat;
 	
 protected:
 	// 현재 등록된 주 무기; UPROPERTY로 참조 추적
@@ -23,7 +30,7 @@ protected:
 	UPROPERTY(EditAnywhere)
 	bool bCombatEnabled = false;
 	
-	// 마지막 AttackType
+	// 무기의 데미지 배율 계산에 사용할 마지막 공격 태그
 	UPROPERTY(VisibleAnywhere)
 	FGameplayTag LastAttackType;
 
@@ -41,9 +48,11 @@ public:
 	void SetWeapon(ASLWeapon* NewWeapon);
 	
 public:
-	// 전투 모드 조회 및 상태 값 갱신; 소켓 부착과 몽타주 재생은 별도 처리
+	// 무기를 꺼낸 전투 모드 여부 조회
 	FORCEINLINE bool IsCombatEnabled() const { return bCombatEnabled; }
-	FORCEINLINE void SetCombatEnabled(bool bEnabled) { bCombatEnabled = bEnabled; }
+	// 전투 모드 저장 및 구독자 알림; 소켓 부착과 몽타주 재생은 별도 처리
+	void SetCombatEnabled(const bool bEnabled);
+	
 	// 장착·해제 동작에 사용할 주 무기 조회
 	FORCEINLINE ASLWeapon* GetMainWeapon() const { return MainWeapon; }
 	

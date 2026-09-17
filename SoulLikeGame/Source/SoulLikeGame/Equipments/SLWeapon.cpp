@@ -1,16 +1,21 @@
 #include "Equipments/SLWeapon.h"
 
 #include "SLGameplayTags.h"
+#include "Animation/SLAnimInstance.h"
+#include "Character/SLCharacter.h"
 #include "Components/SLCombatComponent.h"
 #include "Data/SLMontageActionData.h"
 #include "Kismet/GameplayStatics.h"
 
 ASLWeapon::ASLWeapon()
 {
-	// 타격 대상 검출용 컴포넌트 생성
-	WeaponCollision = CreateDefaultSubobject<USLWeaponCollisionComponent>("WeaponCollision");
+	// 주·보조 무기의 타격 대상을 각각 검출할 컴포넌트 생성
+	WeaponCollision = CreateDefaultSubobject<USLWeaponCollisionComponent>("MainCollision");
+	SecondWeaponCollision = CreateDefaultSubobject<USLWeaponCollisionComponent>("SecondCollision");
+
 	// 타격 알림을 무기의 데미지 처리 함수에 연결
 	WeaponCollision->OnHitActor.AddUObject(this, &ThisClass::OnHitActor);
+	SecondWeaponCollision->OnHitActor.AddUObject(this, &ThisClass::OnHitActor);
 	
 	// 공격 태그별 기본 스태미나 비용 설정
 	StaminaCostMap.Add(SLGameplayTags::Character_Attack_Light, 7.f);
@@ -41,8 +46,17 @@ void ASLWeapon::EquipItem()
 		// 선택한 소켓으로 무기 배치
 		AttachToOwner(AttachSocket);
 		
-		// 무기의 충돌 트레이스 컴포넌트에 무기 매쉬 컴포넌트를 설정
+		// 주 판정에서 소켓 위치를 조회할 무기 메시 설정
 		WeaponCollision->SetWeaponMesh(Mesh);
+		
+		// 장착한 무기의 전투 스타일을 소유 캐릭터의 AnimInstance에 반영
+		if (ASLCharacter* OwnerCharacter = Cast<ASLCharacter>(GetOwner()))
+		{
+			if (USLAnimInstance* Anim = Cast<USLAnimInstance>(OwnerCharacter->GetMesh()->GetAnimInstance()))
+			{
+				Anim->UpdateCombatMode(CombatType);
+			}
+		}
 		
 		// 무기를 소유한 OwnerActor를 충돌에서 무시
 		WeaponCollision->AddIgnoredActor(GetOwner());
@@ -82,6 +96,34 @@ float ASLWeapon::GetAttackDamage() const
 	
 	// 배율이 등록되지 않은 공격은 기본 데미지 사용
 	return BaseDamage;
+}
+
+void ASLWeapon::ActivateCollision(EWeaponCollisionType InCollisionType)
+{
+	// 선택된 판정만 활성화; None은 기존 상태 유지
+	switch (InCollisionType)
+	{
+	case EWeaponCollisionType::MainCollision:
+		WeaponCollision->TurnOnCollision();
+		break;
+	case EWeaponCollisionType::SecondCollision:
+		SecondWeaponCollision->TurnOnCollision();
+		break;
+	}
+}
+
+void ASLWeapon::DeactivateCollision(EWeaponCollisionType InCollisionType)
+{
+	// 선택된 판정만 비활성화; 다른 판정에는 영향 없음
+	switch (InCollisionType)
+	{
+	case EWeaponCollisionType::MainCollision:
+		WeaponCollision->TurnOffCollision();
+		break;
+	case EWeaponCollisionType::SecondCollision:
+		SecondWeaponCollision->TurnOffCollision();
+		break;
+	}
 }
 
 void ASLWeapon::OnHitActor(const FHitResult& Hit)
