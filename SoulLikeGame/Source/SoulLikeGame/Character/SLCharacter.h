@@ -3,9 +3,11 @@
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
 #include "GameFramework/Character.h"
+#include "Interfaces/SLCombatInterface.h"
 // Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLCharacter.generated.h"
 
+class ASLFistWeapon;
 class USLTargetingComponent;
 // 헤더 의존성을 줄이기 위한 전방 선언
 class USLStateComponent;
@@ -20,7 +22,7 @@ class USLCombatComponent;
 
 /** 카메라와 Enhanced Input을 구성하는 3인칭 플레이어 캐릭터 */
 UCLASS()
-class SOULLIKEGAME_API ASLCharacter : public ACharacter
+class SOULLIKEGAME_API ASLCharacter : public ACharacter, public ISLCombatInterface
 {
 	GENERATED_BODY()
 
@@ -99,6 +101,12 @@ protected:
 	// 생성된 HUD 인스턴스의 가비지 컬렉션 추적
 	UPROPERTY()
 	USLPlayerHUDWidget* PlayerHUDWidget;
+	
+// 주먹 무기
+protected:
+	// 시작 시 생성할 기본 주먹 무기 클래스
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<ASLFistWeapon> FistWeaponClass;
 
 protected:
 	// CharacterMovement에 적용할 질주 속도
@@ -115,13 +123,13 @@ protected:
 	
 // Combo Section
 protected:
-	// 콤보 시퀀스 진행 중
+	// 개별 공격 종료 후의 후속 입력 유예 시간까지 포함한 콤보 유지 여부
 	bool bComboSequenceRunning = false;
-	// 콤보 입력 가능
+	// Notify로 제어하는 후속 공격 입력 허용 여부
 	bool bCanComboInput = false;
-	// 콤보 카운터
+	// 공격 종류별 몽타주 배열에서 사용할 콤보 순서
 	int32 ComboCounter = 0;
-	// 콤보 입력 여부
+	// 입력 허용 구간 종료 시 소비할 후속 공격 예약 여부
 	bool bSavedComboInput = false;
 	// 콤보 리셋 타이머 핸들
 	FTimerHandle ComboResetTimerHandle;
@@ -194,7 +202,7 @@ protected:
 	void RightTarget();
 	
 protected:
-	// 현재 상태에서 수행 가능한 일반공격
+	// 질주 여부에 따른 달리기 공격·약공격 태그 선택
 	FGameplayTag GetAttackPerform() const;
 	
 	// 공격 가능 조건 체크
@@ -214,4 +222,9 @@ public:
 	void EnableComboWindow();
 	void DisableComboWindow();
 	void AttackFinished(const float ComboResetDelay);
+	
+public:
+	// 전투 인터페이스의 타격 판정 요청을 캐릭터의 주 무기로 중계
+	virtual void ActivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) override;
+	virtual void DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) override;
 };

@@ -5,6 +5,7 @@
 
 #include "Components/SLCombatComponent.h"
 #include "Equipments/SLWeapon.h"
+#include "Interfaces/SLCombatInterface.h"
 
 UAnimNotifyState_SLWeaponCollision::UAnimNotifyState_SLWeaponCollision(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
@@ -16,17 +17,22 @@ void UAnimNotifyState_SLWeaponCollision::NotifyBegin(USkeletalMeshComponent* Mes
 {
 	Super::NotifyBegin(MeshComp, Animation, TotalDuration, EventReference);
 
-	// 애니메이션을 재생하는 액터의 전투 컴포넌트에서 주 무기 조회
-	if (const AActor* OwnerActor = MeshComp->GetOwner())
+	// 전투 컴포넌트 직접 조회 대신 소유 액터의 인터페이스로 판정 시작 요청
+	if (AActor* OwnerActor = MeshComp->GetOwner())
 	{
-		if (const USLCombatComponent* CombatComponent = OwnerActor->GetComponentByClass<USLCombatComponent>())
+		// if (const USLCombatComponent* CombatComponent = OwnerActor->GetComponentByClass<USLCombatComponent>())
+		// {
+		// 	const ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
+		// 	if (::IsValid(Weapon))
+		// 	{
+		// 		// 새 타격 구간 시작과 함께 이전 타격 기록 초기화
+		// 		Weapon->GetCollision()->TurnOnCollision();
+		// 	}
+		// }
+		
+		if (ISLCombatInterface* CombatInterface = Cast<ISLCombatInterface>(OwnerActor))
 		{
-			const ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
-			if (::IsValid(Weapon))
-			{
-				// 새 타격 구간 시작과 함께 이전 타격 기록 초기화
-				Weapon->GetCollision()->TurnOnCollision();
-			}
+			CombatInterface->ActivateWeaponCollision(CollisionType);
 		}
 	}
 }
@@ -36,16 +42,21 @@ void UAnimNotifyState_SLWeaponCollision::NotifyEnd(USkeletalMeshComponent* MeshC
 {
 	Super::NotifyEnd(MeshComp, Animation, EventReference);
 
-	// 종료 시점에 등록된 주 무기의 타격 판정 중단
-	if (const AActor* OwnerActor = MeshComp->GetOwner())
+	// 구간 시작 때와 같은 판정 타입으로 소유 액터에 판정 종료 요청
+	if (AActor* OwnerActor = MeshComp->GetOwner())
 	{
-		if (const USLCombatComponent* CombatComponent = OwnerActor->GetComponentByClass<USLCombatComponent>())
+		// if (const USLCombatComponent* CombatComponent = OwnerActor->GetComponentByClass<USLCombatComponent>())
+		// {
+		// 	const ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
+		// 	if (::IsValid(Weapon))
+		// 	{
+		// 		Weapon->GetCollision()->TurnOffCollision();
+		// 	}
+		// }
+		
+		if (ISLCombatInterface* CombatInterface = Cast<ISLCombatInterface>(OwnerActor))
 		{
-			const ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
-			if (::IsValid(Weapon))
-			{
-				Weapon->GetCollision()->TurnOffCollision();
-			}
+			CombatInterface->DeactivateWeaponCollision(CollisionType);
 		}
 	}
 }

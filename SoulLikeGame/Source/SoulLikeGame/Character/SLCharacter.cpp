@@ -14,6 +14,7 @@
 #include "UI/SLPlayerHUDWidget.h"
 #include "SLGameplayTags.h"
 #include "Components/SLTargetingComponent.h"
+#include "Equipments/SLFistWeapon.h"
 #include "Equipments/SLWeapon.h"
 #include "Interfaces/SLInteract.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -71,6 +72,16 @@ void ASLCharacter::BeginPlay()
 			// 생성된 HUD를 플레이어 화면에 표시
 			PlayerHUDWidget->AddToViewport();
 		}
+	}
+	
+	// 기본 무기인 주먹 생성·장착 및 전투 모드 활성화
+	if (FistWeaponClass)
+	{
+		FActorSpawnParameters SpawnParams;
+		// 장착 시 캐릭터의 전투 컴포넌트를 조회할 수 있도록 소유자 지정
+		SpawnParams.Owner = this;
+		ASLFistWeapon* FistWeapon = GetWorld()->SpawnActor<ASLFistWeapon>(FistWeaponClass, GetActorTransform(), SpawnParams);
+		FistWeapon->EquipItem();
 	}
 }
 
@@ -150,6 +161,18 @@ bool ASLCharacter::IsMoving() const
 bool ASLCharacter::CanToggleCombat() const
 {
 	check(StateComponent)
+	
+	// 장착·해제할 주 무기가 없는 경우 전환 차단
+	if (IsValid(CombatComponent->GetMainWeapon()) == false)
+	{
+		return false;
+	}
+	
+	// 주먹은 별도의 장착·해제 없이 전투 모드 유지
+	if (CombatComponent->GetMainWeapon()->GetCombatType() == ECombatType::MeleeFists)
+	{
+		return false;
+	}
 	
 	// 공격·구르기·일반 행동 진행 중에는 장착·해제 시작 차단
 	FGameplayTagContainer CheckTags;
@@ -347,7 +370,7 @@ void ASLCharacter::AutoToggleCombat()
 {
 	if (CombatComponent)
 	{
-		// 무기를 손에 들고 있지 않아도 강제로 손에 들도록 함
+		// 비전투 상태의 공격 입력을 무기 장착 요청으로 전환
 		if (!CombatComponent->IsCombatEnabled())
 		{
 			ToggleCombat();
@@ -425,6 +448,7 @@ bool ASLCharacter::CanPerformAttack(const FGameplayTag& AttackTypeTag) const
 	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
 	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
 	
+	// 공격 상태는 콤보 입력을 위해 허용하고 전투 모드·행동 제한·스태미나 확인
 	const float StaminaCost = CombatComponent->GetMainWeapon()->GetStaminaCost(AttackTypeTag);
 	
 	return StateComponent->IsCurrentStateEqualToAny(CheckTags) == false
@@ -440,6 +464,7 @@ void ASLCharacter::DoAttack(const FGameplayTag& AttackTypeTag)
 	
 	if (const ASLWeapon* Weapon = CombatComponent->GetMainWeapon())
 	{
+		// 공격 중 일반 이동을 막고 후속 콤보·피해량 계산에 사용할 공격 종류 기록
 		StateComponent->SetState(SLGameplayTags::Character_State_Attacking);
 		StateComponent->ToggleMovementInput(false);
 		CombatComponent->SetLastAttackType(AttackTypeTag);
@@ -449,13 +474,14 @@ void ASLCharacter::DoAttack(const FGameplayTag& AttackTypeTag)
 		UAnimMontage* Montage = Weapon->GetMontageForTag(AttackTypeTag, ComboCounter);
 		if (!Montage)
 		{
-			// 콤보 한계 도달
+			// 현재 순서의 몽타주가 없으면 같은 공격 종류의 첫 몽타주로 재조회
 			ComboCounter = 0;
 			Montage = Weapon->GetMontageForTag(AttackTypeTag, ComboCounter);
 		}
 		
 		PlayAnimMontage(Montage);
 	
+		// 공격 종류별 스태미나 차감 후 지연 회복 예약
 		const float StaminaCost = Weapon->GetStaminaCost(AttackTypeTag);
 		AttributeComponent->DecreaseStamina(StaminaCost);
 		AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
@@ -480,11 +506,12 @@ void ASLCharacter::ExecuteComboAttack(const FGameplayTag& AttackTypeTag)
 		}
 		
 		DoAttack(AttackTypeTag);
+		// 후속 공격 도중 이전 공격의 예약된 콤보 초기화 방지
 		GetWorld()->GetTimerManager().ClearTimer(ComboResetTimerHandle);
 	}
 	else if (bCanComboInput)
 	{
-		// 콤보 윈도우가 열려있을 때 -> 최적의 타이밍
+		// 입력 허용 구간에서 받은 후속 공격을 구간 종료 시 실행하도록 예약
 		bSavedComboInput = true;
 	}
 }
@@ -511,6 +538,7 @@ void ASLCharacter::DisableComboWindow()
 	
 	bCanComboInput = false;
 	
+	// 예약된 입력이 있으면 마지막 공격 종류를 유지한 채 다음 콤보 실행
 	if (bSavedComboInput)
 	{
 		bSavedComboInput = false;
@@ -532,6 +560,21 @@ void ASLCharacter::AttackFinished(const float ComboResetDelay)
 	{
 		StateComponent->ToggleMovementInput(true);
 	}
-	// ComboResetDelay 후에 콤보 시퀀스 종료
+	// 공격 종료 후에도 잠시 후속 입력을 허용한 뒤 콤보 초기화
 	GetWorld()->GetTimerManager().SetTimer(ComboResetTimerHandle, this, &ThisClass::ResetCombo, ComboResetDelay, false);
+}
+
+void ASLCharacter::ActivateWeaponCollision(EWeaponCollisionType WeaponCollisionType)
+{
+	if (CombatComponent)
+	{
+		// Notify에서 지정한 주·보조 판정의 활성화 요청을 현재 주 무기에 전달
+		CombatComponent->GetMainWeapon()->ActivateCollision(WeaponCollisionType);
+	}
+}
+
+void ASLCharacter::DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionType)
+{
+	// Notify 구간 종료에 맞춰 지정된 판정만 중단
+	CombatComponent->GetMainWeapon()->DeactivateCollision(WeaponCollisionType);
 }
