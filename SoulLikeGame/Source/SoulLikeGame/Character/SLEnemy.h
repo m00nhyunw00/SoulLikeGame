@@ -7,6 +7,7 @@
 #include "Interfaces/SLTargeting.h"
 #include "SLEnemy.generated.h"
 
+class ATargetPoint;
 class USLStateComponent;
 class USLAttributeComponent;
 
@@ -55,6 +56,15 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
 	UAnimMontage* HitReactAnimRight;
 
+protected:
+	//
+	UPROPERTY(EditAnywhere, Category="AI | Patrol")
+	TArray<ATargetPoint*> PatrolPoints;
+	
+	// 
+	UPROPERTY(VisibleAnywhere, Category = "AI | Patrol")
+	int32 PatrolIndex = 0;
+	
 // Ragdoll Section
 protected:
 	// 맞은 부위의 질량에 곱할 속도 변화 범위(cm/s). 작은 부위가 과하게 튀는 것을 방지한다.
@@ -104,4 +114,16 @@ public:
 	virtual void OnTargeted(bool bTargeted) override;
 	// 상태 컴포넌트가 존재하고 사망 상태가 아닌 경우 선택 허용
 	virtual bool CanBeTargeted() override;
+	
+public:
+	// 
+	FORCEINLINE ATargetPoint* GetPatrolPoint()
+	{
+		return PatrolPoints.Num() >= (PatrolIndex + 1) ? PatrolPoints[PatrolIndex] : nullptr;
+	}
+	// 
+	FORCEINLINE void IncrementPatrolPointIndex()
+	{
+		PatrolIndex = (PatrolIndex + 1) % PatrolPoints.Num();
+	}
 };
