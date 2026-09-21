@@ -18,7 +18,5 @@ class SOULLIKEGAME_API ISLCombatInterface
 public:
 	// 지정된 판정의 활성화·비활성화 처리를 구현 클래스에 위임
 	virtual void ActivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) = 0;
-	
 	virtual void DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) = 0;
-
 };

@@ -57,11 +57,11 @@ protected:
 	UAnimMontage* HitReactAnimRight;
 
 protected:
-	//
+	// 순찰 경로로 사용할 타깃 포인트 목록
 	UPROPERTY(EditAnywhere, Category="AI | Patrol")
 	TArray<ATargetPoint*> PatrolPoints;
 	
-	// 
+	// 현재 순찰 목표의 배열 인덱스
 	UPROPERTY(VisibleAnywhere, Category = "AI | Patrol")
 	int32 PatrolIndex = 0;
 	
@@ -76,10 +76,12 @@ protected:
 	float DeathImpulseConeHalfAngle = 10.f;
 
 private:
+	// 사망 충격 계산에 사용할 마지막 타격 정보
 	FVector LastHitLocation = FVector::ZeroVector;
 	FVector LastHitDirection = FVector::ZeroVector;
 	FName LastHitBoneName = NAME_None;
 	bool bHasDeathHit = false;
+	// 사망 처리와 래그돌 충격의 중복 실행 방지
 	bool bDeathHandled = false;
 	
 public:
@@ -116,12 +118,12 @@ public:
 	virtual bool CanBeTargeted() override;
 	
 public:
-	// 
+	// 순찰 지점 미등록 또는 인덱스 상한 초과 시 nullptr 반환
 	FORCEINLINE ATargetPoint* GetPatrolPoint()
 	{
 		return PatrolPoints.Num() >= (PatrolIndex + 1) ? PatrolPoints[PatrolIndex] : nullptr;
 	}
-	// 
+	// 다음 순찰 지점으로 순환; 비어 있지 않은 PatrolPoints 전제
 	FORCEINLINE void IncrementPatrolPointIndex()
 	{
 		PatrolIndex = (PatrolIndex + 1) % PatrolPoints.Num();

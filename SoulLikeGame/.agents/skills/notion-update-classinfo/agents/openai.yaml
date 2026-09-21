@@ -1,0 +1,4 @@
+interface:
+  display_name: "노션 클래스 정보 갱신"
+  short_description: "현재 구현을 확인해 노션 클래스·구조체·공통 정의 표 갱신"
+  default_prompt: "$notion-update-classinfo 지금까지 개발한 내용을 확인해서 노션 클래스 다이어그램 페이지의 클래스·구조체·공통 정의 표를 갱신해줘."

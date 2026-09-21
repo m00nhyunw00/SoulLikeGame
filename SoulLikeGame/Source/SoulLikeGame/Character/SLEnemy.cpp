@@ -84,6 +84,7 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 		LastHitBoneName = PointDamageEvent->HitInfo.GetComponent() == GetMesh()
 			? PointDamageEvent->HitInfo.BoneName : NAME_None;
 		LastHitDirection = PointDamageEvent->ShotDirection.GetSafeNormal();
+		// 공격 방향이 없으면 공격자 위치, 접촉면 반대 법선 순으로 보완
 		if (LastHitDirection.IsNearlyZero() && Attacker)
 		{
 			LastHitDirection = (GetActorLocation() - Attacker->GetActorLocation()).GetSafeNormal();
@@ -124,6 +125,7 @@ void ASLEnemy::OnDeath()
 	}
 	bDeathHandled = true;
 
+	// 래그돌 전환 전 이동·몽타주 중단으로 기존 동작 제어 해제
 	GetCharacterMovement()->StopMovementImmediately();
 	GetCharacterMovement()->DisableMovement();
 	StopAnimMontage();
@@ -195,10 +197,12 @@ void ASLEnemy::ApplyDeathImpulse()
 		return;
 	}
 
+	// 설정 범위 보정 후 마지막 타격 방향 주변에서 무작위 충격 방향 선택
 	const float MinSpeed = FMath::Max(0.f, FMath::Min(DeathImpulseSpeedRange.X, DeathImpulseSpeedRange.Y));
 	const float MaxSpeed = FMath::Max(MinSpeed, FMath::Max(DeathImpulseSpeedRange.X, DeathImpulseSpeedRange.Y));
 	const float ConeAngle = FMath::DegreesToRadians(FMath::Clamp(DeathImpulseConeHalfAngle, 0.f, 45.f));
 	const FVector ImpulseDirection = FMath::VRandCone(LastHitDirection, ConeAngle);
+	// 부위 질량을 곱해 속도 변화량을 충격량으로 변환
 	const FVector Impulse = ImpulseDirection * FMath::FRandRange(MinSpeed, MaxSpeed) * HitBody->GetBodyMass();
 	MeshComp->AddImpulseAtLocation(Impulse, ImpulseLocation, ImpulseBone);
 }
