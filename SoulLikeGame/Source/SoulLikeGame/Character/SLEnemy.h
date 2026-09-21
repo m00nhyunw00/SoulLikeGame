@@ -4,16 +4,19 @@
 #include "Components/SphereComponent.h"
 #include "Components/WidgetComponent.h"
 #include "GameFramework/Character.h"
+#include "Interfaces/SLCombatInterface.h"
 #include "Interfaces/SLTargeting.h"
 #include "SLEnemy.generated.h"
 
+class ASLWeapon;
+class USLCombatComponent;
 class ATargetPoint;
 class USLStateComponent;
 class USLAttributeComponent;
 
-/** 데미지 수신, 방향별 피격 반응과 사망 처리를 담당하는 적 캐릭터 */
+/** 무기 공격, 데미지 수신, 방향별 피격 반응과 사망 처리를 담당하는 적 캐릭터 */
 UCLASS()
-class SOULLIKEGAME_API ASLEnemy : public ACharacter, public ISLTargeting
+class SOULLIKEGAME_API ASLEnemy : public ACharacter, public ISLTargeting, public ISLCombatInterface
 {
 	GENERATED_BODY()
 	
@@ -29,6 +32,10 @@ protected:
 	// 사망 등 다른 시스템에서 조회할 캐릭터 상태 관리
 	UPROPERTY(VisibleAnywhere)
 	USLStateComponent* StateComponent;
+	
+	// 주 무기와 전투 모드, 마지막 공격 종류 관리
+	UPROPERTY(VisibleAnywhere)
+	USLCombatComponent* CombatComponent;
 	
 	// LockOn 선택 시 표시할 화면 공간 위젯
 	UPROPERTY(VisibleAnywhere)
@@ -64,6 +71,11 @@ protected:
 	// 현재 순찰 목표의 배열 인덱스
 	UPROPERTY(VisibleAnywhere, Category = "AI | Patrol")
 	int32 PatrolIndex = 0;
+	
+protected:
+	// 시작 시 생성해 장착할 기본 무기 클래스
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<ASLWeapon> DefaultWeaponClass;
 	
 // Ragdoll Section
 protected:
@@ -116,6 +128,12 @@ public:
 	virtual void OnTargeted(bool bTargeted) override;
 	// 상태 컴포넌트가 존재하고 사망 상태가 아닌 경우 선택 허용
 	virtual bool CanBeTargeted() override;
+	
+	// Notify의 주·보조 타격 판정 요청을 현재 무기로 중계
+	virtual void ActivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) override;
+	virtual void DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) override;
+	// 공격 태그에 맞는 몽타주를 무작위 재생하고 종료 델리게이트 연결
+	virtual void PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate) override;
 	
 public:
 	// 순찰 지점 미등록 또는 인덱스 상한 초과 시 nullptr 반환

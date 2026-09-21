@@ -3,8 +3,10 @@
 #include "SLGameplayTags.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SLAttributeComponent.h"
+#include "Components/SLCombatComponent.h"
 #include "Components/SLStateComponent.h"
 #include "Engine/DamageEvents.h"
+#include "Equipments/SLWeapon.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
@@ -35,9 +37,10 @@ ASLEnemy::ASLEnemy()
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 	GetMesh()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 	
-	// 능력치 및 캐릭터 상태 관리 컴포넌트 구성
+	// 능력치·행동 상태·무기 관리 컴포넌트 구성
 	AttributeComponent = CreateDefaultSubobject<USLAttributeComponent>(TEXT("Attribute"));
 	StateComponent = CreateDefaultSubobject<USLStateComponent>(TEXT("State"));
+	CombatComponent = CreateDefaultSubobject<USLCombatComponent>(TEXT("Combat"));
 	
 	// 체력 소진 알림을 적의 사망 처리에 연결
 	AttributeComponent->OnDeath.AddUObject(this, &ThisClass::OnDeath);
@@ -47,6 +50,18 @@ void ASLEnemy::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	// 무기 장착
+	if (DefaultWeaponClass)
+	{
+		// 무기가 적의 전투 컴포넌트와 장착 소켓을 찾도록 소유자 지정
+		FActorSpawnParameters Params;
+		Params.Owner = this;
+	
+		ASLWeapon* Weapon = GetWorld()->SpawnActor<ASLWeapon>(DefaultWeaponClass, GetActorTransform(), Params);
+		// 장착 소켓을 사용하도록 EquipItem 호출 전에 전투 모드 활성화
+		CombatComponent->SetCombatEnabled(true);
+		Weapon->EquipItem();
+	}
 }
 
 void ASLEnemy::Tick(float DeltaTime)
@@ -301,5 +316,52 @@ bool ASLEnemy::CanBeTargeted()
 	FGameplayTagContainer TagCheck;
 	TagCheck.AddTag(SLGameplayTags::Character_State_Death);
 	return StateComponent->IsCurrentStateEqualToAny(TagCheck) == false;
+}
+
+void ASLEnemy::ActivateWeaponCollision(EWeaponCollisionType WeaponCollisionType)
+{
+	if (CombatComponent)
+	{
+		CombatComponent->GetMainWeapon()->ActivateCollision(WeaponCollisionType);
+	}
+}
+
+void ASLEnemy::DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionType)
+{
+	if (CombatComponent)
+	{
+		CombatComponent->GetMainWeapon()->DeactivateCollision(WeaponCollisionType);
+	}
+}
+
+void ASLEnemy::PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate)
+{
+	check(StateComponent);
+	check(CombatComponent);
+	check(AttributeComponent);
+	
+	if (const ASLWeapon* Weapon = CombatComponent->GetMainWeapon())
+	{
+		// 공격 상태와 데미지 배율 계산용 공격 종류 기록 후 스태미나 회복 중단
+		StateComponent->SetState(SLGameplayTags::Character_State_Attacking);
+		CombatComponent->SetLastAttackType(AttackTypeTag);
+		AttributeComponent->ToggleStaminaRegeneration(false);
+		
+		if (UAnimMontage* Montage = Weapon->GetRandomMontageForTag(AttackTypeTag))
+		{
+			if (UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance())
+			{
+				// 종료 콜백 연결에 앞서 공격 몽타주 재생
+				AnimInstance->Montage_Play(Montage);
+				// 몽타주 인자 생략으로 모든 활성 몽타주의 종료 델리게이트 설정
+				AnimInstance->Montage_SetEndDelegate(MontageEndedDelegate);
+			}
+		}
+		
+		// 공격 종류별 스태미나 차감 후 지연 회복 예약
+		const float StaminaCost = Weapon->GetStaminaCost(AttackTypeTag);
+		AttributeComponent->DecreaseStamina(StaminaCost);
+		AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
+	}
 }
 

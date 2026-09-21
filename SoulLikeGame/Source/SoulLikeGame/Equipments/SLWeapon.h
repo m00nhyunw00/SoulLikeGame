@@ -70,6 +70,8 @@ public:
 	
 	// 행동 태그와 인덱스로 무기별 몽타주 조회
 	UAnimMontage* GetMontageForTag(const FGameplayTag& Tag, const int32 Index = 0) const;
+	// 무기에 설정된 행동 태그별 몽타주 중 하나를 무작위로 조회
+	UAnimMontage* GetRandomMontageForTag(const FGameplayTag& Tag) const;
 	
 	// 공격별 소모 스태미나 조회
 	float GetStaminaCost(const FGameplayTag& InTag) const;

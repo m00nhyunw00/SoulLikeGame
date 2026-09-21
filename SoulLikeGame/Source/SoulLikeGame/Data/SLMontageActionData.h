@@ -30,6 +30,7 @@ protected:
 	
 public:
 	// 태그와 배열 인덱스로 몽타주 조회; Index는 0 이상을 전제로 사용
-	UAnimMontage* GetMontageForTag(const FGameplayTag& GroupTag, const int32 Index);
-	
+	UAnimMontage* GetMontageForTag(const FGameplayTag& GroupTag, const int32 Index) const;
+	// 태그의 몽타주 목록에서 무작위 조회; 태그 미등록 시 nullptr 반환
+	UAnimMontage* GetRandomMontageForTag(const FGameplayTag& GroupTag) const;
 };

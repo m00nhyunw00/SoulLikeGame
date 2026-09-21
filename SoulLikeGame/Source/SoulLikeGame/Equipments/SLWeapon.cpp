@@ -69,6 +69,12 @@ UAnimMontage* ASLWeapon::GetMontageForTag(const FGameplayTag& Tag, const int32 I
 	return MontageActionData->GetMontageForTag(Tag, Index);
 }
 
+UAnimMontage* ASLWeapon::GetRandomMontageForTag(const FGameplayTag& Tag) const
+{
+	// 무기별 데이터 에셋에 몽타주 선택 위임
+	return MontageActionData->GetRandomMontageForTag(Tag);
+}
+
 float ASLWeapon::GetStaminaCost(const FGameplayTag& InTag) const
 {
 	if (StaminaCostMap.Contains(InTag))
