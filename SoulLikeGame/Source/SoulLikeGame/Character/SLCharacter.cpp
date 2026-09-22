@@ -504,7 +504,7 @@ void ASLCharacter::Interact()
 	ObjectTypes,
 	false,
 	ActorsToIgnore,
-	EDrawDebugTrace::ForDuration,
+	EDrawDebugTrace::None,
 	OutHit,
 	true
 	);
