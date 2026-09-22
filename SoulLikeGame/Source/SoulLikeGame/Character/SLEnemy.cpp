@@ -237,64 +237,13 @@ void ASLEnemy::ImpactEffect(const FVector& Location)
 
 void ASLEnemy::HitReaction(const AActor* Attacker)
 {
-	if (UAnimMontage* HitReactAnimMontage = GetHitReactAnimation(Attacker))
-	{
-		float DelaySeconds = PlayAnimMontage(HitReactAnimMontage);
-	}
-}
-
-UAnimMontage* ASLEnemy::GetHitReactAnimation(const AActor* Attacker) const
-{
-	// 적 위치에서 공격자를 바라보는 회전 계산
-	const FRotator LookAtRotation = UKismetMathLibrary::FindLookAtRotation(GetActorLocation(), Attacker->GetActorLocation());
-	// 현재 회전 - 공격자 방향을 정규화; 양의 Yaw는 왼쪽, 음의 Yaw는 오른쪽
-	const FRotator DeltaRotation = UKismetMathLibrary::NormalizedDeltaRotator(GetActorRotation(), LookAtRotation);
-	// 높이 차이를 제외한 수평 각도로 방향 판정
-	const float DeltaZ = DeltaRotation.Yaw;
+	check(CombatComponent)
 	
-	EHitDirection HitDirection = EHitDirection::Front;
-	
-	if (UKismetMathLibrary::InRange_FloatFloat(DeltaZ, -45.f, 45.f))
+	// 장착 무기의 피격 몽타주 조회·재생; AI 공격·이동 제한은 별도 처리 필요
+	if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
 	{
-		HitDirection = EHitDirection::Front;
-		UE_LOG(LogTemp, Log, TEXT("Front"));
+		PlayAnimMontage(HitReactAnimMontage);
 	}
-	else if (UKismetMathLibrary::InRange_FloatFloat(DeltaZ, 45.f, 135.f))
-	{
-		HitDirection = EHitDirection::Left;
-		UE_LOG(LogTemp, Log, TEXT("Left"));
-	}
-	else if (UKismetMathLibrary::InRange_FloatFloat(DeltaZ, 135.f, 180.f)
-		|| UKismetMathLibrary::InRange_FloatFloat(DeltaZ, -180.f, -135.f))
-	{
-		HitDirection = EHitDirection::Back;
-		UE_LOG(LogTemp, Log, TEXT("Back"));
-	}
-	else if (UKismetMathLibrary::InRange_FloatFloat(DeltaZ, -135.f, -45.f))
-	{
-		HitDirection = EHitDirection::Right;
-		UE_LOG(LogTemp, Log, TEXT("Right"));
-	}
-	
-	// 판정된 방향에 대응하는 에디터 지정 몽타주 선택
-	UAnimMontage* SelectedMontage = nullptr;
-	switch (HitDirection)
-	{
-	case EHitDirection::Front:
-		SelectedMontage = HitReactAnimFront;
-		break;
-	case EHitDirection::Back:
-		SelectedMontage = HitReactAnimBack;
-		break;
-	case EHitDirection::Left:
-		SelectedMontage = HitReactAnimLeft;
-		break;
-	case EHitDirection::Right:
-		SelectedMontage = HitReactAnimRight;
-		break;
-	}
-	
-	return SelectedMontage;
 }
 
 void ASLEnemy::OnTargeted(bool bTargeted)
@@ -364,4 +313,3 @@ void ASLEnemy::PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& Monta
 		AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
 	}
 }
-

@@ -6,6 +6,7 @@
 #include "Components/SLCombatComponent.h"
 #include "Data/SLMontageActionData.h"
 #include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetMathLibrary.h"
 
 ASLWeapon::ASLWeapon()
 {
@@ -50,7 +51,7 @@ void ASLWeapon::EquipItem()
 		WeaponCollision->SetWeaponMesh(Mesh);
 		
 		// 장착한 무기의 전투 스타일을 소유 캐릭터의 AnimInstance에 반영
-		if (ASLCharacter* OwnerCharacter = Cast<ASLCharacter>(GetOwner()))
+		if (ACharacter* OwnerCharacter = Cast<ACharacter>(GetOwner()))
 		{
 			if (USLAnimInstance* Anim = Cast<USLAnimInstance>(OwnerCharacter->GetMesh()->GetAnimInstance()))
 			{
@@ -73,6 +74,60 @@ UAnimMontage* ASLWeapon::GetRandomMontageForTag(const FGameplayTag& Tag) const
 {
 	// 무기별 데이터 에셋에 몽타주 선택 위임
 	return MontageActionData->GetRandomMontageForTag(Tag);
+}
+
+UAnimMontage* ASLWeapon::GetHitReactMontage(const AActor* Attacker) const
+{
+	// 무기 위치에서 공격자를 바라보는 회전 계산
+	const FRotator LookAtRotation = UKismetMathLibrary::FindLookAtRotation(GetActorLocation(), Attacker->GetActorLocation());
+	// 무기 회전과 공격자 방향의 차이 정규화; 양의 Yaw는 왼쪽, 음의 Yaw는 오른쪽
+	const FRotator DeltaRotation = UKismetMathLibrary::NormalizedDeltaRotator(GetActorRotation(), LookAtRotation);
+	// 높이 차이를 제외한 수평 각도로 방향 판정
+	const float DeltaZ = DeltaRotation.Yaw;
+	
+	EHitDirection HitDirection = EHitDirection::Front;
+	
+	if (UKismetMathLibrary::InRange_FloatFloat(DeltaZ, -45.f, 45.f))
+	{
+		HitDirection = EHitDirection::Front;
+		UE_LOG(LogTemp, Log, TEXT("Front"));
+	}
+	else if (UKismetMathLibrary::InRange_FloatFloat(DeltaZ, 45.f, 135.f))
+	{
+		HitDirection = EHitDirection::Left;
+		UE_LOG(LogTemp, Log, TEXT("Left"));
+	}
+	else if (UKismetMathLibrary::InRange_FloatFloat(DeltaZ, 135.f, 180.f)
+		|| UKismetMathLibrary::InRange_FloatFloat(DeltaZ, -180.f, -135.f))
+	{
+		HitDirection = EHitDirection::Back;
+		UE_LOG(LogTemp, Log, TEXT("Back"));
+	}
+	else if (UKismetMathLibrary::InRange_FloatFloat(DeltaZ, -135.f, -45.f))
+	{
+		HitDirection = EHitDirection::Right;
+		UE_LOG(LogTemp, Log, TEXT("Right"));
+	}
+	
+	// HitReaction 그룹의 전방·후방·좌측·우측 배열 순서에 맞춰 몽타주 조회
+	UAnimMontage* SelectedMontage = nullptr;
+	switch (HitDirection)
+	{
+	case EHitDirection::Front:
+		SelectedMontage = GetMontageForTag(SLGameplayTags::Character_Action_HitReaction, 0);
+		break;
+	case EHitDirection::Back:
+		SelectedMontage = GetMontageForTag(SLGameplayTags::Character_Action_HitReaction, 1);;
+		break;
+	case EHitDirection::Left:
+		SelectedMontage = GetMontageForTag(SLGameplayTags::Character_Action_HitReaction, 2);;
+		break;
+	case EHitDirection::Right:
+		SelectedMontage = GetMontageForTag(SLGameplayTags::Character_Action_HitReaction, 3);;
+		break;
+	}
+	
+	return SelectedMontage;
 }
 
 float ASLWeapon::GetStaminaCost(const FGameplayTag& InTag) const

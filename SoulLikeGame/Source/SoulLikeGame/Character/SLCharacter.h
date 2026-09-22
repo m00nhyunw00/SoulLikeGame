@@ -77,7 +77,7 @@ private:
 	UInputAction* RightTargetAction;
 	
 private:
-	// 스태미나 수치와 소비를 관리하는 ActorComponent
+	// 체력·스태미나와 사망 알림을 관리하는 ActorComponent
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	USLAttributeComponent* AttributeComponent;
 
@@ -92,6 +92,29 @@ private:
 	// 록온 대상 탐색·전환과 추적 회전 관리
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	USLTargetingComponent* TargetingComponent;
+	
+// Effect Section
+protected:
+	// 포인트 데미지의 접촉 지점에서 재생할 타격 효과
+	UPROPERTY(EditAnywhere, Category="Effect")
+	USoundCue* ImpactSound;
+	
+	UPROPERTY(EditAnywhere, Category="Effect")
+	UParticleSystem* ImpactParticle;
+	
+// Montage Section
+protected:
+	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
+	UAnimMontage* HitReactAnimFront;
+	
+	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
+	UAnimMontage* HitReactAnimBack;
+	
+	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
+	UAnimMontage* HitReactAnimLeft;
+
+	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
+	UAnimMontage* HitReactAnimRight;
 	
 protected:
 	// BeginPlay에서 생성할 플레이어 HUD 위젯 클래스
@@ -159,6 +182,38 @@ public:
 	// AnimInstance 등 외부 객체에서 상태 컴포넌트 조회
 	FORCEINLINE USLStateComponent* GetStateComponent() const { return StateComponent; }
 
+	// 데미지의 체력 반영과 포인트 데미지의 피격 연출 처리
+	virtual float TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
+	// 이동·몽타주 중단 후 래그돌 전환 및 마지막 타격 충격 적용
+	virtual void OnDeath();
+	// 접촉 지점에 피격 사운드와 파티클 재생
+	void ImpactEffect(const FVector& Location);
+	// 주 무기에서 조회한 방향별 피격 몽타주 재생
+	void HitReaction(const AActor* Attacker);
+	
+// Ragdoll Section
+protected:
+	// 맞은 부위의 질량에 곱할 속도 변화 범위(cm/s). 작은 부위가 과하게 튀는 것을 방지한다.
+	UPROPERTY(EditDefaultsOnly, Category="Ragdoll|Death Impulse", meta=(ClampMin="0", Units="cm/s"))
+	FVector2D DeathImpulseSpeedRange = FVector2D(100.f, 180.f);
+
+	// 마지막 공격 방향을 중심으로 허용할 무작위 방향 편차(도).
+	UPROPERTY(EditDefaultsOnly, Category="Ragdoll|Death Impulse", meta=(ClampMin="0", ClampMax="45", Units="deg"))
+	float DeathImpulseConeHalfAngle = 10.f;
+
+private:
+	// 사망 충격 계산에 사용할 마지막 타격 정보
+	FVector LastHitLocation = FVector::ZeroVector;
+	FVector LastHitDirection = FVector::ZeroVector;
+	FName LastHitBoneName = NAME_None;
+	bool bHasDeathHit = false;
+	// 사망 처리와 래그돌 충격의 중복 실행 방지
+	bool bDeathHandled = false;
+	
+protected:
+	// 래그돌 전환 후 마지막 피격 부위에 한 번만 충격을 준다.
+	void ApplyDeathImpulse();
+	
 protected:
 	// 속도와 가속도를 함께 확인한 실제 이동 여부
 	bool IsMoving() const;

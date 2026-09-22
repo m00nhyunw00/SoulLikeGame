@@ -48,20 +48,6 @@ protected:
 	
 	UPROPERTY(EditAnywhere, Category="Effect")
 	UParticleSystem* ImpactParticle;
-	
-// Montage Section
-protected:
-	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
-	UAnimMontage* HitReactAnimFront;
-	
-	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
-	UAnimMontage* HitReactAnimBack;
-	
-	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
-	UAnimMontage* HitReactAnimLeft;
-
-	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
-	UAnimMontage* HitReactAnimRight;
 
 protected:
 	// 순찰 경로로 사용할 타깃 포인트 목록
@@ -120,8 +106,6 @@ protected:
 	void ImpactEffect(const FVector& Location);
 	// 공격자 위치에 맞는 피격 몽타주 재생
 	void HitReaction(const AActor* Attacker);
-	// 공격자와의 수평 각도 차이로 전후좌우 피격 몽타주 선택
-	UAnimMontage* GetHitReactAnimation(const AActor* Attacker) const;
 	
 public:
 	// 록온 선택 여부에 따라 표시 위젯 갱신

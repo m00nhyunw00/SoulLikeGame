@@ -29,6 +29,20 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment")
 	ECombatType CombatType = ECombatType::SwordShield;
 	
+// Montage Section
+protected:
+	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
+	UAnimMontage* HitReactAnimFront;
+	
+	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
+	UAnimMontage* HitReactAnimBack;
+	
+	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
+	UAnimMontage* HitReactAnimLeft;
+
+	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
+	UAnimMontage* HitReactAnimRight;
+	
 	// 무기별 행동 태그와 몽타주 목록을 연결하는 데이터 에셋
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment | Animation")
 	USLMontageActionData* MontageActionData;
@@ -72,6 +86,8 @@ public:
 	UAnimMontage* GetMontageForTag(const FGameplayTag& Tag, const int32 Index = 0) const;
 	// 무기에 설정된 행동 태그별 몽타주 중 하나를 무작위로 조회
 	UAnimMontage* GetRandomMontageForTag(const FGameplayTag& Tag) const;
+	// 무기 기준 공격자 방향에 대응하는 피격 몽타주 조회
+	UAnimMontage* GetHitReactMontage(const AActor* Attacker) const;
 	
 	// 공격별 소모 스태미나 조회
 	float GetStaminaCost(const FGameplayTag& InTag) const;

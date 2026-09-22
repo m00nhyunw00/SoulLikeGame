@@ -11,6 +11,8 @@ namespace SLGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_Rolling);
 	// 장착·해제 등 일반 행동 진행 상태
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_GeneralAction);
+	// 피격 상태
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_Hit);
 	// 체력 소진 후 기록할 사망 상태
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_Death);
 	
@@ -18,6 +20,8 @@ namespace SLGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_Equip);
 	// 장착 해제 행동 식별 및 몽타주 그룹 조회용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_Unequip);
+	// 무기 데이터 에셋의 방향별 피격 몽타주 그룹 조회용 태그
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_HitReaction);
 	
 	// 일반공격용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Light);
