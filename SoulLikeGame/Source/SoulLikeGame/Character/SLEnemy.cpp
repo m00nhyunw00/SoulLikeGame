@@ -1,5 +1,7 @@
 #include "Character/SLEnemy.h"
 
+#include "AIController.h"
+#include "BrainComponent.h"
 #include "SLGameplayTags.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SLAttributeComponent.h"
@@ -10,13 +12,19 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "Perception/AISense_Damage.h"
 #include "PhysicsEngine/BodyInstance.h"
 #include "PhysicsEngine/ConstraintInstance.h"
 #include "Sound/SoundCue.h"
+#include "UI/SLStatBarWidget.h"
 
 ASLEnemy::ASLEnemy()
 {
 	PrimaryActorTick.bCanEverTick = true;
+	
+	// 서서히 회전하도록 설정
+	bUseControllerRotationYaw = false;
+	GetCharacterMovement()->bOrientRotationToMovement = true;
 	
 	// 타겟팅 전용 구체 구성; 카메라의 Visibility 트레이스에 검출되도록 설정
 	TargetingSphereComponent = CreateDefaultSubobject<USphereComponent>(TEXT("TargetingSphere"));
@@ -32,6 +40,14 @@ ASLEnemy::ASLEnemy()
 	LockOnWidgetComponent->SetDrawSize(FVector2D(30.f,30.f));
 	LockOnWidgetComponent->SetWidgetSpace(EWidgetSpace::Screen);
 	LockOnWidgetComponent->SetVisibility(false);
+	
+	// Health Bar 생성
+	HealthBarWidgetComponent = CreateDefaultSubobject<UWidgetComponent>(TEXT("HealthBarWidgetComponent"));
+	HealthBarWidgetComponent->SetupAttachment(GetRootComponent());
+	HealthBarWidgetComponent->SetRelativeLocation(FVector(0.f, 0.f, 100.f));
+	HealthBarWidgetComponent->SetDrawSize(FVector2D(100.f, 10.f));
+	HealthBarWidgetComponent->SetWidgetSpace(EWidgetSpace::Screen);
+	HealthBarWidgetComponent->SetVisibility(false);
 
 	// 적의 캡슐과 메시가 카메라를 가로막지 않도록 설정
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
@@ -44,6 +60,7 @@ ASLEnemy::ASLEnemy()
 	
 	// 체력 소진 알림을 적의 사망 처리에 연결
 	AttributeComponent->OnDeath.AddUObject(this, &ThisClass::OnDeath);
+	AttributeComponent->OnAttributeChanged.AddUObject(this, &ThisClass::OnAttributeChanged);
 }
 
 void ASLEnemy::BeginPlay()
@@ -62,6 +79,9 @@ void ASLEnemy::BeginPlay()
 		CombatComponent->SetCombatEnabled(true);
 		Weapon->EquipItem();
 	}
+	
+	// 체력바 설정
+	SetupHealthBar();
 }
 
 void ASLEnemy::Tick(float DeltaTime)
@@ -119,6 +139,9 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근
 	if (PointDamageEvent)
 	{
+		// AI가 데미지를 인식할 수 있도록 알려줌
+		UAISense_Damage::ReportDamageEvent(GetWorld(), this, EventInstigator->GetPawn(), ActualDamage, LastHitLocation, LastHitLocation);
+		
 		// 실제 접촉 지점에 타격 효과 재생
 		ImpactEffect(PointDamageEvent->HitInfo.ImpactPoint);
 		
@@ -134,6 +157,12 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 
 void ASLEnemy::OnDeath()
 {
+	// Stop Behavior Tree
+	if (AAIController* AIController = Cast<AAIController>(GetController()))
+	{
+		AIController->GetBrainComponent()->StopLogic(TEXT("Death"));
+	}
+	
 	if (bDeathHandled)
 	{
 		return;
@@ -183,6 +212,38 @@ void ASLEnemy::OnDeath()
 		ApplyDeathImpulse();
 	}
 	bHasDeathHit = false;
+}
+
+void ASLEnemy::OnAttributeChanged(ESLAttributeType AttributeType, float InValue)
+{
+	if (AttributeType == ESLAttributeType::Health)
+	{
+		if (HealthBarWidgetComponent)
+		{
+			if (const USLStatBarWidget* StatBar = Cast<USLStatBarWidget>(HealthBarWidgetComponent->GetWidget()))
+			{
+				StatBar->SetRatio(InValue);
+			}
+		}
+	}
+}
+
+void ASLEnemy::SetupHealthBar()
+{
+	if (HealthBarWidgetComponent)
+	{
+		if (USLStatBarWidget* StatBar = Cast<USLStatBarWidget>(HealthBarWidgetComponent->GetWidget()))
+		{
+			// 컬러 설정
+			StatBar->FillColorAndOpacity = FLinearColor::Red;
+		}
+	}
+	
+	// 체력 초기값 설정
+	if (AttributeComponent)
+	{
+		AttributeComponent->BroadcastAttributeChanged(ESLAttributeType::Health);
+	}
 }
 
 void ASLEnemy::ApplyDeathImpulse()
@@ -311,5 +372,13 @@ void ASLEnemy::PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& Monta
 		const float StaminaCost = Weapon->GetStaminaCost(AttackTypeTag);
 		AttributeComponent->DecreaseStamina(StaminaCost);
 		AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
+	}
+}
+
+void ASLEnemy::ToggleHealthBarVisibility(bool bVisibility)
+{
+	if (HealthBarWidgetComponent)
+	{
+		HealthBarWidgetComponent->SetVisibility(bVisibility);
 	}
 }

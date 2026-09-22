@@ -61,7 +61,7 @@ void USLAttributeComponent::BroadcastAttributeChanged(ESLAttributeType InAttribu
 			Ratio = GetStaminaRatio();
 			break;
 		case ESLAttributeType::Health:
-			// 체력 비율 계산 미구현; 현재 기본값 0 전달
+			Ratio = GetHealthRatio();
 			break;
 		}
 		

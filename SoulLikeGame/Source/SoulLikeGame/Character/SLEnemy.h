@@ -40,6 +40,10 @@ protected:
 	// LockOn 선택 시 표시할 화면 공간 위젯
 	UPROPERTY(VisibleAnywhere)
 	UWidgetComponent* LockOnWidgetComponent;
+	
+	// Health Bar 위젯
+	UPROPERTY(VisibleAnywhere)
+	UWidgetComponent* HealthBarWidgetComponent;
 
 // Effect Section
 protected:
@@ -94,9 +98,11 @@ public:
 	// 데미지를 체력에 반영하고 포인트 데미지의 피격 연출 처리
 	virtual float TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
-public:
+protected:
 	// 사망 알림 수신 후 캡슐 충돌 해제 및 래그돌 전환
 	virtual void OnDeath();
+	void OnAttributeChanged(ESLAttributeType AttributeType, float InValue);
+	void SetupHealthBar();
 	
 protected:
 	// 래그돌 전환 후 마지막 피격 부위에 한 번만 충격을 준다.
@@ -119,6 +125,8 @@ public:
 	// 공격 태그에 맞는 몽타주를 무작위 재생하고 종료 델리게이트 연결
 	virtual void PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate) override;
 	
+	// 체력바 토글
+	void ToggleHealthBarVisibility(bool bVisibility);
 public:
 	// 순찰 지점 미등록 또는 인덱스 상한 초과 시 nullptr 반환
 	FORCEINLINE ATargetPoint* GetPatrolPoint()

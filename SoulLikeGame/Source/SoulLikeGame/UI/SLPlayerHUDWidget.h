@@ -19,6 +19,8 @@ protected:
 	// 동일한 이름의 WBP 자식 위젯과 자동 바인딩
 	UPROPERTY(meta = (BindWidget), BlueprintReadWrite)
 	USLStatBarWidget* StaminaBarWidget;
+	UPROPERTY(meta = (BindWidget), BlueprintReadWrite)
+	USLStatBarWidget* HealthBarWidget;
 	
 public:
 	USLPlayerHUDWidget(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());

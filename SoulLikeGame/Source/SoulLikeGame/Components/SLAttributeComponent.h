@@ -61,8 +61,9 @@ public:
 	FORCEINLINE float GetBaseHealth() const { return BaseHealth; }
 	FORCEINLINE float GetMaxHealth() const { return MaxHealth; }
 	
-	// UI에 전달할 현재 스태미나 비율 계산
+	// UI에 전달할 현재 스태미나, 체력 비율 계산
 	FORCEINLINE float GetStaminaRatio() const { return BaseStamina / MaxStamina; }
+	FORCEINLINE float GetHealthRatio() const { return BaseHealth / MaxHealth; }
 	
 	// 지정 비용을 지불할 수 있는지 확인
 	bool CheckHasEnoughStamina(float StaminaCost) const;

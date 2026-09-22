@@ -19,6 +19,7 @@ protected:
 	UPROPERTY(meta=(BindWidget),BlueprintReadWrite)
 	UProgressBar* StatBar;
 	
+public:
 	// 위젯 용도에 따라 지정할 바 채우기 색상
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="StatBar")
 	FLinearColor FillColorAndOpacity = FLinearColor::Red;

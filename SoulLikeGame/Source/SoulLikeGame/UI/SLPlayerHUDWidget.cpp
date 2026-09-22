@@ -20,8 +20,10 @@ void USLPlayerHUDWidget::NativeConstruct()
 		{
 			// Attribute 변경 알림 구독
 			Attribute->OnAttributeChanged.AddUObject(this, &ThisClass::OnAttributeChanged);
-			// HUD 생성 직후 현재 스태미나 값으로 초기화
+			// HUD 생성 직후 현재 스태미나, 체력 값으로 초기화
 			Attribute->BroadcastAttributeChanged(ESLAttributeType::Stamina);
+			Attribute->BroadcastAttributeChanged(ESLAttributeType::Health);
+
 		}
 	}
 }
@@ -36,6 +38,7 @@ void USLPlayerHUDWidget::OnAttributeChanged(ESLAttributeType AttributeType, floa
 			StaminaBarWidget->SetRatio(InValue);
 			break;
 		case ESLAttributeType::Health:
+			HealthBarWidget->SetRatio(InValue);
 			break;
 	}
 }

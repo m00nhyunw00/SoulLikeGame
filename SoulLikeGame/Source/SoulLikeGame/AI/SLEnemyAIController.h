@@ -4,6 +4,7 @@
 #include "AIController.h"
 #include "SLEnemyAIController.generated.h"
 
+class ASLEnemy;
 /** 적의 행동 트리 실행과 감지 정보 기반 플레이어 타깃 갱신을 담당하는 AI 컨트롤러 */
 UCLASS()
 class SOULLIKEGAME_API ASLEnemyAIController : public AAIController
@@ -21,6 +22,10 @@ protected:
 	
 	// 빙의 중 실행하는 타깃 갱신 타이머 관리
 	FTimerHandle TimerHandle;
+	
+	// 조종 중인 Enemy 객체
+	UPROPERTY()
+	ASLEnemy* ControlledEnemy;
 	
 public:
 	ASLEnemyAIController();
