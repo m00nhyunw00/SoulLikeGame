@@ -11,14 +11,13 @@ class SOULLIKEGAME_API ASLEquipment : public AActor
 	GENERATED_BODY()
 	
 public:
-	// 에디터에서 지정할 장비 메시 에셋
+	// Static Mesh 장비에 적용할 메시 에셋
 	UPROPERTY(EditAnywhere, Category = "Equipment | Mesh")
 	UStaticMesh* MeshAsset;
 	
-	// 장비의 루트이자 화면 표시용 메시 컴포넌트
+	// Static Mesh·Skeletal Mesh 장비가 공유하는 루트 메시 참조
 	UPROPERTY(VisibleAnywhere, Category = "Equipment | Mesh")
-	UStaticMeshComponent* Mesh;
-
+	UMeshComponent* Mesh;
 	
 public:	
 	ASLEquipment();
@@ -29,7 +28,7 @@ protected:
 public:	
 	virtual void Tick(float DeltaTime) override;
 
-	// 에디터 변경 및 액터 생성 시 메시 에셋 반영
+	// 에디터 변경 및 액터 생성 시 Static Mesh 에셋 반영
 	virtual void OnConstruction(const FTransform& Transform) override;
 	
 public:

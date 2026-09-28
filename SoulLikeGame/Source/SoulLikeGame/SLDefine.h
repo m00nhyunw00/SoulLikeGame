@@ -60,3 +60,14 @@ enum class EAIBehavior : uint8
 	MeleeAttack,
 	Approach,
 };
+
+// 방어구 타입
+UENUM(BlueprintType)
+enum class EArmourType : uint8
+{
+	Helmet,
+	Chest,
+	Pants,
+	Boots,
+	Gloves,
+};

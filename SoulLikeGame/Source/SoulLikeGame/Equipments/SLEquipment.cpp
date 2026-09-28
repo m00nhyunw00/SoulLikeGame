@@ -28,10 +28,10 @@ void ASLEquipment::OnConstruction(const FTransform& Transform)
 {
 	Super::OnConstruction(Transform);
 	
-	// 지정된 에셋을 실제 메시 컴포넌트에 반영
-	if (MeshAsset)
+	// Static Mesh 컴포넌트에만 에셋을 적용하여 Skeletal Mesh 방어구 제외
+	if (UStaticMeshComponent* StaticMesh = Cast<UStaticMeshComponent>(Mesh))
 	{
-		Mesh->SetStaticMesh(MeshAsset);
+		StaticMesh->SetStaticMesh(MeshAsset);
 	}
 }
 
