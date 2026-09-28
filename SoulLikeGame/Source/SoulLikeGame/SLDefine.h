@@ -51,4 +51,12 @@ enum class EWeaponCollisionType : uint8
 	SecondCollision,
 };
 
-
+// AI 행동 패턴
+UENUM(BlueprintType)
+enum class EAIBehavior : uint8
+{
+	Idle,
+	Patrol,
+	MeleeAttack,
+	Approach,
+};

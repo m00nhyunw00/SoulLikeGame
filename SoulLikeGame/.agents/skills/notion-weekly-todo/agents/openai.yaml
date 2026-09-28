@@ -1,0 +1,4 @@
+interface:
+  display_name: "노션 주간 검토 사항"
+  short_description: "이월 항목과 일일 검토 사항으로 주간 체크리스트 갱신"
+  default_prompt: "$notion-weekly-todo로 이번 주 향후 개선 및 검토 사항 종합을 작성해줘. 같은 항목은 하나로 합치고, 취합 대상 중 하나라도 체크되어 있으면 체크하고 모두 미체크이면 미체크로 반영해줘."

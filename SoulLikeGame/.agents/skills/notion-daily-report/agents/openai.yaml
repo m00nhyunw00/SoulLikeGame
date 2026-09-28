@@ -1,4 +1,4 @@
 interface:
   display_name: "Notion 일일보고서"
-  short_description: "오늘 작업과 문제 해결을 정리하고 사용자 작성 공간을 두는 노션 일일보고서"
-  default_prompt: "$notion-daily-report 오늘 작업을 확인해서 지정된 형식으로 짧고 직관적인 노션 일일보고서를 작성하고, 향후 개선 및 검토 사항에는 제목과 미체크 더미 항목 하나만 추가해줘."
+  short_description: "오늘 작업을 정리하고 제공받은 검토 사항만 추가하는 노션 일일보고서"
+  default_prompt: "$notion-daily-report로 오늘 일일보고서를 작성해줘. 함께 제공한 검토 사항은 명사형 문장과 미체크 항목으로 정리하고, 제공한 내용이 없으면 해당 섹션은 생략해줘. 기존 실제 검토 내용과 체크 상태는 보존해줘."

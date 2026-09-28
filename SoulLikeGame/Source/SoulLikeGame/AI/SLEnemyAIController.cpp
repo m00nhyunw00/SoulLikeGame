@@ -1,6 +1,7 @@
 #include "AI/SLEnemyAIController.h"
 
 #include "BehaviorTree/BlackboardComponent.h"
+#include "Character/SLCharacter.h"
 #include "Character/SLEnemy.h"
 #include "Components/SLRotationComponent.h"
 #include "GameFramework/Character.h"
@@ -40,13 +41,22 @@ void ASLEnemyAIController::UpdateTarget() const
 	TArray<AActor*> OutActors;
 	AIPerceptionComponent->GetKnownPerceivedActors(nullptr, OutActors);
 	
-	// 첫 번째 플레이어의 감지 목록 포함 여부로 타깃 지정·해제
-	ACharacter* PlayerCharacter = UGameplayStatics::GetPlayerCharacter(GetWorld(), 0);
+	// 첫 번째 플레이어를 기준으로 타깃과 적 체력바 표시 갱신
+	ASLCharacter* PlayerCharacter = Cast<ASLCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));
 
 	if (OutActors.Contains(PlayerCharacter))
 	{
-		SetTarget(PlayerCharacter);
-		ControlledEnemy->ToggleHealthBarVisibility(true);
+		// 감지 기록이 남아 있어도 사망한 플레이어는 타깃에서 제외
+		if (!PlayerCharacter->IsDeath())
+		{
+			SetTarget(PlayerCharacter);
+			ControlledEnemy->ToggleHealthBarVisibility(true);
+		}
+		else
+		{
+			SetTarget(nullptr);
+			ControlledEnemy->ToggleHealthBarVisibility(false);
+		}
 	}
 	else
 	{
@@ -57,6 +67,7 @@ void ASLEnemyAIController::UpdateTarget() const
 
 void ASLEnemyAIController::SetTarget(AActor* NewTarget) const
 {
+	// 행동 트리와 회전 컴포넌트가 같은 대상을 추적하도록 동기화
 	if (IsValid(Blackboard))
 	{
 		Blackboard->SetValueAsObject(FName("Target"), NewTarget);

@@ -182,6 +182,9 @@ public:
 	// AnimInstance 등 외부 객체에서 상태 컴포넌트 조회
 	FORCEINLINE USLStateComponent* GetStateComponent() const { return StateComponent; }
 
+	// 적 AI의 타깃 해제 판단에 사용할 사망 여부 조회
+	bool IsDeath() const;
+	
 	// 데미지의 체력 반영과 포인트 데미지의 피격 연출 처리
 	virtual float TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 	// 이동·몽타주 중단 후 래그돌 전환 및 마지막 타격 충격 적용

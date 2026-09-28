@@ -41,13 +41,19 @@ void USLStateComponent::ToggleMovementInput(bool bEnabled, float Duration)
 
 void USLStateComponent::MovementInputEnableAction()
 {
-	// 이동 입력을 복구하고 구르기 등의 동작 상태 해제
+	// 이동 입력 복구 후 사망 상태를 제외한 동작 상태 초기화
 	bMovementInputEnabled = true;
 	ClearState();
 }
 
 void USLStateComponent::ClearState()
 {
+	// 지연된 이동 입력 복구로 사망 상태가 해제되는 상황 방지
+	if (CurrentState == SLGameplayTags::Character_State_Death)
+	{
+		return;
+	}
+	
 	// 어떤 동작도 수행하지 않는 기본 상태로 전환
 	CurrentState = FGameplayTag::EmptyTag;
 }

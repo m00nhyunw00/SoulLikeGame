@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
+#include "SLGameplayTags.h"
 #include "Components/ActorComponent.h"
 // Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLStateComponent.generated.h"
@@ -45,11 +46,18 @@ protected:
 	void MovementInputEnableAction();
 
 public:
-	// 현재 상태 태그 설정 및 조회
-	FORCEINLINE void SetState(const FGameplayTag NewState) { CurrentState = NewState; }
+	// 사망 이후 다른 상태로의 전환을 차단하는 상태 태그 설정
+	FORCEINLINE void SetState(const FGameplayTag NewState)
+	{
+		if (CurrentState == SLGameplayTags::Character_State_Death)
+		{
+			return;
+		}
+		CurrentState = NewState;
+	}
 	FORCEINLINE FGameplayTag GetCurrentState() const { return CurrentState; }
 
-	// 현재 상태를 빈 태그로 초기화
+	// 사망 상태를 제외한 현재 상태 태그 초기화
 	void ClearState();
 
 	// 컨테이너에 현재 상태와 정확히 같은 태그가 있는지 확인

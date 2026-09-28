@@ -158,8 +158,19 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	}
 }
 
+bool ASLCharacter::IsDeath() const
+{
+	check(StateComponent)
+	
+	// 체력 컴포넌트가 기록한 사망 태그를 기준으로 판정
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Death);
+	
+	return StateComponent->IsCurrentStateEqualToAny(CheckTags);
+}
+
 float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator,
-	AActor* DamageCauser)
+                               AActor* DamageCauser)
 {
 	// 사망 처리 이후 추가 타격에 따른 사망 충격 중복 적용 방지
 	if (bDeathHandled)
