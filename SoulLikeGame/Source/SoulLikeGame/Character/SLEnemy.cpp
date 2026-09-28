@@ -6,6 +6,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SLAttributeComponent.h"
 #include "Components/SLCombatComponent.h"
+#include "Components/SLRotationComponent.h"
 #include "Components/SLStateComponent.h"
 #include "Engine/DamageEvents.h"
 #include "Equipments/SLWeapon.h"
@@ -53,13 +54,15 @@ ASLEnemy::ASLEnemy()
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 	GetMesh()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 	
-	// 능력치·행동 상태·무기 관리 컴포넌트 구성
+	// 능력치·행동 상태·무기·대상 방향 회전 컴포넌트 구성
 	AttributeComponent = CreateDefaultSubobject<USLAttributeComponent>(TEXT("Attribute"));
 	StateComponent = CreateDefaultSubobject<USLStateComponent>(TEXT("State"));
 	CombatComponent = CreateDefaultSubobject<USLCombatComponent>(TEXT("Combat"));
+	RotationComponent = CreateDefaultSubobject<USLRotationComponent>(TEXT("RotationComponent"));
 	
 	// 체력 소진 알림을 적의 사망 처리에 연결
 	AttributeComponent->OnDeath.AddUObject(this, &ThisClass::OnDeath);
+	// 체력 변경 알림을 머리 위 체력바 갱신에 연결
 	AttributeComponent->OnAttributeChanged.AddUObject(this, &ThisClass::OnAttributeChanged);
 }
 

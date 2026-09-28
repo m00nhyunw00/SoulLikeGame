@@ -2,6 +2,7 @@
 
 #include "BehaviorTree/BlackboardComponent.h"
 #include "Character/SLEnemy.h"
+#include "Components/SLRotationComponent.h"
 #include "GameFramework/Character.h"
 #include "Kismet/GameplayStatics.h"
 #include "Perception/AIPerceptionComponent.h"
@@ -59,5 +60,10 @@ void ASLEnemyAIController::SetTarget(AActor* NewTarget) const
 	if (IsValid(Blackboard))
 	{
 		Blackboard->SetValueAsObject(FName("Target"), NewTarget);
+	}
+	
+	if (USLRotationComponent* RotationComponent = ControlledEnemy->GetComponentByClass<USLRotationComponent>())
+	{
+		RotationComponent->SetTargetActor(NewTarget);
 	}
 }

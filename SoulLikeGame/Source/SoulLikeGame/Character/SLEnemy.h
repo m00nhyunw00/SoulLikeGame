@@ -8,6 +8,7 @@
 #include "Interfaces/SLTargeting.h"
 #include "SLEnemy.generated.h"
 
+class USLRotationComponent;
 class ASLWeapon;
 class USLCombatComponent;
 class ATargetPoint;
@@ -36,6 +37,10 @@ protected:
 	// 주 무기와 전투 모드, 마지막 공격 종류 관리
 	UPROPERTY(VisibleAnywhere)
 	USLCombatComponent* CombatComponent;
+	
+	// 지정 대상 방향의 수평 회전을 담당하는 컴포넌트
+	UPROPERTY(VisibleAnywhere)
+	USLRotationComponent* RotationComponent;
 	
 	// LockOn 선택 시 표시할 화면 공간 위젯
 	UPROPERTY(VisibleAnywhere)
