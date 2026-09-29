@@ -17,6 +17,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SLTargetingComponent.h"
 #include "Engine/DamageEvents.h"
+#include "Equipments/SLArmour.h"
 #include "Equipments/SLFistWeapon.h"
 #include "Equipments/SLWeapon.h"
 #include "Interfaces/SLInteract.h"
@@ -93,16 +94,30 @@ void ASLCharacter::BeginPlay()
 		ASLFistWeapon* FistWeapon = GetWorld()->SpawnActor<ASLFistWeapon>(FistWeaponClass, GetActorTransform(), SpawnParams);
 		FistWeapon->EquipItem();
 	}
+	
+	// 기본 방어구의 소유자와 스폰 정책 설정
+	FActorSpawnParameters ArmourSpawnParams;
+	ArmourSpawnParams.Owner = this;
+	ArmourSpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+	// 부위별 기본 방어구 생성 및 장착
+	for (const TSubclassOf<ASLArmour>& ArmourClass : DefaultArmourClasses)
+	{
+		if (!ArmourClass)
+		{
+			continue;
+		}
+		
+		if (ASLArmour* Armour = GetWorld()->SpawnActor<ASLArmour>(ArmourClass, GetActorTransform(), ArmourSpawnParams))
+		{
+			Armour->EquipItem();
+		}
+	}
 }
 
 void ASLCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
-	// 스태미나와 현재 이동 속도 확인용 화면 디버그 출력
-	// 서로 다른 Key(0, 2)로 두 메시지를 동시에 유지
-	// GEngine->AddOnScreenDebugMessage(0, 1.5f, FColor::Cyan, FString::Printf(TEXT("Stamina : %f"), AttributeComponent->GetBaseStamina()));
-	// GEngine->AddOnScreenDebugMessage(2, 1.5f, FColor::Cyan, FString::Printf(TEXT("MaxWalkSpeed : %f"), GetCharacterMovement()->MaxWalkSpeed));
 }
 
 void ASLCharacter::NotifyControllerChanged()

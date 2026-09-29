@@ -1,5 +1,10 @@
 #include "Equipments/SLArmour.h"
 
+#include "Components/SLCombatComponent.h"
+#include "GameFramework/Character.h"
+
+class USLCombatComponent;
+
 ASLArmour::ASLArmour()
 {
 	// 기본 장비 메시와 루트를 방어구용 Skeletal Mesh 컴포넌트로 교체
@@ -16,14 +21,43 @@ ASLArmour::ASLArmour()
 void ASLArmour::EquipItem()
 {
 	Super::EquipItem();
+	
+	if (USLCombatComponent* CombatComponent = GetOwner()->GetComponentByClass<USLCombatComponent>())
+	{
+		// 같은 부위의 기존 방어구 교체 후 캐릭터 메시에 부착
+		CombatComponent->SetArmour(this);
+		
+		AttachToOwner(NAME_None);
+	}
 }
 
 void ASLArmour::UnequipItem()
 {
 	Super::UnequipItem();
+	
+	if (USkeletalMeshComponent* SkeletalMesh = Cast<USkeletalMeshComponent>(Mesh))
+	{
+		if (const ACharacter* Character = Cast<ACharacter>(GetOwner()))
+		{
+			// 장착 중 사용하던 캐릭터 본 포즈 연동 해제
+			SkeletalMesh->SetLeaderPoseComponent(nullptr);
+		}
+	}
+	
+	// 부모 기준의 상대 Transform 값을 유지하며 부착 해제
+	DetachFromActor(FDetachmentTransformRules::KeepRelativeTransform);
 }
 
 void ASLArmour::AttachToOwner(FName SocketName)
 {
 	Super::AttachToOwner(SocketName);
+	
+	if (USkeletalMeshComponent* SkeletalMesh = Cast<USkeletalMeshComponent>(Mesh))
+	{
+		if (const ACharacter* Character = Cast<ACharacter>(GetOwner()))
+		{
+			// 방어구가 캐릭터의 본 포즈를 따라가도록 Leader Pose 연결
+			SkeletalMesh->SetLeaderPoseComponent(Character->GetMesh());
+		}
+	}
 }

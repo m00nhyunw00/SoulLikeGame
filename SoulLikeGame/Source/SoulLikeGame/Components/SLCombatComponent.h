@@ -6,12 +6,14 @@
 #include "SLCombatComponent.generated.h"
 
 
+class ASLArmour;
+enum class EArmourType : uint8;
 class ASLWeapon;
 
 // 전투 모드 활성 여부(bool)를 여러 구독자에게 전달하는 C++ 델리게이트 타입
 DECLARE_MULTICAST_DELEGATE_OneParam(FDelegateOnChangedCombat, bool);
 
-/** 주 무기와 전투 모드를 관리하고 모드 갱신을 알리는 전투 컴포넌트 */
+/** 주 무기·부위별 방어구와 전투 모드를 관리하고 모드 갱신을 알리는 전투 컴포넌트 */
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class SOULLIKEGAME_API USLCombatComponent : public UActorComponent
 {
@@ -25,6 +27,10 @@ protected:
 	// 현재 등록된 주 무기; UPROPERTY로 참조 추적
 	UPROPERTY()
 	ASLWeapon* MainWeapon;
+	
+	// 장착 부위별로 하나씩 관리하는 방어구 참조
+	UPROPERTY()
+	TMap<EArmourType, ASLArmour*> ArmourMap;
 	
 	// 무기를 꺼낸 전투 모드 여부
 	UPROPERTY(EditAnywhere)
@@ -46,6 +52,8 @@ public:
 public:
 	// 주 무기 참조 갱신; 실제 소켓 부착은 무기에서 처리
 	void SetWeapon(ASLWeapon* NewWeapon);
+	// 같은 부위의 기존 방어구를 교체하고 새 방어구 등록
+	void SetArmour (ASLArmour* NewArmour);
 	
 public:
 	// 무기를 꺼낸 전투 모드 여부 조회
@@ -55,6 +63,15 @@ public:
 	
 	// 장착·해제 동작에 사용할 주 무기 조회
 	FORCEINLINE ASLWeapon* GetMainWeapon() const { return MainWeapon; }
+	// 해당 부위의 방어구 조회; 미등록 시 nullptr 반환
+	FORCEINLINE ASLArmour* GetArmour(const EArmourType ArmourType)
+	{
+		if (ArmourMap.Contains(ArmourType))
+		{
+			return ArmourMap[ArmourType];
+		}
+		return nullptr;
+	}
 	
 	// 마지막 AttackType 조회 및 설정
 	FORCEINLINE FGameplayTag GetLastAttackType() const {return LastAttackType;}

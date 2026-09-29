@@ -7,9 +7,9 @@
 // Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLCharacter.generated.h"
 
+class ASLArmour;
 class ASLFistWeapon;
 class USLTargetingComponent;
-// 헤더 의존성을 줄이기 위한 전방 선언
 class USLStateComponent;
 class USLPlayerHUDWidget;
 struct FInputActionValue;
@@ -25,6 +25,11 @@ UCLASS()
 class SOULLIKEGAME_API ASLCharacter : public ACharacter, public ISLCombatInterface
 {
 	GENERATED_BODY()
+	
+protected:
+	// 게임 시작 시 장착할 부위별 기본 방어구
+	UPROPERTY(EditDefaultsOnly, Category = "Equipment | Armour")
+	TArray<TSubclassOf<ASLArmour>> DefaultArmourClasses;
 
 private:
 	// 에디터 노출 및 Unreal 가비지 컬렉션 추적

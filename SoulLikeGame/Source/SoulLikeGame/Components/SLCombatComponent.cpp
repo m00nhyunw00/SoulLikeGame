@@ -1,6 +1,7 @@
 #include "Components/SLCombatComponent.h"
 
 #include "Character/SLCharacter.h"
+#include "Equipments/SLArmour.h"
 #include "Equipments/SLWeapon.h"
 #include "Items/SLPickupItem.h"
 
@@ -45,6 +46,36 @@ void USLCombatComponent::SetWeapon(ASLWeapon* NewWeapon)
 	
 	// 이후 전투 처리에서 사용할 주 무기 참조 저장
 	MainWeapon = NewWeapon;
+}
+
+void USLCombatComponent::SetArmour(ASLArmour* NewArmour)
+{
+	const EArmourType ArmourType = NewArmour->GetArmourType();
+	
+	// 이미 같은 부위에 장착된 방어구가 있으면 PickupItem으로 드랍함
+	if (ASLArmour* EquippedArmourPart = GetArmour(ArmourType))
+	{
+		if (IsValid(EquippedArmourPart))
+		{
+			// 기존 방어구 클래스로 픽업 외형을 구성하기 위한 지연 스폰
+			if (const AActor* OwnerActor = GetOwner())
+			{
+				ASLPickupItem* PickupItem = GetWorld()->SpawnActorDeferred<ASLPickupItem>(ASLPickupItem::StaticClass(), OwnerActor->GetActorTransform(), nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
+				PickupItem->SetEquipmentClass(EquippedArmourPart->GetClass());
+				PickupItem->FinishSpawning(OwnerActor->GetActorTransform());
+			}
+			
+			// 기존 방어구의 포즈 연동과 부착 해제 후 액터 제거
+			EquippedArmourPart->UnequipItem();
+			EquippedArmourPart->Destroy();
+		}
+		
+		ArmourMap[ArmourType] = NewArmour;
+	}
+	else
+	{
+		ArmourMap.Add(ArmourType, NewArmour);
+	}
 }
 
 void USLCombatComponent::SetCombatEnabled(const bool bEnabled)
