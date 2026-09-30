@@ -40,7 +40,8 @@ ASLCharacter::ASLCharacter()
 	GetCharacterMovement()->bOrientRotationToMovement = true;
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, 500.0f, 0.0f);
 	GetCharacterMovement()->MaxWalkSpeed = 500.0f;
-	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
+	GetCharacterMovement()->MaxAcceleration = 2048.f;
+	GetCharacterMovement()->BrakingDecelerationWalking = 2048.f;
 
 	// 컨트롤러 회전을 추종하는 3인칭 카메라 암 구성
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -143,7 +144,7 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		// Triggered 동안 각 처리 함수 반복 호출
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ThisClass::Move);
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &ThisClass::Look);
-
+		
 		// Hold 트리거 성립 시 질주, 입력 해제 시 질주 종료
 		EnhancedInputComponent->BindAction(SprintRollingAction, ETriggerEvent::Triggered, this, &ThisClass::Sprinting);
 		EnhancedInputComponent->BindAction(SprintRollingAction, ETriggerEvent::Completed, this, &ThisClass::StopSprint);
@@ -227,7 +228,6 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
 	if (AttributeComponent)
 	{
 		AttributeComponent->TakeDamageAmount(ActualDamage);
-		GEngine->AddOnScreenDebugMessage(0, 1.5f, FColor::Cyan, FString::Printf(TEXT("Damaged : %f"), ActualDamage));
 	}
 	
 	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근

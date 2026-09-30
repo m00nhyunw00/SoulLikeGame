@@ -43,6 +43,10 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Health")
 	float MaxHealth = 100.f;
 	
+	// 방어력
+	UPROPERTY(EditAnywhere, Category="Defence")
+	float DefenceStat = 0.f;
+	
 	// 중복 실행 방지와 타이머 해제에 사용할 핸들
 	FTimerHandle StaminaRegenTimerHandle;
 
@@ -60,6 +64,16 @@ public:
 	FORCEINLINE float GetMaxStamina() const { return MaxStamina; }
 	FORCEINLINE float GetBaseHealth() const { return BaseHealth; }
 	FORCEINLINE float GetMaxHealth() const { return MaxHealth; }
+	
+	// 
+	FORCEINLINE void IncreaseDefence(const float DefenseAmount)
+	{
+		DefenceStat += DefenseAmount;
+	}
+	FORCEINLINE void DecreaseDefence(const float DefenseAmount)
+	{
+		DefenceStat -= DefenseAmount;
+	}
 	
 	// UI에 전달할 현재 스태미나, 체력 비율 계산
 	FORCEINLINE float GetStaminaRatio() const { return BaseStamina / MaxStamina; }

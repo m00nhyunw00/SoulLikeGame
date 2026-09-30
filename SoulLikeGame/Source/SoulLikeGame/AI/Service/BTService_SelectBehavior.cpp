@@ -6,6 +6,9 @@
 
 UBTService_SelectBehavior::UBTService_SelectBehavior()
 {
+	// 각 적이 자기 서비스와 ControlledEnemy를 소유
+	bCreateNodeInstance = true;
+	
 	// 오버라이드한 활성화·Tick 콜백에 맞춰 알림 플래그 설정
 	INIT_SERVICE_NODE_NOTIFY_FLAGS();	
 }

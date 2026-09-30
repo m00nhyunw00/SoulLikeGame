@@ -72,8 +72,14 @@ void USLAttributeComponent::BroadcastAttributeChanged(ESLAttributeType InAttribu
 
 void USLAttributeComponent::TakeDamageAmount(float DamageAmount)
 {
-	// 체력 차감 후 유효 범위 제한
-	BaseHealth = FMath::Clamp(BaseHealth - DamageAmount, 0.f, MaxHealth);
+	// 방어력 공식 적용
+	const float MaxDamage = DamageAmount * (DamageAmount / (DamageAmount + DefenceStat));
+	const float TotalDamage = FMath::Clamp(DamageAmount, 0, MaxDamage);
+	
+	GEngine->AddOnScreenDebugMessage(0, 1.f, FColor::Red, FString::Printf(TEXT("DamageAmount: %f, TotalDamage: %f"), DamageAmount, TotalDamage));
+	
+	// 체력 차감
+	BaseHealth = FMath::Clamp(BaseHealth - TotalDamage, 0.f, MaxHealth);
 	
 	BroadcastAttributeChanged(ESLAttributeType::Health);
 	
