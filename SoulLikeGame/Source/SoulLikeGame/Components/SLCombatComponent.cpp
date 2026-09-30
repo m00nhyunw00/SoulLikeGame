@@ -2,6 +2,7 @@
 
 #include "Character/SLCharacter.h"
 #include "Equipments/SLArmour.h"
+#include "Equipments/SLShield.h"
 #include "Equipments/SLWeapon.h"
 #include "Items/SLPickupItem.h"
 
@@ -30,14 +31,9 @@ void USLCombatComponent::SetWeapon(ASLWeapon* NewWeapon)
 	// 기존 주 무기가 유효하면 월드의 픽업 아이템으로 전환
 	if (::IsValid(MainWeapon))
 	{
-		if (ASLCharacter* OwnerCharacter = Cast<ASLCharacter>(GetOwner()))
+		if (const AActor* OwnerActor = GetOwner())
 		{
-			// OnConstruction 전에 장비 클래스를 주입하기 위한 지연 스폰
-			ASLPickupItem* PickupItem = GetWorld()->SpawnActorDeferred<ASLPickupItem>(ASLPickupItem::StaticClass(), OwnerCharacter->GetActorTransform(), nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
-			// 기존 무기의 클래스로 픽업 구성; 개별 인스턴스 상태는 복사하지 않음
-			PickupItem->SetEquipmentClass(MainWeapon->GetClass());
-			// OnConstruction에서 장비 메시를 반영하고 스폰 완료
-			PickupItem->FinishSpawning(GetOwner()->GetActorTransform());
+			SpawnPickupItem(OwnerActor,MainWeapon->GetClass());
 			
 			// 픽업으로 대체된 기존 장착 무기 제거
 			MainWeapon->Destroy();
@@ -60,12 +56,10 @@ void USLCombatComponent::SetArmour(ASLArmour* NewArmour)
 			// 기존 방어구 클래스로 픽업 외형을 구성하기 위한 지연 스폰
 			if (const AActor* OwnerActor = GetOwner())
 			{
-				ASLPickupItem* PickupItem = GetWorld()->SpawnActorDeferred<ASLPickupItem>(ASLPickupItem::StaticClass(), OwnerActor->GetActorTransform(), nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
-				PickupItem->SetEquipmentClass(EquippedArmourPart->GetClass());
-				PickupItem->FinishSpawning(OwnerActor->GetActorTransform());
+				SpawnPickupItem(OwnerActor,EquippedArmourPart->GetClass());
 			}
 			
-			// 기존 방어구의 포즈 연동과 부착 해제 후 액터 제거
+			// 기존 방어구의 방어력 기여분 차감 및 포즈 연동·부착 해제 후 액터 제거
 			EquippedArmourPart->UnequipItem();
 			EquippedArmourPart->Destroy();
 		}
@@ -78,6 +72,24 @@ void USLCombatComponent::SetArmour(ASLArmour* NewArmour)
 	}
 }
 
+void USLCombatComponent::SetShield(ASLShield* NewShield)
+{
+	// 기존 방패가 유효하면 월드의 픽업 아이템으로 전환
+	if (::IsValid(Shield))
+	{
+		if (const AActor* OwnerActor = GetOwner())
+		{
+			SpawnPickupItem(OwnerActor,Shield->GetClass());
+			
+			// 픽업으로 대체된 기존 방패 제거
+			Shield->Destroy();
+		}
+	}
+	
+	// 소켓 배치 갱신에 사용할 새 방패 참조 저장
+	Shield = NewShield;
+}
+
 void USLCombatComponent::SetCombatEnabled(const bool bEnabled)
 {
 	bCombatEnabled = bEnabled;
@@ -86,5 +98,15 @@ void USLCombatComponent::SetCombatEnabled(const bool bEnabled)
 	{
 		OnChangedCombat.Broadcast(bCombatEnabled);
 	}
+}
+
+void USLCombatComponent::SpawnPickupItem(const AActor* OwnerActor,
+	const TSubclassOf<ASLEquipment>& NewEquipmentClass) const
+{
+	// OnConstruction 전에 장비 클래스를 전달하기 위한 지연 스폰
+	ASLPickupItem* PickupItem = GetWorld()->SpawnActorDeferred<ASLPickupItem>(ASLPickupItem::StaticClass(), OwnerActor->GetActorTransform(), nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
+	PickupItem->SetEquipmentClass(NewEquipmentClass);
+	// 지정한 장비 클래스의 기본 메시로 픽업 외형 구성
+	PickupItem->FinishSpawning(OwnerActor->GetActorTransform());
 }
 

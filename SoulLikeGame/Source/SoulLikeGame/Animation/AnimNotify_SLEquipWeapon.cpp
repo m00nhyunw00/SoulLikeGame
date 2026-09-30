@@ -2,6 +2,7 @@
 
 #include "SLGameplayTags.h"
 #include "Components/SLCombatComponent.h"
+#include "Equipments/SLShield.h"
 #include "Equipments/SLWeapon.h"
 
 UAnimNotify_SLEquipWeapon::UAnimNotify_SLEquipWeapon(const FObjectInitializer& ObjectInitializer)
@@ -21,23 +22,52 @@ void UAnimNotify_SLEquipWeapon::Notify(USkeletalMeshComponent* MeshComp, UAnimSe
 		{
 			if (ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon())
 			{
-				bool bCombatEnabled = CombatComponent->IsCombatEnabled();
-				FName WeaponSocketName;
-				
-				if (MontageActionTag == SLGameplayTags::Character_Action_Equip)
+				// 장착/해제 대상이 무기인 경우
+				if (EquipmentType == EEquipmentType::Weapon)
 				{
-					bCombatEnabled = true;
-					WeaponSocketName = MainWeapon->GetEquipSocketName();
+					bool bCombatEnabled = CombatComponent->IsCombatEnabled();
+					FName WeaponSocketName;
+				
+					if (MontageActionTag == SLGameplayTags::Character_Action_Equip)
+					{
+						bCombatEnabled = true;
+						WeaponSocketName = MainWeapon->GetEquipSocketName();
+					}
+					else if (MontageActionTag == SLGameplayTags::Character_Action_Unequip)
+					{
+						bCombatEnabled = false;
+						WeaponSocketName = MainWeapon->GetUnequipSocketName();
+					} 
+				
+					// 소켓 부착 전에 전투 모드 갱신과 구독자 알림 처리
+					CombatComponent->SetCombatEnabled(bCombatEnabled);
+					MainWeapon->AttachToOwner(WeaponSocketName);
 				}
-				else if (MontageActionTag == SLGameplayTags::Character_Action_Unequip)
-				{
-					bCombatEnabled = false;
-					WeaponSocketName = MainWeapon->GetUnequipSocketName();
-				} 
 				
-				// AttachToPlayer 함수보다 먼저 호출해야됨
-				CombatComponent->SetCombatEnabled(bCombatEnabled);
-				MainWeapon->AttachToOwner(WeaponSocketName);
+				// 장착/해제 대상이 방패인 경우
+				if (EquipmentType == EEquipmentType::Shield)
+				{
+					// 검·방패 전투 스타일에서만 방패의 장착·보관 소켓 전환
+					if (MainWeapon->GetCombatType() == ECombatType::SwordShield)
+					{
+						if (ASLShield* Shield = CombatComponent->GetShield())
+						{
+							FName ShieldSocketName;
+							
+							if (MontageActionTag == SLGameplayTags::Character_Action_Equip)
+							{
+								ShieldSocketName = Shield->GetEquipSocketName();
+							}
+							else if (MontageActionTag == SLGameplayTags::Character_Action_Unequip)
+							{
+								ShieldSocketName = Shield->GetUnequipSocketName();
+							}
+							
+							// 전투 모드는 유지하고 방패의 부착 위치만 변경
+							Shield->AttachToOwner(ShieldSocketName);
+						}
+					}
+				}
 			}
 		}
 	}

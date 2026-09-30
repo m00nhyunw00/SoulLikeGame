@@ -65,7 +65,7 @@ public:
 	FORCEINLINE float GetBaseHealth() const { return BaseHealth; }
 	FORCEINLINE float GetMaxHealth() const { return MaxHealth; }
 	
-	// 
+	// 방어구 장착·해제에 따른 방어력 합산·차감
 	FORCEINLINE void IncreaseDefence(const float DefenseAmount)
 	{
 		DefenceStat += DefenseAmount;

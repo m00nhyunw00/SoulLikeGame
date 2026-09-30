@@ -71,3 +71,12 @@ enum class EArmourType : uint8
 	Boots,
 	Gloves,
 };
+
+// 장비 타입
+UENUM(BlueprintType)
+enum class EEquipmentType : uint8
+{
+	Weapon,
+	Shield,
+	Armour,
+};

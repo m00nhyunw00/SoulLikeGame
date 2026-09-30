@@ -193,7 +193,7 @@ void ASLEnemy::OnDeath()
 			DropWeaponTimerHandle,
 			FTimerDelegate::CreateWeakLambda(Weapon, [Weapon]()
 			{
-				// 1초 뒤, 그 시점의 손 위치에서 분리
+				// 0.2초 뒤, 그 시점의 손 위치에서 분리
 				Weapon->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
 
 				if (UPrimitiveComponent* WeaponMesh = Cast<UPrimitiveComponent>(Weapon->GetRootComponent()))

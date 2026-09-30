@@ -72,7 +72,7 @@ void USLAttributeComponent::BroadcastAttributeChanged(ESLAttributeType InAttribu
 
 void USLAttributeComponent::TakeDamageAmount(float DamageAmount)
 {
-	// 방어력 공식 적용
+	// 피해량 대비 방어력이 높을수록 적용 피해량 감쇠
 	const float MaxDamage = DamageAmount * (DamageAmount / (DamageAmount + DefenceStat));
 	const float TotalDamage = FMath::Clamp(DamageAmount, 0, MaxDamage);
 	

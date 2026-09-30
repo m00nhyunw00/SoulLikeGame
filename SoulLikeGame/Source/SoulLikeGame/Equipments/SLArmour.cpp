@@ -1,5 +1,6 @@
 #include "Equipments/SLArmour.h"
 
+#include "Components/SLAttributeComponent.h"
 #include "Components/SLCombatComponent.h"
 #include "GameFramework/Character.h"
 
@@ -29,11 +30,23 @@ void ASLArmour::EquipItem()
 		
 		AttachToOwner(NAME_None);
 	}
+	
+	// 장착한 방어구의 방어력을 소유 캐릭터 능력치에 합산
+	if (USLAttributeComponent* AttributeComponent = GetOwner()->GetComponentByClass<USLAttributeComponent>())
+	{
+		AttributeComponent->IncreaseDefence(DefenseAmount);
+	}
 }
 
 void ASLArmour::UnequipItem()
 {
 	Super::UnequipItem();
+	
+	// 해제할 방어구의 기여분을 소유 캐릭터 방어력에서 차감
+	if (USLAttributeComponent* AttributeComponent = GetOwner()->GetComponentByClass<USLAttributeComponent>())
+	{
+		AttributeComponent->DecreaseDefence(DefenseAmount);
+	}
 	
 	if (USkeletalMeshComponent* SkeletalMesh = Cast<USkeletalMeshComponent>(Mesh))
 	{

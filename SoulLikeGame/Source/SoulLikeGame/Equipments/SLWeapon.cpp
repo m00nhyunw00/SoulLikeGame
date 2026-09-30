@@ -1,6 +1,7 @@
 #include "Equipments/SLWeapon.h"
 
 #include "SLGameplayTags.h"
+#include "SLShield.h"
 #include "Animation/SLAnimInstance.h"
 #include "Character/SLCharacter.h"
 #include "Components/SLCombatComponent.h"
@@ -61,6 +62,22 @@ void ASLWeapon::EquipItem()
 		
 		// 무기를 소유한 OwnerActor를 충돌에서 무시
 		WeaponCollision->AddIgnoredActor(GetOwner());
+		
+		// 새 무기가 검·방패 스타일이고 전투 모드인 경우에만 기존 방패를 장착 위치로 배치
+		if (ASLShield* Shield = CombatComponent->GetShield())
+		{
+			FName ShieldAttachSocket = Shield->GetUnequipSocketName();
+			
+			if (CombatType == ECombatType::SwordShield)
+			{
+				if (CombatComponent->IsCombatEnabled())
+				{
+					ShieldAttachSocket = Shield->GetEquipSocketName();
+				}
+			}
+			
+			Shield->AttachToOwner(ShieldAttachSocket);
+		}
 	}
 }
 

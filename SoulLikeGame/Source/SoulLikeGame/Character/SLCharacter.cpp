@@ -248,6 +248,8 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
 
 void ASLCharacter::OnDeath()
 {
+	check(CombatComponent)
+	
 	if (bDeathHandled)
 	{
 		return;
@@ -258,6 +260,37 @@ void ASLCharacter::OnDeath()
 	GetCharacterMovement()->StopMovementImmediately();
 	GetCharacterMovement()->DisableMovement();
 	StopAnimMontage();
+	
+	ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
+
+	if (IsValid(Weapon))
+	{
+		// 공격 판정은 사망 즉시 종료
+		Weapon->DeactivateCollision(EWeaponCollisionType::MainCollision);
+		Weapon->DeactivateCollision(EWeaponCollisionType::SecondCollision);
+
+		FTimerHandle DropWeaponTimerHandle;
+
+		GetWorld()->GetTimerManager().SetTimer(
+			DropWeaponTimerHandle,
+			FTimerDelegate::CreateWeakLambda(Weapon, [Weapon]()
+			{
+				// 0.2초 뒤, 그 시점의 손 위치에서 분리
+				Weapon->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
+
+				if (UPrimitiveComponent* WeaponMesh = Cast<UPrimitiveComponent>(Weapon->GetRootComponent()))
+				{
+					WeaponMesh->SetCollisionProfileName(TEXT("PhysicsActor"));
+					WeaponMesh->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
+					WeaponMesh->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+					WeaponMesh->SetEnableGravity(true);
+					WeaponMesh->SetSimulatePhysics(true);
+				}
+			}),
+			0.2f,
+			false
+		);
+	}
 
 	// 캐릭터 이동용 캡슐 충돌 해제
 	if (UCapsuleComponent* CapsuleComp = GetCapsuleComponent())
