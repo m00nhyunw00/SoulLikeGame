@@ -236,8 +236,10 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
 	// 캐릭터 정면과 공격자 방향의 내적으로 방어 허용 방향 판정
 	bFacingEnemy = UKismetMathLibrary::InRange_FloatFloat(GetDotProductTo(EventInstigator->GetPawn()), -0.1f, 1.f);
 	
+	const bool bBlocked = CanPerformBlocking();
+	
 	// 방어 조건 충족 시 체력 피해 대신 스태미나 비용 적용
-	if (CanPerformBlocking())
+	if (bBlocked)
 	{
 		AttributeComponent->TakeDamageAmount(0.f);
 		// 스태미나 차감
@@ -257,12 +259,12 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
 	if (PointDamageEvent)
 	{
 		// 실제 접촉 지점에 타격 효과 재생
-		ImpactEffect(PointDamageEvent->HitInfo.ImpactPoint);
+		ImpactEffect(PointDamageEvent->HitInfo.ImpactPoint, bBlocked);
 		
 		// 사망한 프레임에 래그돌 위로 피격 몽타주 재생 방지
 		if (!bDeathHandled && Attacker)
 		{
-			HitReaction(Attacker);
+			HitReaction(Attacker, bBlocked);
 		}
 	}
 	
@@ -392,10 +394,10 @@ void ASLCharacter::ApplyDeathImpulse()
 	MeshComp->AddImpulseAtLocation(Impulse, ImpulseLocation, ImpulseBone);
 }
 
-void ASLCharacter::ImpactEffect(const FVector& Location)
+void ASLCharacter::ImpactEffect(const FVector& Location, bool bBlocked)
 {
 	// 현재 방어 조건에 따라 방패 타격·일반 피격 효과 선택
-	if (CanPerformBlocking())
+	if (bBlocked)
 	{
 		ShieldBlockingEffect(Location);
 	}
@@ -426,12 +428,12 @@ void ASLCharacter::ShieldBlockingEffect(const FVector& Location)
 	}
 }
 
-void ASLCharacter::HitReaction(const AActor* Attacker)
+void ASLCharacter::HitReaction(const AActor* Attacker, bool bBlocked)
 {
 	check(CombatComponent)
 	
 	// 현재 방어 조건에 따라 방어 타격·일반 피격 연출 분기
-	if (CanPerformBlocking())
+	if (bBlocked)
 	{
 		// 방어 타격 태그에 등록된 첫 몽타주 조회
 		if (UAnimMontage* BlockingMontage = CombatComponent->GetMainWeapon()->GetMontageForTag(SLGameplayTags::Character_Action_BlockingHit))

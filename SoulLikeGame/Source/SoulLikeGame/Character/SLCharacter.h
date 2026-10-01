@@ -214,11 +214,11 @@ public:
 	// 이동·몽타주 중단 후 래그돌 전환 및 마지막 타격 충격 적용
 	virtual void OnDeath();
 	// 접촉 지점의 타격 사운드·파티클 재생 진입점
-	void ImpactEffect(const FVector& Location);
+	void ImpactEffect(const FVector& Location, bool bBlocked);
 	// 지정 위치에 방패 타격 사운드와 파티클 재생
 	void ShieldBlockingEffect(const FVector& Location);
 	// 방어 판정에 따른 방어 타격·방향별 피격 몽타주 재생
-	void HitReaction(const AActor* Attacker);
+	void HitReaction(const AActor* Attacker, bool bBlocked);
 	
 // Ragdoll Section
 protected:
