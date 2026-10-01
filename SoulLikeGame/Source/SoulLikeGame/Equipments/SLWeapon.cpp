@@ -9,6 +9,25 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 
+void ASLWeapon::BeginPlay()
+{
+	Super::BeginPlay();
+
+	if (!Mesh)
+	{
+		return;
+	}
+
+	// 드롭 이후 회전 감쇠
+	Mesh->SetAngularDamping(2.f);
+
+	// 드롭 이후 이동 감쇠
+	Mesh->SetLinearDamping(0.2f);
+
+	// 질량 증가 비교 시 활성화: 자동 계산 질량의 2배
+	Mesh->SetMassScale(NAME_None, 2.f);
+}
+
 ASLWeapon::ASLWeapon()
 {
 	// 주·보조 무기의 타격 대상을 각각 검출할 컴포넌트 생성

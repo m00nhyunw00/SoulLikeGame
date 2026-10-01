@@ -85,6 +85,10 @@ private:
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	UInputAction* BlockAction;
 	
+	// 패링 입력
+	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	UInputAction* ParryAction;
+	
 private:
 	// 체력·스태미나와 사망 알림을 관리하는 ActorComponent
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
@@ -289,6 +293,9 @@ protected:
 	void Blocking();
 	void BlockingEnd();
 	
+	// 패링
+	void Parrying();
+	
 protected:
 	// 질주 여부에 따른 달리기 공격·약공격 태그 선택
 	FGameplayTag GetAttackPerform() const;
@@ -310,6 +317,12 @@ protected:
 	
 	// 공격자 방향·방어 자세·스태미나를 종합한 타격 방어 가능 여부
 	bool CanPerformBlocking() const;
+	
+	// 패링 가능 여부
+	bool CanPerformParry() const;
+	
+	// 패링 성공 여부
+	bool ParriedAttackSucceed() const;
 	
 // Combo AnimNotify Section
 public:

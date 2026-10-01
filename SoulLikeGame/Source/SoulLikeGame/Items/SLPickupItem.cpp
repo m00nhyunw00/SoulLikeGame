@@ -19,7 +19,20 @@ ASLPickupItem::ASLPickupItem()
 void ASLPickupItem::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
+	if (!Mesh)
+	{
+		return;
+	}
+
+	// 픽업 아이템의 회전 감쇠
+	Mesh->SetAngularDamping(2.f);
+
+	// 픽업 아이템의 이동 감쇠
+	Mesh->SetLinearDamping(0.2f);
+
+	// 질량 증가 비교 시 활성화: 자동 계산 질량의 2배
+	Mesh->SetMassScale(NAME_None, 2.f);
 }
 
 void ASLPickupItem::Tick(float DeltaTime)

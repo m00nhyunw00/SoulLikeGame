@@ -17,6 +17,9 @@ class SOULLIKEGAME_API ASLWeapon : public ASLEquipment
 	GENERATED_BODY()
 	
 protected:
+	virtual void BeginPlay() override;
+	
+protected:
 	// 무기를 꺼냈을 때 사용할 장착 소켓
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment | Socket")
 	FName EquipSocketName;

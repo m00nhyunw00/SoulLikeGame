@@ -789,6 +789,10 @@ void ASLCharacter::BlockingEnd()
 	GetCharacterMovement()->MaxWalkSpeed = NormalSpeed;
 }
 
+void ASLCharacter::Parrying()
+{
+}
+
 FGameplayTag ASLCharacter::GetAttackPerform() const
 {
 	if (IsSprinting())
@@ -936,6 +940,16 @@ bool ASLCharacter::CanPerformBlocking() const
 	check(AttributeComponent)
 	
 	return bFacingEnemy && CombatComponent->IsBlockingEnabled() && AttributeComponent->CheckHasEnoughStamina(20.f);
+}
+
+bool ASLCharacter::CanPerformParry() const
+{
+	return false;
+}
+
+bool ASLCharacter::ParriedAttackSucceed() const
+{
+	return false;
 }
 
 void ASLCharacter::EnableComboWindow()
