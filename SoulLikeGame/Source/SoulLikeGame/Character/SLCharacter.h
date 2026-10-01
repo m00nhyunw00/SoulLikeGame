@@ -111,6 +111,13 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Effect")
 	UParticleSystem* ImpactParticle;
 	
+	// 방어 타격 연출에 사용할 사운드와 파티클
+	UPROPERTY(EditAnywhere, Category="Effect")
+	USoundCue* BlockingSound;
+	
+	UPROPERTY(EditAnywhere, Category="Effect")
+	UParticleSystem* BlockingParticle;
+	
 // Montage Section
 protected:
 	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
@@ -169,6 +176,10 @@ protected:
 	bool bSavedComboInput = false;
 	// 콤보 리셋 타이머 핸들
 	FTimerHandle ComboResetTimerHandle;
+	
+protected:
+	// 마지막 피격 시 계산한 공격자의 방어 허용 방향 포함 여부
+	bool bFacingEnemy = false;
 
 // Montage Section
 protected:
@@ -198,13 +209,15 @@ public:
 	// 적 AI의 타깃 해제 판단에 사용할 사망 여부 조회
 	bool IsDeath() const;
 	
-	// 데미지의 체력 반영과 포인트 데미지의 피격 연출 처리
+	// 방어 판정에 따른 피해·스태미나 반영과 포인트 데미지 피격 연출 처리
 	virtual float TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 	// 이동·몽타주 중단 후 래그돌 전환 및 마지막 타격 충격 적용
 	virtual void OnDeath();
-	// 접촉 지점에 피격 사운드와 파티클 재생
+	// 접촉 지점의 타격 사운드·파티클 재생 진입점
 	void ImpactEffect(const FVector& Location);
-	// 주 무기에서 조회한 방향별 피격 몽타주 재생
+	// 지정 위치에 방패 타격 사운드와 파티클 재생
+	void ShieldBlockingEffect(const FVector& Location);
+	// 방어 판정에 따른 방어 타격·방향별 피격 몽타주 재생
 	void HitReaction(const AActor* Attacker);
 	
 // Ragdoll Section
@@ -294,6 +307,9 @@ protected:
 	
 	// 방어 모드 가능 여부
 	bool CanPlayerBlock() const;
+	
+	// 공격자 방향·방어 자세·스태미나를 종합한 타격 방어 가능 여부
+	bool CanPerformBlocking() const;
 	
 // Combo AnimNotify Section
 public:

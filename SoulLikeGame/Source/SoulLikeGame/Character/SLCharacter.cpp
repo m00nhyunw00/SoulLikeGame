@@ -174,8 +174,8 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		EnhancedInputComponent->BindAction(LeftTargetAction, ETriggerEvent::Started, this, &ThisClass::LeftTarget);
 		EnhancedInputComponent->BindAction(RightTargetAction, ETriggerEvent::Started, this, &ThisClass::RightTarget);
 		
-		// 입력 시작 시 방어 진입, 입력 종료 시 방어 해제
-		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Started, this, &ThisClass::Blocking);
+		// 입력 발생 중 방어 진입, 입력 종료 시 방어 해제
+		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Triggered, this, &ThisClass::Blocking);
 		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Completed, this, &ThisClass::BlockingEnd);
 	}
 }
@@ -191,9 +191,11 @@ bool ASLCharacter::IsDeath() const
 	return StateComponent->IsCurrentStateEqualToAny(CheckTags);
 }
 
-float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator,
-                               AActor* DamageCauser)
+float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
 {
+	check(AttributeComponent)
+	check(StateComponent)
+	
 	// 사망 처리 이후 추가 타격에 따른 사망 충격 중복 적용 방지
 	if (bDeathHandled)
 	{
@@ -231,10 +233,25 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
 		}
 	}
 	
-	if (AttributeComponent)
+	// 캐릭터 정면과 공격자 방향의 내적으로 방어 허용 방향 판정
+	bFacingEnemy = UKismetMathLibrary::InRange_FloatFloat(GetDotProductTo(EventInstigator->GetPawn()), -0.1f, 1.f);
+	
+	// 방어 조건 충족 시 체력 피해 대신 스태미나 비용 적용
+	if (CanPerformBlocking())
+	{
+		AttributeComponent->TakeDamageAmount(0.f);
+		// 스태미나 차감
+		AttributeComponent->DecreaseStamina(20.f);
+		StateComponent->SetState(SLGameplayTags::Character_State_Blocking);
+	}
+	else
 	{
 		AttributeComponent->TakeDamageAmount(ActualDamage);
+		StateComponent->SetState(SLGameplayTags::Character_State_Hit);
 	}
+
+	// 피격·방어 타격 연출 중 일반 이동 입력 차단
+	StateComponent->ToggleMovementInput(false);
 	
 	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근
 	if (PointDamageEvent)
@@ -377,14 +394,35 @@ void ASLCharacter::ApplyDeathImpulse()
 
 void ASLCharacter::ImpactEffect(const FVector& Location)
 {
-	if (ImpactSound)
+	// 현재 방어 조건에 따라 방패 타격·일반 피격 효과 선택
+	if (CanPerformBlocking())
 	{
-		UGameplayStatics::PlaySoundAtLocation(GetWorld(), ImpactSound, Location);
+		ShieldBlockingEffect(Location);
+	}
+	else
+	{
+		if (ImpactSound)
+		{
+			UGameplayStatics::PlaySoundAtLocation(GetWorld(), ImpactSound, Location);
+		}
+	
+		if (ImpactParticle)
+		{
+			UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), ImpactParticle, Location);
+		}
+	}
+}
+
+void ASLCharacter::ShieldBlockingEffect(const FVector& Location)
+{
+	if (BlockingSound)
+	{
+		UGameplayStatics::PlaySoundAtLocation(GetWorld(), BlockingSound, Location);
 	}
 	
-	if (ImpactParticle)
+	if (BlockingParticle)
 	{
-		UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), ImpactParticle, Location);
+		UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), BlockingParticle, Location);
 	}
 }
 
@@ -392,10 +430,22 @@ void ASLCharacter::HitReaction(const AActor* Attacker)
 {
 	check(CombatComponent)
 	
-	// 장착 무기의 피격 몽타주 그룹에서 공격자 방향에 대응하는 동작 선택
-	if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
+	// 현재 방어 조건에 따라 방어 타격·일반 피격 연출 분기
+	if (CanPerformBlocking())
 	{
-		PlayAnimMontage(HitReactAnimMontage);
+		// 방어 타격 태그에 등록된 첫 몽타주 조회
+		if (UAnimMontage* BlockingMontage = CombatComponent->GetMainWeapon()->GetMontageForTag(SLGameplayTags::Character_Action_BlockingHit))
+		{
+			PlayAnimMontage(BlockingMontage);
+		}
+	}
+	else
+	{
+		// 장착 무기의 피격 몽타주 그룹에서 공격자 방향에 대응하는 동작 선택
+		if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
+		{
+			PlayAnimMontage(HitReactAnimMontage);
+		}
 	}
 }
 
@@ -523,7 +573,7 @@ void ASLCharacter::StopSprint()
 	bSprinting = false;
 
 	// 질주 종료 후 지연 회복 요청
-	AttributeComponent->ToggleStaminaRegeneration(true);
+	AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
 }
 
 void ASLCharacter::Rolling()
@@ -558,7 +608,7 @@ void ASLCharacter::Rolling()
 		StateComponent->SetState(SLGameplayTags::Character_State_Rolling);
 
 		// 구르기 처리 후 지연된 스태미나 회복 요청
-		AttributeComponent->ToggleStaminaRegeneration(true);
+		AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
 	}
 }
 
@@ -694,6 +744,10 @@ void ASLCharacter::Blocking()
 {
 	check(CombatComponent)
 	check(StateComponent)
+	check(AttributeComponent)
+	
+	// 방어 입력 처리 시 스태미나 회복 중단
+	AttributeComponent->ToggleStaminaRegeneration(false);
 	
 	if (CombatComponent->GetMainWeapon())
 	{
@@ -717,6 +771,9 @@ void ASLCharacter::BlockingEnd()
 {
 	check(CombatComponent)
 	check(StateComponent)
+	
+	// 방어 입력 종료 후 지연된 스태미나 회복 요청
+	AttributeComponent->ToggleStaminaRegeneration(true, 0.5f);
 	
 	CombatComponent->SetBlockingEnabled(false);
 	
@@ -755,6 +812,7 @@ bool ASLCharacter::CanPerformAttack(const FGameplayTag& AttackTypeTag) const
 	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
 	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Hit);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Blocking);
 	
 	// 공격 상태는 콤보 입력을 위해 허용하고 전투 모드·행동 제한·스태미나 확인
 	const float StaminaCost = CombatComponent->GetMainWeapon()->GetStaminaCost(AttackTypeTag);
@@ -792,7 +850,7 @@ void ASLCharacter::DoAttack(const FGameplayTag& AttackTypeTag)
 		// 공격 종류별 스태미나 차감 후 지연 회복 예약
 		const float StaminaCost = Weapon->GetStaminaCost(AttackTypeTag);
 		AttributeComponent->DecreaseStamina(StaminaCost);
-		AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
+		AttributeComponent->ToggleStaminaRegeneration(true);
 	}
 }
 
@@ -868,6 +926,14 @@ bool ASLCharacter::CanPlayerBlock() const
 	return StateComponent->IsCurrentStateEqualToAny(CheckTags) == false &&
 		Weapon->GetCombatType() == ECombatType::SwordShield &&
 		AttributeComponent->CheckHasEnoughStamina(1.f);
+}
+
+bool ASLCharacter::CanPerformBlocking() const
+{
+	check(CombatComponent)
+	check(AttributeComponent)
+	
+	return bFacingEnemy && CombatComponent->IsBlockingEnabled() && AttributeComponent->CheckHasEnoughStamina(20.f);
 }
 
 void ASLCharacter::EnableComboWindow()

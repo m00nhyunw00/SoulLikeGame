@@ -93,8 +93,7 @@ void ASLEnemy::Tick(float DeltaTime)
 
 }
 
-float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator,
-	AActor* DamageCauser)
+float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
 {
 	// 이미 사망한 적의 추가 타격에 따른 사망 충격 중복 적용 방지
 	if (bDeathHandled)
@@ -133,11 +132,13 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 		}
 	}
 	
-	if (AttributeComponent)
-	{
-		AttributeComponent->TakeDamageAmount(ActualDamage);
-		GEngine->AddOnScreenDebugMessage(0, 1.5f, FColor::Cyan, FString::Printf(TEXT("Damaged : %f"), ActualDamage));
-	}
+	check(AttributeComponent)
+	check(StateComponent)
+	
+	AttributeComponent->TakeDamageAmount(ActualDamage);
+	GEngine->AddOnScreenDebugMessage(0, 1.5f, FColor::Cyan, FString::Printf(TEXT("Damaged : %f"), ActualDamage));
+	// 피격 처리 후 상태 컴포넌트의 이동 입력 허용 해제
+	StateComponent->ToggleMovementInput(false);
 	
 	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근
 	if (PointDamageEvent)

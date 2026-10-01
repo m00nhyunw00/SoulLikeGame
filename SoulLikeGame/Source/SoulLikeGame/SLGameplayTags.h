@@ -24,6 +24,8 @@ namespace SLGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_Unequip);
 	// 무기 데이터 에셋의 방향별 피격 몽타주 그룹 조회용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_HitReaction);
+	// 무기 데이터 에셋의 방어 타격 몽타주 조회용 태그
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_BlockingHit);
 	
 	// 일반공격용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Light);
