@@ -20,6 +20,7 @@
 #include "Engine/DamageEvents.h"
 #include "Equipments/SLArmour.h"
 #include "Equipments/SLFistWeapon.h"
+#include "Equipments/SLShield.h"
 #include "Equipments/SLWeapon.h"
 #include "Interfaces/SLInteract.h"
 #include "Kismet/GameplayStatics.h"
@@ -846,6 +847,12 @@ bool ASLCharacter::CanPlayerBlock() const
 	
 	ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
 	if (!IsValid(Weapon))
+	{
+		return false;
+	}
+	
+	ASLShield* Shield = CombatComponent->GetShield();
+	if (!IsValid(Shield))
 	{
 		return false;
 	}
