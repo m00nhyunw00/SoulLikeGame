@@ -42,6 +42,10 @@ protected:
 	UPROPERTY(EditAnywhere)
 	bool bCombatEnabled = false;
 	
+	// 방어 모드 여부
+	UPROPERTY(EditAnywhere)
+	bool bBlockingEnabled = false;
+	
 	// 무기의 데미지 배율 계산에 사용할 마지막 공격 태그
 	UPROPERTY(VisibleAnywhere)
 	FGameplayTag LastAttackType;
@@ -64,10 +68,12 @@ public:
 	void SetShield (ASLShield* NewShield);
 	
 public:
-	// 무기를 꺼낸 전투 모드 여부 조회
 	FORCEINLINE bool IsCombatEnabled() const { return bCombatEnabled; }
+	FORCEINLINE bool IsBlockingEnabled() const { return bBlockingEnabled; }
 	// 전투 모드 저장 및 구독자 알림; 소켓 부착과 몽타주 재생은 별도 처리
 	void SetCombatEnabled(const bool bEnabled);
+	// 방어 여부 저장; 애니메이션과 상태 태그는 캐릭터에서 별도 갱신
+	FORCEINLINE void SetBlockingEnabled(const bool bEnabled) { bBlockingEnabled = bEnabled; }
 	
 	// 장착·해제 동작에 사용할 주 무기 조회
 	FORCEINLINE ASLWeapon* GetMainWeapon() const { return MainWeapon; }

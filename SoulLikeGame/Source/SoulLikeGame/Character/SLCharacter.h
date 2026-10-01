@@ -81,6 +81,10 @@ private:
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	UInputAction* RightTargetAction;
 	
+	// 방어 모드 입력
+	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	UInputAction* BlockAction;
+	
 private:
 	// 체력·스태미나와 사망 알림을 관리하는 ActorComponent
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
@@ -138,15 +142,19 @@ protected:
 
 protected:
 	// CharacterMovement에 적용할 질주 속도
-	UPROPERTY(EditAnywhere, Category = "Sprinting")
+	UPROPERTY(EditAnywhere, Category = "Movement Speed")
 	float SprintSpeed = 750.f;
 
-	// 질주 종료 시 복원할 일반 속도
-	UPROPERTY(EditAnywhere, Category = "Sprinting")
+	// 질주·방어 종료 시 복원할 일반 이동 속도
+	UPROPERTY(EditAnywhere, Category = "Movement Speed")
 	float NormalSpeed = 500.f;
 	
+	// 방어 자세 속도
+	UPROPERTY(EditAnywhere, Category = "Movement Speed")
+	float BlockingSpeed = 250.f;
+	
 	// 질주 상태
-	UPROPERTY(VisibleAnywhere, Category = "Sprinting")
+	UPROPERTY(VisibleAnywhere, Category = "Movement Speed")
 	bool bSprinting = false;
 	
 // Combo Section
@@ -264,6 +272,10 @@ protected:
 	void LeftTarget();
 	void RightTarget();
 	
+	// 방어 모드
+	void Blocking();
+	void BlockingEnd();
+	
 protected:
 	// 질주 여부에 따른 달리기 공격·약공격 태그 선택
 	FGameplayTag GetAttackPerform() const;
@@ -279,6 +291,9 @@ protected:
 	
 	// 콤보 초기화
 	void ResetCombo();
+	
+	// 방어 모드 가능 여부
+	bool CanPlayerBlock() const;
 	
 // Combo AnimNotify Section
 public:

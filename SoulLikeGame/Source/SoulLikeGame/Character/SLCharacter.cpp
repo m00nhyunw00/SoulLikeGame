@@ -14,6 +14,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "UI/SLPlayerHUDWidget.h"
 #include "SLGameplayTags.h"
+#include "Animation/SLAnimInstance.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SLTargetingComponent.h"
 #include "Engine/DamageEvents.h"
@@ -171,6 +172,10 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		EnhancedInputComponent->BindAction(LockOnTargetAction, ETriggerEvent::Started, this, &ThisClass::LockOnTarget);
 		EnhancedInputComponent->BindAction(LeftTargetAction, ETriggerEvent::Started, this, &ThisClass::LeftTarget);
 		EnhancedInputComponent->BindAction(RightTargetAction, ETriggerEvent::Started, this, &ThisClass::RightTarget);
+		
+		// 입력 시작 시 방어 진입, 입력 종료 시 방어 해제
+		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Started, this, &ThisClass::Blocking);
+		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Completed, this, &ThisClass::BlockingEnd);
 	}
 }
 
@@ -475,6 +480,14 @@ void ASLCharacter::Look(const FInputActionValue& Values)
 
 void ASLCharacter::Sprinting()
 {
+	check(AttributeComponent)
+	check(CombatComponent)
+	
+	if (CombatComponent->IsBlockingEnabled())
+	{
+		return;
+	}
+	
 	// 스태미나 보유 및 이동 중인 경우에만 질주 허용
 	if (AttributeComponent->CheckHasEnoughStamina(5.f) && IsMoving())
 	{
@@ -496,6 +509,14 @@ void ASLCharacter::Sprinting()
 
 void ASLCharacter::StopSprint()
 {
+	check(AttributeComponent)
+	check(CombatComponent)
+	
+	if (CombatComponent->IsBlockingEnabled())
+	{
+		return;
+	}
+	
 	GetCharacterMovement()->MaxWalkSpeed = NormalSpeed;
 	
 	bSprinting = false;
@@ -554,7 +575,7 @@ void ASLCharacter::Interact()
 	
 	TArray<AActor*> ActorsToIgnore;
 	
-	// 자신을 제외한 단일 히트 검사 및 디버그 표시
+	// 자신을 제외한 단일 히트 검사
 	bool bHit = UKismetSystemLibrary::SphereTraceSingleForObjects(
 	this,
 	Start,
@@ -668,6 +689,46 @@ void ASLCharacter::RightTarget()
 	TargetingComponent->SwitchingLockedOnActor(ESwitchingDirection::Right);
 }
 
+void ASLCharacter::Blocking()
+{
+	check(CombatComponent)
+	check(StateComponent)
+	
+	if (CombatComponent->GetMainWeapon())
+	{
+		if (CanPlayerBlock())
+		{
+			// 방어 자세에 맞춰 이동 속도 제한 및 방어 여부 기록
+			GetCharacterMovement()->MaxWalkSpeed = BlockingSpeed;
+			CombatComponent->SetBlockingEnabled(true);
+			
+			// 방어 자세를 AnimInstance에 직접 전달하고 캐릭터 상태 갱신
+			if (USLAnimInstance* AnimInstance = Cast<USLAnimInstance>(GetMesh()->GetAnimInstance()))
+			{
+				AnimInstance->UpdateBlocking(true);
+				StateComponent->SetState(SLGameplayTags::Character_State_Blocking);
+			}
+		}
+	}
+}
+
+void ASLCharacter::BlockingEnd()
+{
+	check(CombatComponent)
+	check(StateComponent)
+	
+	CombatComponent->SetBlockingEnabled(false);
+	
+	// 방어 애니메이션 해제와 캐릭터 동작 상태 초기화
+	if (USLAnimInstance* AnimInstance = Cast<USLAnimInstance>(GetMesh()->GetAnimInstance()))
+	{
+		AnimInstance->UpdateBlocking(false);
+		StateComponent->ClearState();
+	}
+	
+	GetCharacterMovement()->MaxWalkSpeed = NormalSpeed;
+}
+
 FGameplayTag ASLCharacter::GetAttackPerform() const
 {
 	if (IsSprinting())
@@ -770,6 +831,36 @@ void ASLCharacter::ResetCombo()
 	bCanComboInput = false;
 	bSavedComboInput = false;
 	ComboCounter = 0;
+}
+
+bool ASLCharacter::CanPlayerBlock() const
+{
+	check(StateComponent)
+	check(CombatComponent)
+	check(AttributeComponent)
+	
+	if (IsSprinting())
+	{
+		return false;
+	}
+	
+	ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
+	if (!IsValid(Weapon))
+	{
+		return false;
+	}
+	
+	// 공격·일반 행동·피격·구르기 중 방어 진입 차단
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Attacking);
+	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Hit);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
+	
+	// 검·방패 전투 스타일에서 방어에 필요한 최소 스태미나 확인
+	return StateComponent->IsCurrentStateEqualToAny(CheckTags) == false &&
+		Weapon->GetCombatType() == ECombatType::SwordShield &&
+		AttributeComponent->CheckHasEnoughStamina(1.f);
 }
 
 void ASLCharacter::EnableComboWindow()

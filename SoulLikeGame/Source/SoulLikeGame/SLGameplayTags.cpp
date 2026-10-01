@@ -8,6 +8,8 @@ namespace SLGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(Character_State_GeneralAction, "Character.State.GeneralAction");
 	UE_DEFINE_GAMEPLAY_TAG(Character_State_Hit, "Character.State.Hit");
 	UE_DEFINE_GAMEPLAY_TAG(Character_State_Death, "Character.State.Death");
+	UE_DEFINE_GAMEPLAY_TAG(Character_State_Blocking, "Character.State.Blocking");
+
 	
 	// 수행할 행동을 구분하는 태그 등록
 	UE_DEFINE_GAMEPLAY_TAG(Character_Action_Equip, "Character.Action.Equip");

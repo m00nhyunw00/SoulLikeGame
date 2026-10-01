@@ -101,7 +101,7 @@ void USLCombatComponent::SetCombatEnabled(const bool bEnabled)
 }
 
 void USLCombatComponent::SpawnPickupItem(const AActor* OwnerActor,
-	const TSubclassOf<ASLEquipment>& NewEquipmentClass) const
+                                         const TSubclassOf<ASLEquipment>& NewEquipmentClass) const
 {
 	// OnConstruction 전에 장비 클래스를 전달하기 위한 지연 스폰
 	ASLPickupItem* PickupItem = GetWorld()->SpawnActorDeferred<ASLPickupItem>(ASLPickupItem::StaticClass(), OwnerActor->GetActorTransform(), nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);

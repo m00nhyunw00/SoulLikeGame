@@ -50,6 +50,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat Data")
 	ECombatType CombatType = ECombatType::None;
 	
+	// 애니메이션 그래프에 전달할 방어 자세 여부
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat Data")
+	bool bShouldBlocking = false;
+
 public:
 	USLAnimInstance();
 	
@@ -72,6 +76,8 @@ public:
 public:
 	// 무기 장착 시 전달받은 전투 스타일 갱신
 	void UpdateCombatMode(const ECombatType InCombatType);
+	// 캐릭터의 방어 시작·종료 요청을 애니메이션용 값에 반영
+	void UpdateBlocking(bool InShouldBlocking);
 	
 protected:
 	// 전투 컴포넌트의 델리게이트를 수신해 애니메이션용 전투 모드 동기화

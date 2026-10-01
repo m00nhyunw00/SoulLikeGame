@@ -82,6 +82,11 @@ void USLAnimInstance::UpdateCombatMode(const ECombatType InCombatType)
 	CombatType = InCombatType;
 }
 
+void USLAnimInstance::UpdateBlocking(bool InShouldBlocking)
+{
+	bShouldBlocking =  InShouldBlocking;
+}
+
 void USLAnimInstance::OnChangedCombat(const bool bInCombatEnabled)
 {
 	bCombatEnabled = bInCombatEnabled;

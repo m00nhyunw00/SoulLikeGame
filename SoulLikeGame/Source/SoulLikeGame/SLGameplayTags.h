@@ -15,6 +15,8 @@ namespace SLGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_Hit);
 	// 체력 소진 후 기록할 사망 상태
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_Death);
+	// 방어 자세 유지 상태
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_Blocking);
 	
 	// 장착 행동 식별 및 몽타주 그룹 조회용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_Equip);
