@@ -29,7 +29,14 @@ EBTNodeResult::Type UBTTask_PerformAttack::ExecuteTask(UBehaviorTreeComponent& O
 			
 			if (USLStateComponent* StateComponent = ControlledPawn->GetComponentByClass<USLStateComponent>())
 			{
-				StateComponent->ClearState();
+				// 공격 몽타주 종료로 패링 경직이 해제되지 않도록 Parried 상태 보존
+				FGameplayTagContainer CheckTags;
+				CheckTags.AddTag(SLGameplayTags::Character_State_Parried);
+				
+				if (StateComponent->IsCurrentStateEqualToAny(CheckTags) == false)
+				{
+					StateComponent->ClearState();
+				}
 			}
 			
 			// 몽타주 중단 여부와 관계없이 대기 중인 태스크를 성공으로 종료

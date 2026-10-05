@@ -11,7 +11,7 @@ class USLCombatInterface : public UInterface
 	GENERATED_BODY()
 };
 
-// 특정 캐릭터 클래스에 의존하지 않는 공격 실행·무기 타격 판정 요청 인터페이스
+// 특정 캐릭터 클래스에 의존하지 않는 공격 실행·무기 타격 판정·패링 피격 반응 요청 인터페이스
 class SOULLIKEGAME_API ISLCombatInterface
 {
 	GENERATED_BODY()
@@ -23,4 +23,6 @@ public:
 
 	// 공격 태그와 몽타주 종료 델리게이트를 전달하는 확장 지점; 기본 구현은 동작 없음
 	virtual void PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate) {}
+	// 공격이 패링당했을 때 피격 반응을 요청하는 확장 지점; 기본 구현은 동작 없음
+	virtual void Parried() {}
 };

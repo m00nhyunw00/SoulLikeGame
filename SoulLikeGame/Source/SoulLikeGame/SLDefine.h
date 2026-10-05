@@ -59,6 +59,7 @@ enum class EAIBehavior : uint8
 	Patrol,
 	MeleeAttack,
 	Approach,
+	Stunned,
 };
 
 // 방어구 타입

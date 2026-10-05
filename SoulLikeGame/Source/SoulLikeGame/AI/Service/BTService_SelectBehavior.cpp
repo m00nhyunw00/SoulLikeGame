@@ -1,8 +1,10 @@
 #include "AI/Service/BTService_SelectBehavior.h"
 
 #include "AIController.h"
+#include "SLGameplayTags.h"
 #include "BehaviorTree/BlackboardComponent.h"
 #include "Character/SLEnemy.h"
+#include "Components/SLStateComponent.h"
 
 UBTService_SelectBehavior::UBTService_SelectBehavior()
 {
@@ -44,32 +46,46 @@ void UBTService_SelectBehavior::UpdateBehavior(UBlackboardComponent* BlackboardC
 	check(BlackboardComp);
 	check(ControlledEnemy);
 	
-	AActor* TargetActor = Cast<AActor>(BlackboardComp->GetValueAsObject(TargetKey.SelectedKeyName));
+	const USLStateComponent* StateComponent = ControlledEnemy->GetComponentByClass<USLStateComponent>();
+	check(StateComponent)
 	
-	if (IsValid(TargetActor))
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Parried);
+	
+	// 패링당한 동안 타깃 유무·거리보다 스턴 행동을 우선 선택
+	if (StateComponent->IsCurrentStateEqualToAny(CheckTags))
 	{
-		const float Distance = TargetActor->GetDistanceTo(ControlledEnemy);
-		
-		// 공격 범위 이내는 근접 공격, 바깥은 접근 행동으로 선택
-		if (Distance <= AttackRangeDistance)
-		{
-			SetBehaviorKey(BlackboardComp, EAIBehavior::MeleeAttack);
-		}
-		else
-		{
-			SetBehaviorKey(BlackboardComp, EAIBehavior::Approach);
-		}
+		SetBehaviorKey(BlackboardComp, EAIBehavior::Stunned);
 	}
 	else
 	{
-		// 타깃이 없으면 현재 순찰 지점 유무로 순찰·대기 선택
-		if (ControlledEnemy->GetPatrolPoint() != nullptr)
-		{
-			SetBehaviorKey(BlackboardComp, EAIBehavior::Patrol);
-		}
-		else
-		{
-			SetBehaviorKey(BlackboardComp, EAIBehavior::Idle);
-		}
+		AActor* TargetActor = Cast<AActor>(BlackboardComp->GetValueAsObject(TargetKey.SelectedKeyName));
+        
+        if (IsValid(TargetActor))
+        {
+        	const float Distance = TargetActor->GetDistanceTo(ControlledEnemy);
+        	
+        	// 공격 범위 이내는 근접 공격, 바깥은 접근 행동으로 선택
+        	if (Distance <= AttackRangeDistance)
+        	{
+        		SetBehaviorKey(BlackboardComp, EAIBehavior::MeleeAttack);
+        	}
+        	else
+        	{
+        		SetBehaviorKey(BlackboardComp, EAIBehavior::Approach);
+        	}
+        }
+        else
+        {
+        	// 타깃이 없으면 현재 순찰 지점 유무로 순찰·대기 선택
+        	if (ControlledEnemy->GetPatrolPoint() != nullptr)
+        	{
+        		SetBehaviorKey(BlackboardComp, EAIBehavior::Patrol);
+        	}
+        	else
+        	{
+        		SetBehaviorKey(BlackboardComp, EAIBehavior::Idle);
+        	}
+        }
 	}
 }

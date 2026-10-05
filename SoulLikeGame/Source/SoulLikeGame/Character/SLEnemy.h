@@ -66,7 +66,8 @@ protected:
 	// 현재 순찰 목표의 배열 인덱스
 	UPROPERTY(VisibleAnywhere, Category = "AI | Patrol")
 	int32 PatrolIndex = 0;
-	
+
+// Weapon
 protected:
 	// 시작 시 생성해 장착할 기본 무기 클래스
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
@@ -91,6 +92,10 @@ private:
 	// 사망 처리와 래그돌 충격의 중복 실행 방지
 	bool bDeathHandled = false;
 	
+protected:
+	// 패링 경직 종료 예약과 액터 종료 시 취소에 사용할 타이머 핸들
+	FTimerHandle ParriedDelayTimerHandle;
+	
 public:
 	ASLEnemy();
 
@@ -102,7 +107,9 @@ public:
 	
 	// 데미지를 체력에 반영하고 포인트 데미지의 피격 연출 처리
 	virtual float TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
-
+	
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	
 protected:
 	// 사망 알림 수신 후 캡슐 충돌 해제 및 래그돌 전환
 	virtual void OnDeath();
@@ -129,6 +136,8 @@ public:
 	virtual void DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) override;
 	// 공격 태그에 맞는 몽타주를 무작위 재생하고 종료 델리게이트 연결
 	virtual void PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate) override;
+	// 공격이 패링당했을 때 경직 반응과 지연 복구 시작
+	virtual void Parried() override;
 	
 	// 체력바 토글
 	void ToggleHealthBarVisibility(bool bVisibility);

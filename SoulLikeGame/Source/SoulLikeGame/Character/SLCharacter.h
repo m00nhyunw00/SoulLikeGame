@@ -213,7 +213,7 @@ public:
 	// 적 AI의 타깃 해제 판단에 사용할 사망 여부 조회
 	bool IsDeath() const;
 	
-	// 방어 판정에 따른 피해·스태미나 반영과 포인트 데미지 피격 연출 처리
+	// 패링·방어 판정에 따른 피해·스태미나 반영과 포인트 데미지 피격 연출 처리
 	virtual float TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 	// 이동·몽타주 중단 후 래그돌 전환 및 마지막 타격 충격 적용
 	virtual void OnDeath();
@@ -293,7 +293,7 @@ protected:
 	void Blocking();
 	void BlockingEnd();
 	
-	// 패링
+	// 스태미나를 소비해 무기별 패링 동작 시작
 	void Parrying();
 	
 protected:
@@ -321,7 +321,7 @@ protected:
 	// 패링 가능 여부
 	bool CanPerformParry() const;
 	
-	// 패링 성공 여부
+	// 패링 판정 구간과 공격자 방향에 따른 성공 여부
 	bool ParriedAttackSucceed() const;
 	
 // Combo AnimNotify Section

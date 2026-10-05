@@ -177,6 +177,9 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		// 입력 발생 중 방어 진입, 입력 종료 시 방어 해제
 		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Triggered, this, &ThisClass::Blocking);
 		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Completed, this, &ThisClass::BlockingEnd);
+		
+		// 입력 시작 시 패링 동작 요청
+		EnhancedInputComponent->BindAction(ParryAction, ETriggerEvent::Started, this, &ThisClass::Parrying);
 	}
 }
 
@@ -235,6 +238,27 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
 	
 	// 캐릭터 정면과 공격자 방향의 내적으로 방어 허용 방향 판정
 	bFacingEnemy = UKismetMathLibrary::InRange_FloatFloat(GetDotProductTo(EventInstigator->GetPawn()), -0.1f, 1.f);
+	
+	// 패링 성공 시 체력 차감과 일반 피격 반응 생략
+	if (ParriedAttackSucceed())
+	{
+		// 공격자의 패링 피격 반응을 전투 인터페이스로 요청
+		if (ISLCombatInterface* CombatInterface = Cast<ISLCombatInterface>(EventInstigator->GetPawn()))
+		{
+			CombatInterface->Parried();
+			
+			ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon();
+			
+			if (IsValid(MainWeapon))
+			{
+				// 플레이어 무기 위치에 방어 타격 효과를 재사용해 패링 성공 연출
+				FVector Location = MainWeapon->GetActorLocation();
+				ShieldBlockingEffect(Location);
+			}
+		}
+		
+		return ActualDamage;
+	}
 	
 	const bool bBlocked = CanPerformBlocking();
 	
@@ -791,6 +815,28 @@ void ASLCharacter::BlockingEnd()
 
 void ASLCharacter::Parrying()
 {
+	check(StateComponent)
+	check(AttributeComponent)
+	check(CombatComponent)
+	
+	if (CanPerformParry())
+	{
+		if (const ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon())
+		{
+			UAnimMontage* ParryingMontage = MainWeapon->GetMontageForTag(SLGameplayTags::Character_State_Parrying);	
+			
+			// 패링 동작 중 일반 이동 입력과 스태미나 회복을 막고 비용 차감
+			StateComponent->ToggleMovementInput(false);
+			AttributeComponent->ToggleStaminaRegeneration(false);
+			AttributeComponent->DecreaseStamina(10.f);
+			
+			// 패링 동작 재생; 판정 구간은 AnimNotifyState_SLParry로 별도 지정
+			PlayAnimMontage(ParryingMontage);
+			
+			// 패링 시도 후 스태미나 회복 재개 예약
+			AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
+		}
+	}
 }
 
 FGameplayTag ASLCharacter::GetAttackPerform() const
@@ -944,12 +990,42 @@ bool ASLCharacter::CanPerformBlocking() const
 
 bool ASLCharacter::CanPerformParry() const
 {
-	return false;
+	check(StateComponent)
+	check(AttributeComponent)
+	check(CombatComponent)
+	
+	ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon();
+	
+	if (!IsValid(MainWeapon))
+	{
+		return false;
+	}
+	
+	// 다른 행동·사망 상태와 패링 판정 구간에서 패링 진입 차단
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Attacking);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
+	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Hit);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Blocking);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Death);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Parrying);
+	
+	// 검·방패 전투 스타일과 패링 진입용 최소 스태미나 확인
+	return StateComponent->IsCurrentStateEqualToAny(CheckTags) == false &&
+		MainWeapon->GetCombatType() == ECombatType::SwordShield &&
+		AttributeComponent->CheckHasEnoughStamina(1.f);
 }
 
 bool ASLCharacter::ParriedAttackSucceed() const
 {
-	return false;
+	check(StateComponent)
+	
+	// NotifyState의 패링 판정 상태와 이번 피격에서 계산한 공격자 방향을 함께 확인
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Parrying);
+	
+	return StateComponent->IsCurrentStateEqualToAny(CheckTags) && bFacingEnemy;
 }
 
 void ASLCharacter::EnableComboWindow()

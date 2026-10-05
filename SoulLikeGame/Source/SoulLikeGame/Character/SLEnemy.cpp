@@ -1,6 +1,7 @@
 #include "Character/SLEnemy.h"
 
 #include "AIController.h"
+#include "AssetTypeCategories.h"
 #include "BrainComponent.h"
 #include "SLGameplayTags.h"
 #include "Components/CapsuleComponent.h"
@@ -157,6 +158,13 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 	}
 	
 	return ActualDamage;
+}
+
+void ASLEnemy::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	// 액터 종료 후 패링 복구 콜백이 this에 접근하지 않도록 타이머 해제
+	GetWorld()->GetTimerManager().ClearTimer(ParriedDelayTimerHandle);
+	Super::EndPlay(EndPlayReason);
 }
 
 void ASLEnemy::OnDeath()
@@ -409,6 +417,37 @@ void ASLEnemy::PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& Monta
 		const float StaminaCost = Weapon->GetStaminaCost(AttackTypeTag);
 		AttributeComponent->DecreaseStamina(StaminaCost);
 		AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
+	}
+}
+
+void ASLEnemy::Parried()
+{
+	check(StateComponent)
+	check(CombatComponent)
+	
+	// 현재 몽타주 중단 후 AI가 스턴 행동을 선택하도록 패링 당한 상태로 전환
+	StopAnimMontage();
+	StateComponent->SetState(SLGameplayTags::Character_State_Parried);
+	
+	if (const ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon())
+	{
+		// 무기별 패링 반응 몽타주 재생 시간에 추가 경직 시간을 더해 복구 시점 결정
+		UAnimMontage* ParriedAnimMontage = MainWeapon->GetMontageForTag(SLGameplayTags::Character_Action_ParriedHit);
+		const float Delay = PlayAnimMontage(ParriedAnimMontage) + 1.f;
+		
+		FTimerDelegate TimerDelegate;
+		TimerDelegate.BindLambda([this]()
+		{
+			// 복구 대기 중 사망한 경우 상태 초기화 제외
+			FGameplayTagContainer CheckTags;
+			CheckTags.AddTag(SLGameplayTags::Character_State_Death);
+			if (StateComponent->IsCurrentStateEqualToAny(CheckTags) == false)
+			{
+				StateComponent->ClearState();
+			}
+		});
+		
+		GetWorld()->GetTimerManager().SetTimer(ParriedDelayTimerHandle, TimerDelegate, Delay, false);
 	}
 }
 
