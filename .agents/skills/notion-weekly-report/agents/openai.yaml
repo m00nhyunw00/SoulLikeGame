@@ -1,0 +1,4 @@
+interface:
+  display_name: "노션 주간보고서"
+  short_description: "일일보고와 원격 커밋을 종합하고 기존 검토 사항을 보존하는 노션 주간보고서"
+  default_prompt: "$notion-weekly-report로 이번 주 일일보고와 GitHub에 반영된 변경을 종합해 주간보고서를 작성해줘. 기존 향후 개선 및 검토 사항 종합의 원문·체크 상태·순서와 영상·사진은 그대로 보존해줘."
