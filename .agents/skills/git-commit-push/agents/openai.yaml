@@ -1,0 +1,3 @@
+interface:
+  display_name: "한국어 커밋과 푸시"
+  short_description: "기본 main 브랜치에 한국어 제목·한영 본문으로 커밋하고 push"
