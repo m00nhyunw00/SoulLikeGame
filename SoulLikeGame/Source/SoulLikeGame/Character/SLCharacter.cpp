@@ -994,13 +994,19 @@ bool ASLCharacter::CanPerformParry() const
 	check(AttributeComponent)
 	check(CombatComponent)
 	
+	// 주 무기와 방패가 모두 장착된 경우에만 패링 허용
 	ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon();
-	
 	if (!IsValid(MainWeapon))
 	{
 		return false;
 	}
 	
+	ASLShield* Shield = CombatComponent->GetShield();
+	if (!IsValid(Shield))
+	{
+		return false;
+	}
+
 	// 다른 행동·사망 상태와 패링 판정 구간에서 패링 진입 차단
 	FGameplayTagContainer CheckTags;
 	CheckTags.AddTag(SLGameplayTags::Character_State_Attacking);

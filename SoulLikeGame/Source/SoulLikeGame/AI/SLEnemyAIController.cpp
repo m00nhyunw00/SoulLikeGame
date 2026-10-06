@@ -13,6 +13,13 @@ ASLEnemyAIController::ASLEnemyAIController()
 	AIPerceptionComponent = CreateDefaultSubobject<UAIPerceptionComponent>("AIPerception");
 }
 
+void ASLEnemyAIController::StopUpdateTarget()
+{
+	// 반복 갱신을 먼저 중단해 감지 기록에 의한 타깃 재설정 방지
+	GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
+	SetTarget(nullptr);
+}
+
 void ASLEnemyAIController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
@@ -30,8 +37,9 @@ void ASLEnemyAIController::OnUnPossess()
 {
 	ControlledEnemy = nullptr;
 	
-	// 빙의 해제 시 주기적인 타깃 갱신 중단
-	GetWorld()->GetTimerManager().ClearTimer(TimerHandle);	
+	// 빙의 해제 시 주기적인 타깃 갱신 중단 및 Blackboard 타깃 해제
+	StopUpdateTarget();
+
 	Super::OnUnPossess();
 }
 
@@ -73,8 +81,12 @@ void ASLEnemyAIController::SetTarget(AActor* NewTarget) const
 		Blackboard->SetValueAsObject(FName("Target"), NewTarget);
 	}
 	
-	if (USLRotationComponent* RotationComponent = ControlledEnemy->GetComponentByClass<USLRotationComponent>())
+	// 빙의 해제로 적 참조가 사라진 경우 회전 컴포넌트 접근 제외
+	if (IsValid(ControlledEnemy))
 	{
-		RotationComponent->SetTargetActor(NewTarget);
+		if (USLRotationComponent* RotationComponent = ControlledEnemy->GetComponentByClass<USLRotationComponent>())
+		{
+			RotationComponent->SetTargetActor(NewTarget);
+		}
 	}
 }

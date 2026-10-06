@@ -4,6 +4,7 @@
 #include "AssetTypeCategories.h"
 #include "BrainComponent.h"
 #include "SLGameplayTags.h"
+#include "AI/SLEnemyAIController.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SLAttributeComponent.h"
 #include "Components/SLCombatComponent.h"
@@ -162,8 +163,9 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 
 void ASLEnemy::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
-	// 액터 종료 후 패링 복구 콜백이 this에 접근하지 않도록 타이머 해제
+	// 액터 종료 후 패링·피격 스턴 복구 콜백의 this 접근을 막도록 타이머 해제
 	GetWorld()->GetTimerManager().ClearTimer(ParriedDelayTimerHandle);
+	GetWorld()->GetTimerManager().ClearTimer(StunnedDelayTimerHandle);
 	Super::EndPlay(EndPlayReason);
 }
 
@@ -219,6 +221,8 @@ void ASLEnemy::OnDeath()
 		);
 	}
 
+	SetDeathState();
+
 	// 캐릭터 이동용 캡슐 충돌 해제
 	if (UCapsuleComponent* CapsuleComp = GetCapsuleComponent())
 	{
@@ -259,8 +263,26 @@ void ASLEnemy::OnDeath()
 	bHasDeathHit = false;
 }
 
+void ASLEnemy::SetDeathState()
+{
+	// 록온 후보 판정과 패링 경직 복구에서 참조할 사망 상태 등록
+	if (StateComponent)
+	{
+		StateComponent->SetState(SLGameplayTags::Character_State_Death);
+	}
+
+	// 타깃 추적 중단 및 주기적 갱신에 의한 사망 후 체력바 재표시 방지
+	if (ASLEnemyAIController* AIController = Cast<ASLEnemyAIController>(GetController()))
+	{
+		AIController->StopUpdateTarget();
+	}
+
+	ToggleHealthBarVisibility(false);
+}
+
 void ASLEnemy::OnAttributeChanged(ESLAttributeType AttributeType, float InValue)
 {
+	// 능력치 변경 알림 중 체력 비율만 체력바에 반영
 	if (AttributeType == ESLAttributeType::Health)
 	{
 		if (HealthBarWidgetComponent)
@@ -284,7 +306,7 @@ void ASLEnemy::SetupHealthBar()
 		}
 	}
 	
-	// 체력 초기값 설정
+	// 현재 체력 비율을 변경 알림으로 전달해 체력바 초기 표시 갱신
 	if (AttributeComponent)
 	{
 		AttributeComponent->BroadcastAttributeChanged(ESLAttributeType::Health);
@@ -345,7 +367,36 @@ void ASLEnemy::HitReaction(const AActor* Attacker)
 {
 	check(CombatComponent)
 	
-	// 장착 무기의 피격 몽타주 조회·재생; AI 공격·이동 제한은 별도 처리 필요
+	// 설정 확률에 따라 스턴 상태로 전환하고 추가 경직 시간 선택
+	float StunnedDelay = 0.f;
+	if (StunnedRate >= FMath::RandRange(1, 100))
+	{
+		StateComponent->SetState(SLGameplayTags::Character_State_Stunned);
+		StunnedDelay = FMath::RandRange(0.5f, 2.f);
+	}
+
+	if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
+	{
+		// 피격 몽타주 재생 시간과 추가 경직 시간을 합산해 스턴 해제 시점 결정
+		const float DelaySeconds = PlayAnimMontage(HitReactAnimMontage) + StunnedDelay;
+
+		FTimerDelegate TimerDelegate;
+		TimerDelegate.BindLambda([this]()
+		{
+			// 대기 중 사망·패링 등 다른 상태로 바뀐 경우 초기화 제외
+			FGameplayTagContainer CheckTags;
+			CheckTags.AddTag(SLGameplayTags::Character_State_Stunned);
+			if (StateComponent->IsCurrentStateEqualToAny(CheckTags))
+			{
+				StateComponent->ClearState();
+			}
+		});
+
+		// 연속 피격 시 같은 핸들의 기존 스턴 해제 예약 갱신
+		GetWorld()->GetTimerManager().SetTimer(StunnedDelayTimerHandle, TimerDelegate, DelaySeconds, false);
+	}
+
+	// 장착 무기의 방향별 피격 몽타주 조회·재생
 	if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
 	{
 		PlayAnimMontage(HitReactAnimMontage);
@@ -395,6 +446,15 @@ void ASLEnemy::PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& Monta
 	check(CombatComponent);
 	check(AttributeComponent);
 	
+	// 피격 스턴 중에는 공격 상태 전환과 몽타주 재생 요청 차단
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Stunned);
+
+	if (StateComponent->IsCurrentStateEqualToAny(CheckTags))
+	{
+		return;
+	}
+
 	if (const ASLWeapon* Weapon = CombatComponent->GetMainWeapon())
 	{
 		// 공격 상태와 데미지 배율 계산용 공격 종류 기록 후 스태미나 회복 중단

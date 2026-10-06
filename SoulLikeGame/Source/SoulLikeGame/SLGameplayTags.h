@@ -21,6 +21,8 @@ namespace SLGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_Parrying);
 	// 패링을 당한 상태 (적 기준)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_Parried);
+	// 피격으로 발생한 스턴 상태
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_State_Stunned);
 	
 	// 장착 행동 식별 및 몽타주 그룹 조회용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_Equip);

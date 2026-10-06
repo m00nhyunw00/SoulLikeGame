@@ -30,6 +30,10 @@ protected:
 public:
 	ASLEnemyAIController();
 	
+public:
+	// 사망·빙의 해제 시 타깃 갱신 중단 및 현재 타깃 해제
+	void StopUpdateTarget();
+
 protected:
 	virtual void OnPossess(APawn* InPawn) override;
 	virtual void OnUnPossess() override;

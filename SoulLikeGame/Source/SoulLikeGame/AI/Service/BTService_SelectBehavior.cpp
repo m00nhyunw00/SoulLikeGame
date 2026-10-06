@@ -51,8 +51,9 @@ void UBTService_SelectBehavior::UpdateBehavior(UBlackboardComponent* BlackboardC
 	
 	FGameplayTagContainer CheckTags;
 	CheckTags.AddTag(SLGameplayTags::Character_State_Parried);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Stunned);
 	
-	// 패링당한 동안 타깃 유무·거리보다 스턴 행동을 우선 선택
+	// 패링 경직·피격 스턴 중에는 타깃 유무와 거리보다 스턴 행동 우선 선택
 	if (StateComponent->IsCurrentStateEqualToAny(CheckTags))
 	{
 		SetBehaviorKey(BlackboardComp, EAIBehavior::Stunned);

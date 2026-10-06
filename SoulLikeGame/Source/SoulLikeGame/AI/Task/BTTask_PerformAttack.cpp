@@ -29,9 +29,10 @@ EBTNodeResult::Type UBTTask_PerformAttack::ExecuteTask(UBehaviorTreeComponent& O
 			
 			if (USLStateComponent* StateComponent = ControlledPawn->GetComponentByClass<USLStateComponent>())
 			{
-				// 공격 몽타주 종료로 패링 경직이 해제되지 않도록 Parried 상태 보존
+				// 공격 몽타주 종료·중단 시 패링 경직과 피격 스턴 상태 보존
 				FGameplayTagContainer CheckTags;
 				CheckTags.AddTag(SLGameplayTags::Character_State_Parried);
+				CheckTags.AddTag(SLGameplayTags::Character_State_Stunned);
 				
 				if (StateComponent->IsCurrentStateEqualToAny(CheckTags) == false)
 				{

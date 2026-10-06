@@ -95,6 +95,12 @@ private:
 protected:
 	// 패링 경직 종료 예약과 액터 종료 시 취소에 사용할 타이머 핸들
 	FTimerHandle ParriedDelayTimerHandle;
+	// 피격 스턴 종료 예약과 액터 종료 시 취소에 사용할 타이머 핸들
+	FTimerHandle StunnedDelayTimerHandle;
+
+	// 피격 시 추가 스턴이 발생할 확률(%)
+	UPROPERTY(EditAnywhere)
+	int StunnedRate = 0;
 	
 public:
 	ASLEnemy();
@@ -113,6 +119,8 @@ public:
 protected:
 	// 사망 알림 수신 후 캡슐 충돌 해제 및 래그돌 전환
 	virtual void OnDeath();
+	// 사망 상태 등록과 AI 타깃·체력바 정리
+	void SetDeathState();
 	void OnAttributeChanged(ESLAttributeType AttributeType, float InValue);
 	void SetupHealthBar();
 	
@@ -122,7 +130,7 @@ protected:
 
 	// 타격 위치에 사운드와 파티클 재생
 	void ImpactEffect(const FVector& Location);
-	// 공격자 위치에 맞는 피격 몽타주 재생
+	// 방향별 피격 몽타주 재생과 확률 스턴 처리
 	void HitReaction(const AActor* Attacker);
 	
 public:
