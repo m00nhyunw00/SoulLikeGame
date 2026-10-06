@@ -7,6 +7,7 @@
 // Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLCharacter.generated.h"
 
+class USLPotionInventoryComponent;
 class ASLArmour;
 class ASLFistWeapon;
 class USLTargetingComponent;
@@ -89,6 +90,10 @@ private:
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	UInputAction* ParryAction;
 	
+	// 포션 마시기 입력
+	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	UInputAction* ConsumeAction;
+
 private:
 	// 체력·스태미나와 사망 알림을 관리하는 ActorComponent
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
@@ -106,6 +111,10 @@ private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	USLTargetingComponent* TargetingComponent;
 	
+	// 포션 인벤토리 관리
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	USLPotionInventoryComponent* PotionInventoryComponent;
+
 // Effect Section
 protected:
 	// 포인트 데미지의 접촉 지점에서 재생할 타격 효과
@@ -136,6 +145,14 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Montage | HitReact")
 	UAnimMontage* HitReactAnimRight;
 	
+	// 구르기 동작에 사용할 애니메이션 몽타주
+	UPROPERTY(EditAnywhere, Category = "Montage")
+	UAnimMontage* RollingMontage;
+
+	// 포션 음용 동작에 사용할 애니메이션 몽타주
+	UPROPERTY(EditAnywhere, Category = "Montage")
+	UAnimMontage* DrinkingMontage;
+
 protected:
 	// BeginPlay에서 생성할 플레이어 HUD 위젯 클래스
 	UPROPERTY(EditAnywhere, Category = "UI")
@@ -184,12 +201,6 @@ protected:
 protected:
 	// 마지막 피격 시 계산한 공격자의 방어 허용 방향 포함 여부
 	bool bFacingEnemy = false;
-
-// Montage Section
-protected:
-	// 구르기 동작에 사용할 애니메이션 몽타주
-	UPROPERTY(EditAnywhere, Category = "Montage")
-	UAnimMontage* RollingMontage;
 	
 public:
 	ASLCharacter();
@@ -296,6 +307,9 @@ protected:
 	// 스태미나를 소비해 무기별 패링 동작 시작
 	void Parrying();
 	
+	// 음용 가능 여부 확인 후 포션 음용 상태와 몽타주 시작
+	void Consume();
+
 protected:
 	// 질주 여부에 따른 달리기 공격·약공격 태그 선택
 	FGameplayTag GetAttackPerform() const;
@@ -321,9 +335,18 @@ protected:
 	// 패링 가능 여부
 	bool CanPerformParry() const;
 	
+	// 현재 행동 상태에 따른 구르기 진입 가능 여부
+	bool CanRolling() const;
+
 	// 패링 판정 구간과 공격자 방향에 따른 성공 여부
 	bool ParriedAttackSucceed() const;
 	
+	// 포션 잔량과 현재 행동 상태에 따른 음용 가능 여부
+	bool CanDrinkPotion() const;
+
+	// 피격 시 음용 중인 포션 액터 제거
+	void InterruptWhileDrinking() const;
+
 // Combo AnimNotify Section
 public:
 	void EnableComboWindow();

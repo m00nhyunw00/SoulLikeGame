@@ -99,6 +99,13 @@ void USLAttributeComponent::TakeDamageAmount(float DamageAmount)
 	}
 }
 
+void USLAttributeComponent::HealPlayer(float HealAmount)
+{
+	// 회복 후 체력을 유효 범위로 제한하고 HUD 등에 현재 비율 전달
+	BaseHealth = FMath::Clamp(BaseHealth + HealAmount, 0.f, MaxHealth);
+	BroadcastAttributeChanged(ESLAttributeType::Health);
+}
+
 void USLAttributeComponent::RegenerateStaminaHandler()
 {
 	// 최대치를 넘지 않는 범위에서 스태미나 회복

@@ -16,6 +16,7 @@
 #include "SLGameplayTags.h"
 #include "Animation/SLAnimInstance.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SLPotionInventoryComponent.h"
 #include "Components/SLTargetingComponent.h"
 #include "Engine/DamageEvents.h"
 #include "Equipments/SLArmour.h"
@@ -71,6 +72,9 @@ ASLCharacter::ASLCharacter()
 	
 	// 체력 소진 알림을 플레이어의 사망 처리에 연결
 	AttributeComponent->OnDeath.AddUObject(this, &ThisClass::OnDeath);
+
+	// 포션 인벤토리
+	PotionInventoryComponent = CreateDefaultSubobject<USLPotionInventoryComponent>(TEXT("PotionInventory"));
 }
 
 void ASLCharacter::BeginPlay()
@@ -180,6 +184,9 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		
 		// 입력 시작 시 패링 동작 요청
 		EnhancedInputComponent->BindAction(ParryAction, ETriggerEvent::Started, this, &ThisClass::Parrying);
+
+		// 포션 마시기
+		EnhancedInputComponent->BindAction(ConsumeAction, ETriggerEvent::Started, this, &ThisClass::Consume);
 	}
 }
 
@@ -204,6 +211,9 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
 	{
 		return 0.f;
 	}
+
+	// 피해 처리 전 음용 중인 포션 액터 제거
+	InterruptWhileDrinking();
 
 	// 부모의 데미지 처리 결과를 체력 차감량으로 사용
 	const float ActualDamage = Super::TakeDamage(Damage, DamageEvent, EventInstigator, DamageCauser);
@@ -608,9 +618,7 @@ void ASLCharacter::Rolling()
 	check(AttributeComponent);
 	check(StateComponent);
 	
-	// 구르기 중에는 추가 구르기 입력을 무시
-	if (StateComponent->GetCurrentState()
-		== SLGameplayTags::Character_State_Rolling)
+	if (!CanRolling())
 	{
 		return;
 	}
@@ -839,6 +847,18 @@ void ASLCharacter::Parrying()
 	}
 }
 
+void ASLCharacter::Consume()
+{
+	check(StateComponent)
+
+	if (CanDrinkPotion())
+	{
+		// 음용 상태와 애니메이션 시작; 실제 소비·회복은 DrinkPotion에서 별도 처리
+		StateComponent->SetState(SLGameplayTags::Character_State_DrinkingPotion);
+		PlayAnimMontage(DrinkingMontage);
+	}
+}
+
 FGameplayTag ASLCharacter::GetAttackPerform() const
 {
 	if (IsSprinting())
@@ -860,11 +880,14 @@ bool ASLCharacter::CanPerformAttack(const FGameplayTag& AttackTypeTag) const
 		return false;
 	}
 	
+	// 패링·포션 음용을 포함한 공격 제한 상태 구성
 	FGameplayTagContainer CheckTags;
 	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
 	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Hit);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Blocking);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Parrying);
+	CheckTags.AddTag(SLGameplayTags::Character_State_DrinkingPotion);
 	
 	// 공격 상태는 콤보 입력을 위해 허용하고 전투 모드·행동 제한·스태미나 확인
 	const float StaminaCost = CombatComponent->GetMainWeapon()->GetStaminaCost(AttackTypeTag);
@@ -967,12 +990,14 @@ bool ASLCharacter::CanPlayerBlock() const
 		return false;
 	}
 	
-	// 공격·일반 행동·피격·구르기 중 방어 진입 차단
+	// 공격·일반 행동·피격·구르기·패링·포션 음용 중 방어 진입 차단
 	FGameplayTagContainer CheckTags;
 	CheckTags.AddTag(SLGameplayTags::Character_State_Attacking);
 	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Hit);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Parrying);
+	CheckTags.AddTag(SLGameplayTags::Character_State_DrinkingPotion);
 	
 	// 검·방패 전투 스타일에서 방어에 필요한 최소 스태미나 확인
 	return StateComponent->IsCurrentStateEqualToAny(CheckTags) == false &&
@@ -1016,11 +1041,23 @@ bool ASLCharacter::CanPerformParry() const
 	CheckTags.AddTag(SLGameplayTags::Character_State_Blocking);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Death);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Parrying);
+	CheckTags.AddTag(SLGameplayTags::Character_State_DrinkingPotion);
 	
 	// 검·방패 전투 스타일과 패링 진입용 최소 스태미나 확인
 	return StateComponent->IsCurrentStateEqualToAny(CheckTags) == false &&
 		MainWeapon->GetCombatType() == ECombatType::SwordShield &&
 		AttributeComponent->CheckHasEnoughStamina(1.f);
+}
+
+bool ASLCharacter::CanRolling() const
+{
+	// 구르기 재입력과 일반 행동·포션 음용 중 구르기 진입 차단
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
+	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
+	CheckTags.AddTag(SLGameplayTags::Character_State_DrinkingPotion);
+
+	return StateComponent->IsCurrentStateEqualToAny(CheckTags) == false;
 }
 
 bool ASLCharacter::ParriedAttackSucceed() const
@@ -1032,6 +1069,40 @@ bool ASLCharacter::ParriedAttackSucceed() const
 	CheckTags.AddTag(SLGameplayTags::Character_State_Parrying);
 	
 	return StateComponent->IsCurrentStateEqualToAny(CheckTags) && bFacingEnemy;
+}
+
+bool ASLCharacter::CanDrinkPotion() const
+{
+	check(StateComponent)
+	check(PotionInventoryComponent)
+
+	// 포션 음용을 시작할 수 없는 행동·사망 상태 목록
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_Attacking);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Blocking);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Death);
+	CheckTags.AddTag(SLGameplayTags::Character_State_GeneralAction);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Hit);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Parrying);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
+
+	return PotionInventoryComponent->GetPotionQuantity() > 0 && StateComponent->IsCurrentStateEqualToAny(CheckTags) == false;
+}
+
+void ASLCharacter::InterruptWhileDrinking() const
+{
+	check(StateComponent)
+
+	FGameplayTagContainer CheckTags;
+	CheckTags.AddTag(SLGameplayTags::Character_State_DrinkingPotion);
+
+	if (StateComponent->IsCurrentStateEqualToAny(CheckTags))
+	{
+		if (PotionInventoryComponent)
+		{
+			PotionInventoryComponent->DespawnPotion();
+		}
+	}
 }
 
 void ASLCharacter::EnableComboWindow()

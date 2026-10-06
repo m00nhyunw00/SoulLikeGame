@@ -12,6 +12,7 @@ namespace SLGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(Character_State_Parrying, "Character.State.Parrying");
 	UE_DEFINE_GAMEPLAY_TAG(Character_State_Parried, "Character.State.Parried");
 	UE_DEFINE_GAMEPLAY_TAG(Character_State_Stunned, "Character.State.Stunned");
+	UE_DEFINE_GAMEPLAY_TAG(Character_State_DrinkingPotion, "Character.State.DrinkingPotion");
 	
 	// 수행할 행동을 구분하는 태그 등록
 	UE_DEFINE_GAMEPLAY_TAG(Character_Action_Equip, "Character.Action.Equip");

@@ -114,10 +114,12 @@ UAnimMontage* ASLWeapon::GetRandomMontageForTag(const FGameplayTag& Tag) const
 
 UAnimMontage* ASLWeapon::GetHitReactMontage(const AActor* Attacker) const
 {
-	// 무기 위치에서 공격자를 바라보는 회전 계산
-	const FRotator LookAtRotation = UKismetMathLibrary::FindLookAtRotation(GetActorLocation(), Attacker->GetActorLocation());
-	// 무기 회전과 공격자 방향의 차이 정규화; 양의 Yaw는 왼쪽, 음의 Yaw는 오른쪽
-	const FRotator DeltaRotation = UKismetMathLibrary::NormalizedDeltaRotator(GetActorRotation(), LookAtRotation);
+	// 맞은 캐릭터 위치에서 공격자 방향 계산
+	const FRotator LookAtRotation = UKismetMathLibrary::FindLookAtRotation(GetOwner()->GetActorLocation(), Attacker->GetActorLocation());
+
+	// 피격 캐릭터 회전에서 공격자 방향을 뺀 각도 계산; 양의 Yaw는 왼쪽, 음의 Yaw는 오른쪽
+	const FRotator DeltaRotation = UKismetMathLibrary::NormalizedDeltaRotator(GetOwner()->GetActorRotation(), LookAtRotation);
+
 	// 높이 차이를 제외한 수평 각도로 방향 판정
 	const float DeltaZ = DeltaRotation.Yaw;
 	
@@ -145,7 +147,7 @@ UAnimMontage* ASLWeapon::GetHitReactMontage(const AActor* Attacker) const
 		UE_LOG(LogTemp, Log, TEXT("Right"));
 	}
 	
-	// HitReaction 그룹의 전방·후방·좌측·우측 배열 순서에 맞춰 몽타주 조회
+	// HitReaction 그룹에서 방향별 몽타주 조회; 좌우 모션 연결은 배열의 좌우 항목을 교차 적용
 	UAnimMontage* SelectedMontage = nullptr;
 	switch (HitDirection)
 	{
@@ -155,10 +157,10 @@ UAnimMontage* ASLWeapon::GetHitReactMontage(const AActor* Attacker) const
 	case EHitDirection::Back:
 		SelectedMontage = GetMontageForTag(SLGameplayTags::Character_Action_HitReaction, 1);;
 		break;
-	case EHitDirection::Left:
+	case EHitDirection::Right:
 		SelectedMontage = GetMontageForTag(SLGameplayTags::Character_Action_HitReaction, 2);;
 		break;
-	case EHitDirection::Right:
+	case EHitDirection::Left:
 		SelectedMontage = GetMontageForTag(SLGameplayTags::Character_Action_HitReaction, 3);;
 		break;
 	}

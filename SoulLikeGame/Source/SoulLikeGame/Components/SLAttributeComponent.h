@@ -94,6 +94,9 @@ public:
 	// 체력 차감 후 소진 여부에 따라 사망 알림과 상태 설정
 	void TakeDamageAmount(float DamageAmount);
 	
+	// 외부 회복량 반영 및 체력 변경 알림
+	void HealPlayer(float HealAmount);
+
 private:
 	// 타이머 주기마다 실행할 스태미나 회복 처리
 	void RegenerateStaminaHandler();
