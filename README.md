@@ -1,378 +1,224 @@
 # SoulLikeGame
 
-> Unreal Engine 5와 C++를 기반으로 소울라이크 액션 RPG의 핵심 전투 구조를 직접 설계하고 구현하는 학습형 프로젝트
+> 적의 움직임을 살피고, 공격할 때와 물러날 때를 판단하는 3인칭 소울라이크 액션 RPG 개인 프로젝트입니다.
 
-## 1. 프로젝트 개요
+이동·회피와 근접 전투를 바탕으로 **적 AI, 방어·패링, 부위별 장비, 포션 회복**을 구현하고 있습니다. 현재는 개발 맵에서 일반 적과 전투하며 기능을 개선하는 프로토타입 단계이며, 보스전과 사망 후 재도전은 다음 개발 범위입니다.
 
-`SoulLikeGame`은 캐릭터 조작, 애니메이션, 스태미나, 근접 전투, 장비, 적 AI와 보스전으로 이어지는 소울라이크 장르의 핵심 플레이 경험을 구현하는 개인 학습 프로젝트다.
+기준일: **2026-10-06** · [게임 기획서](https://app.notion.com/p/3db0478c5cd280d693f5c9f241c85be0)
 
-프로젝트의 1차 기준은 인프런의 [실전! 언리얼 소울라이크 개발: A to Z](https://www.inflearn.com/course/%EC%96%B8%EB%A6%AC%EC%96%BC-%EC%86%8C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%81%AC-%EA%B0%9C%EB%B0%9C?cid=337131) 강의다. 강의 내용을 그대로 복제하는 것보다 각 시스템이 필요한 이유와 데이터 흐름을 이해하고, 현재 엔진 버전에 맞게 재구성하는 것을 목표로 한다.
-
-이 문서는 개발 초기 기획서이자 프로젝트 진행 기록이다. 구현 결과, 플레이 테스트, 엔진 버전 차이로 설계가 변경되면 지속적으로 갱신한다.
+## 프로젝트 소개
 
 | 항목 | 내용 |
 | --- | --- |
-| 프로젝트명 | SoulLikeGame |
-| 장르 | 3인칭 소울라이크 액션 RPG |
+| 개발자 | 문현우 |
 | 개발 형태 | 개인 학습 및 포트폴리오 프로젝트 |
-| 목표 플랫폼 | Windows PC |
-| 게임 엔진 | Unreal Engine 5.8.2 |
-| 주요 언어 | C++ / Unreal Blueprint |
-| IDE | JetBrains Rider 2026.2 |
-| AI 도구 | OpenAI Codex 및 Unreal/Rider MCP |
-| 현재 단계 | 기반 시스템 프로토타이핑 |
+| 장르 / 목표 플랫폼 | 3인칭 소울라이크 액션 RPG / Windows PC |
+| 개발 시작 | 2026년 9월 |
+| 엔진 / 언어 | Unreal Engine 5.8.2 / C++ / Blueprint |
+| 개발 도구 | JetBrains Rider, Git·Git LFS, GitHub Desktop |
+| 개발 보조 | Codex, Rider·Unreal MCP, GitHub Copilot |
 
-## 2. 프로젝트 목표
+인프런 **실전! 언리얼 소울라이크 개발: A to Z** 강의를 학습 기준으로 삼습니다. C++로 상태·전투·수치 계산을 구현하고, Blueprint로 캐릭터·애니메이션·이펙트·UI를 연결합니다. 입력부터 동작, 타격 판정, 피해 처리와 화면 피드백까지의 흐름을 이해하고 설명하는 것이 목표입니다.
 
-### 핵심 목표
+목표 플레이 흐름은 **탐색 → 적 인식과 목표 고정 → 공격·회피·방어·패링 → 적 처치 → 회복·장비 정비 → 다음 전투**입니다. 제한된 스태미나와 포션을 언제 사용할지 판단하는 전투를 지향합니다.
 
-- 입력부터 애니메이션, 판정, 상태 변경까지 이어지는 액션 게임의 전체 흐름을 이해한다.
-- C++로 핵심 규칙과 재사용 가능한 시스템을 구현하고, Blueprint는 에셋 조립과 시각적 튜닝에 활용한다.
-- 공격, 회피, 방어, 패링, 스태미나 관리가 서로 영향을 주는 전투 구조를 만든다.
-- 일반 적과 보스가 인식, 추적, 공격, 피격, 사망 상태를 일관된 규칙으로 처리하도록 설계한다.
-- 강의 완주 이후에도 새로운 무기, 적, 스테이지를 확장할 수 있는 프로젝트 구조를 확보한다.
+## 현재 구현 상태
 
-### 학습 목표
+소스와 연결 에셋을 기준으로 정리했습니다. 기능 구현 상태와 전체 플레이 검증 완료는 구분합니다.
 
-- Unreal Gameplay Framework의 Character, PlayerController, GameMode 역할 이해
-- Enhanced Input 기반 입력 처리
-- Animation Blueprint와 네이티브 `UAnimInstance` 연동
-- Actor Component 기반 캐릭터 상태 및 기능 분리
-- Animation Montage, Notify, Collision을 이용한 전투 판정
-- Behavior Tree 기반 AI 의사결정
-- UMG 기반 HUD 및 플레이 피드백 구현
-- 디버거, 로그, 프로파일링을 활용한 문제 원인 검증
-
-### 현재 범위에서 제외하는 항목
-
-- 멀티플레이 및 서버 권한 구조
-- 오픈 월드 규모의 월드 스트리밍
-- 상용 수준의 온라인 계정, 결제 및 운영 시스템
-- 대규모 퀘스트와 대화 시스템
-- 최종 아트, 시네마틱 및 음성 현지화
-
-## 3. 게임 콘셉트
-
-### 한 줄 콘셉트
-
-제한된 스태미나와 명확한 공격 타이밍 속에서 회피, 방어, 패링을 선택하며 강한 적을 공략하는 3인칭 근접 액션 게임.
-
-### 핵심 디자인 원칙
-
-1. **의도적인 전투**  
-   공격 버튼을 반복 입력하는 것보다 거리, 타이밍, 스태미나와 적의 빈틈을 판단하는 플레이를 지향한다.
-
-2. **읽을 수 있는 피드백**  
-   공격 예고, 충돌, 피격, 가드, 패링과 사망 결과를 애니메이션, 사운드, VFX, UI로 명확히 전달한다.
-
-3. **일관된 상태 규칙**  
-   이동, 공격, 회피, 피격처럼 동시에 실행되면 안 되는 행동을 캐릭터 상태로 통제한다.
-
-4. **확장 가능한 데이터 구조**  
-   무기와 적을 추가할 때 기존 캐릭터 코드를 반복 수정하지 않도록 데이터와 공통 컴포넌트를 활용한다.
-
-5. **학습 우선 개발**  
-   구현 결과만 얻는 것보다 각 클래스의 책임과 실행 흐름을 설명할 수 있는 상태를 완료 기준으로 삼는다.
-
-## 4. 목표 플레이 경험
-
-### 핵심 게임 루프
-
-```text
-탐색 → 적 인식 → 거리 조절 → 공격/회피/방어 판단
-     → 피해 및 스태미나 관리 → 적 처치 → 회복/장비 정비
-     → 더 강한 적 또는 보스 도전
-```
-
-### 전투의 기본 흐름
-
-- 플레이어는 자유 이동과 카메라 조작으로 전투 위치를 잡는다.
-- 필요할 경우 타겟을 고정하여 적과의 방향 관계를 유지한다.
-- 약공격과 연속 입력으로 콤보를 이어간다.
-- 구르기는 스태미나를 소비하며 위험 구간을 회피하는 수단으로 사용한다.
-- 방패는 피해를 줄이지만 스태미나를 소모하고, 정확한 타이밍의 패링은 반격 기회를 만든다.
-- 포션은 제한된 회복 자원이며 사용 도중 행동 제약이 발생한다.
-- 적은 공격 전조와 회복 구간을 가져 관찰과 학습을 유도한다.
-
-## 5. 시스템 기획
-
-### 5.1 캐릭터 조작
-
-- 카메라 Yaw를 기준으로 한 3인칭 방향 이동
-- 마우스 및 게임패드 카메라 조작
-- 이동 방향에 따른 캐릭터 회전
-- 자유 이동과 타겟 고정 이동 모드 분리
-- 점프는 전투 설계와 맵 구성에 따라 유지 여부를 결정
-
-### 5.2 애니메이션
-
-- Idle, Walk, Run을 Blend Space로 연결
-- Fall Loop와 Land를 포함하는 공중 상태 머신
-- 공격, 회피, 장착, 피격, 포션 사용은 Montage 중심으로 구성
-- Animation Notify/Notify State를 이용해 판정과 행동 가능 구간 제어
-- 애니메이션 데이터는 네이티브 AnimInstance에서 계산하고 Blueprint 그래프에서 소비
-
-### 5.3 스태미나 및 상태 관리
-
-- 공격, 회피, 방어에 스태미나 비용 부여
-- 행동하지 않는 동안 일정 지연 후 스태미나 회복
-- 스태미나 부족 시 해당 행동 차단
-- 이동, 공격, 회피, 방어, 피격, 사망 등 상호 배타적 상태 관리
-- 상태 판정과 UI 표현을 분리하여 결합도 최소화
-
-### 5.4 전투
-
-- 입력 타이밍에 따른 연속 공격 예약 및 콤보 진행
-- 무기 Collision 활성 구간을 Notify State로 제한
-- 한 번의 공격에서 같은 대상을 중복 타격하지 않도록 관리
-- 피해량, 경직, 공격 방향과 Hit Reaction 처리
-- 공격 중 이동/회전 제한 및 필요한 구간에서만 다음 행동 허용
-
-### 5.5 무기 및 장비
-
-- 월드의 장비 아이템 탐색 및 상호작용
-- 무기 획득, 교체, 장착, 해제
-- 소켓 기반 무기 부착 위치 변경
-- 무기별 공격 데이터와 애니메이션 확장
-- 방어구 파츠 및 방패 장비 지원
-
-### 5.6 방어와 패링
-
-- 방어 상태에서 피해 또는 스태미나 피해 감소
-- 공격 방향 및 방패 유효 범위 판정
-- 짧은 패링 가능 시간과 성공 피드백 제공
-- 스태미나가 소진되면 가드 브레이크 상태로 전환
-
-### 5.7 아이템과 포션
-
-- 제한 횟수의 회복 포션
-- 사용 애니메이션과 실제 회복 시점을 Notify로 동기화
-- 사용 중 피격 또는 상태 변경 규칙 정의
-- 현재 수량과 사용 가능 여부를 HUD에 표시
-
-### 5.8 적 AI
-
-- 순찰, 대기, 플레이어 인식, 추적, 공격, 복귀 상태
-- Behavior Tree와 Blackboard 기반 의사결정
-- 공격 거리, 시야, 쿨다운을 고려한 행동 선택
-- 피격, 경직, 사망 시 AI 행동 중단
-- 공통 캐릭터/전투 인터페이스를 이용해 플레이어와 판정 규칙 공유
-
-### 5.9 보스
-
-- 일반 적과 구분되는 체력 및 UI
-- 거리와 현재 상태에 따른 복수 공격 패턴
-- 공격 사이의 명확한 전조와 대응 가능 시간
-- 체력 조건에 따른 페이즈 전환 및 특수 공격
-- 사망 후 전투 종료와 결과 피드백
-
-### 5.10 UI와 게임 피드백
-
-- 플레이어 HP 및 스태미나 바
-- 포션 수량과 현재 장비 정보
-- 타겟 락온 표시
-- 보스 HP 바
-- 타격, 방어, 패링, 회복의 사운드/VFX/카메라 피드백
-- 게임 오버 및 재시작 흐름
-
-## 6. 조작안
-
-아래 키는 초기 기획안이며 구현 및 테스트 과정에서 변경될 수 있다.
-
-| 행동 | 키보드/마우스 | 게임패드 | 상태 |
-| --- | --- | --- | --- |
-| 이동 | W/A/S/D | 왼쪽 스틱 | 구현 |
-| 카메라 | 마우스 | 오른쪽 스틱 | 구현 |
-| 약공격 | 마우스 왼쪽 | RB | 예정 |
-| 강공격 | Shift + 마우스 왼쪽 | RT | 검토 |
-| 방어/패링 | 마우스 오른쪽 | LT | 예정 |
-| 구르기 | Space | B/Circle | 예정 |
-| 타겟 고정 | 마우스 휠 클릭 | 오른쪽 스틱 클릭 | 예정 |
-| 상호작용 | E | X/Square | 예정 |
-| 포션 | R | D-Pad Down | 예정 |
-
-## 7. 기술 설계 원칙
-
-### C++와 Blueprint의 역할
-
-| 영역 | C++ | Blueprint |
+| 기능 | 구현 내용 | 남은 범위 |
 | --- | --- | --- |
-| 게임 규칙 | 상태, 판정, 수치 계산, 공통 인터페이스 | 기본값 및 데이터 튜닝 |
-| 캐릭터 | 입력 처리, 이동/전투 호출, 컴포넌트 연결 | 메시, 카메라, 에셋 참조 설정 |
-| 애니메이션 | 속도와 상태 데이터 계산 | State Machine, Blend Space, Montage 연결 |
-| AI | 공통 Task/Service와 상태 규칙 | Behavior Tree 구성 및 튜닝 |
-| UI | 데이터 제공 및 이벤트 | 레이아웃, 스타일, 연출 |
+| 이동·시점 | 카메라 방향 기준 이동, 마우스 시점 조작, 방향별 이동 애니메이션 | 조작감과 애니메이션 전환 조정 |
+| 질주·구르기 | Space 유지 시간으로 구분, 스태미나 소비·지연 회복, 행동 상태에 따른 입력 제한 | 회피 무적 프레임, 목표 고정 중 측면 구르기 정책 |
+| 전투 스타일 | 맨주먹, 검·방패, 두손 무기와 스타일별 몽타주 데이터 | 무기별 수치·동작 밸런싱 |
+| 공격·콤보 | 일반·강·질주·특수 공격, 콤보 입력 예약, 공격별 스태미나 비용과 피해 배율 | 자원 부족·입력 연타·공격 중단 상황 점검 |
+| 타격 판정 | Notify 구간의 무기 충돌 검사, 같은 판정 구간의 중복 타격 방지 | 빠른 동작·복수 대상 상황 점검 |
+| 피격·사망 | 플레이어와 적의 체력 감소, 방향별 피격 반응, 래그돌과 사망 후 무기 분리·물리 적용 | 게임 오버·재시작 흐름 |
+| 목표 고정 | 대상 선택·좌우 전환, 시점 추적, 사망한 적 제외 | 장애물·대상 소실 상황 점검 |
+| 장비 | 무기·방패·부위별 방어구 획득과 교체, 기존 장비 픽업 생성, 장착·보관 소켓 전환 | 장비 정보 UI와 데이터 관리 확장 |
+| 방어력 | 방어구 장착·해제에 따른 방어력 증감, 방어력 기반 피해 감소 | 장비별 수치 조정 |
+| 방어 | 방패·전투 스타일·공격 방향·스태미나 조건 판정, 성공 시 체력 피해 대신 스태미나 소비 | 가드 브레이크 확장 |
+| 패링 | 입력과 Notify 판정 구간 연결, 성공 시 피해 방지·적 경직·지연 복구 | 판정 구간과 전투 난이도 조정 |
+| 적 AI | Perception·Blackboard·Behavior Tree 기반 인식, 순찰·접근·공격·경직 행동 선택, 공격 중 회전 제어 | 추가 적 유형과 보스 패턴 |
+| 피격 스턴 | 확률적 스턴, 스턴 중 공격 차단과 시간 경과 후 복구 | 무기별 스턴 확률 분리 |
+| 포션 | 수량 소비와 체력 회복, 음용 동작에 맞춘 생성·소비·제거, 음용 중 공격·방어·패링·구르기 제한 | 포션 수량 UI, 반복 입력·피격 중단 경계 조건 점검 |
+| 화면 정보 | 플레이어 체력·스태미나, 적 체력바, 목표 고정 표시 | 포션·장비 정보와 보스 체력바 |
+| 캐릭터·맵 | MetaHuman Nasim과 중세 의상, 적 판금 갑옷 외형, DevMap과 Necropolis 에셋 | 외형·성능 개선과 완성된 진행 구간 구성 |
 
-### 설계 기준
+## 조작 방법
 
-- `SL` 접두어를 사용해 프로젝트 타입과 에셋을 구분한다.
-- Actor의 책임이 커지면 독립적인 Actor Component로 분리한다.
-- 캐릭터 간 상호작용은 직접 형변환보다 인터페이스 또는 공통 베이스 타입을 우선한다.
-- 애니메이션 재생과 게임 판정 사이의 동기화 지점을 명확히 문서화한다.
-- 에셋 경로와 이름에 의존하는 코드는 최소화한다.
-- 기능 단위로 빌드 및 PIE 검증 후 다음 단계로 이동한다.
+`IMC_DefaultMappingContext`와 Input Action 에셋을 2026-10-06 에디터에서 확인한 기본 설정입니다. 현재 기본 매핑에는 게임패드 입력이 등록되어 있지 않습니다.
 
-## 8. 현재 프로젝트 구조
-
-```text
-SoulLikeGame/
-├─ Config/                       # 입력, 렌더링, 기본 맵과 게임 모드 설정
-├─ Content/
-│  ├─ Blueprints/                # 플레이어, 게임 모드, 컨트롤러, Animation BP
-│  ├─ Characters/Mannequins/     # 캐릭터 메시와 애니메이션
-│  ├─ Input/                     # Enhanced Input Action/Mapping Context
-│  └─ Maps/DevMap.umap           # 기본 개발 맵
-├─ Source/SoulLikeGame/
-│  ├─ Animation/                 # 네이티브 AnimInstance
-│  ├─ Character/                 # 플레이어 Character
-│  ├─ GameModes/                 # GameMode 기반 클래스
-│  └─ Player/                    # PlayerController 기반 클래스
-└─ SoulLikeGame.uproject
-```
-
-### 주요 클래스 및 에셋
-
-| 이름 | 역할 | 현재 상태 |
-| --- | --- | --- |
-| `ASLCharacter` | 카메라, Enhanced Input, 이동 및 시점 처리 | 구현 |
-| `USLAnimInstance` | 속도, 이동 여부, 낙하 여부를 Animation BP에 전달 | 구현 |
-| `ASLPlayerController` | 플레이어 컨트롤러 확장 지점 | 골격 생성 |
-| `ASLGameModeBase` | 게임 규칙 확장 지점 | 골격 생성 |
-| `BP_Player` | C++ 캐릭터의 에셋 구성 | 구현 중 |
-| `ABP_Player` | Locomotion/Fall/Land 애니메이션 상태 머신 | 구현 중 |
-| `DevMap` | 기능 개발 및 확인용 맵 | 사용 중 |
-
-## 9. 개발 환경
-
-### 기준 환경
-
-| 구분 | 버전/설정 |
+| 행동 | 키보드·마우스 |
 | --- | --- |
-| 운영 체제 | Windows 11 |
-| Unreal Engine | 5.8.2 (`.uproject`의 EngineAssociation은 `5.8`) |
-| IDE | JetBrains Rider 2026.2 |
-| 컴파일러 | MSVC v143 계열 / Windows 11 SDK 10.0.22621 이상 |
-| 프로젝트 언어 | C++20 호환 Unreal C++ / Blueprint |
-| 입력 | Enhanced Input |
-| 렌더링 | DirectX 12, Shader Model 6, Lumen, Virtual Shadow Maps, Ray Tracing |
-| 버전 관리 | Git |
-| AI 보조 | OpenAI Codex, RiderLink, Unreal MCP |
+| 이동 | W / A / S / D |
+| 시점 조작 | 마우스 이동 |
+| 구르기 | Space를 짧게 누르고 놓기 |
+| 질주 | 이동하면서 Space를 0.25초 이상 누르고 유지 |
+| 장비 줍기·교체 | 장비 근처에서 C |
+| 무기 꺼내기·넣기 | R |
+| 일반 공격 | 마우스 왼쪽 버튼을 짧게 누르고 놓기 |
+| 강공격 | 왼쪽 Shift + 마우스 왼쪽 버튼 |
+| 특수 공격 | 마우스 왼쪽 버튼을 약 0.7초 이상 누르기 |
+| 질주 공격 | 질주 상태에서 일반 공격 |
+| 방어 | 왼쪽 Ctrl 유지 |
+| 패링 | 왼쪽 Alt |
+| 포션 사용 | V |
+| 목표 고정·해제 | 마우스 휠 버튼 클릭 |
+| 고정 대상 변경 | Q: 왼쪽 / E: 오른쪽 |
 
-강의의 공개된 실습 환경은 Unreal Engine 5.5와 Visual Studio 2022다. 이 프로젝트는 UE 5.8.2와 Rider 2026.2를 사용하므로 API, 템플릿 폴더, 기본 애니메이션 이름과 에디터 UI가 다를 수 있다. 차이가 발생하면 강의 화면을 그대로 복제하기보다 기능의 목적을 확인한 뒤 현재 버전에 맞는 자산과 API로 대체한다.
+방어·패링은 방패를 보유한 검·방패 전투 스타일에서 사용합니다. 목표 고정 중에는 시점이 적을 따라가며 수동 시점 조작이 제한됩니다.
 
-### 필수 설치 항목
+## 구현 구조
 
-1. Epic Games Launcher와 Unreal Engine 5.8.2
-2. JetBrains Rider 2026.2 및 Unreal Engine 지원 플러그인
-3. Visual Studio 2022 Build Tools
-   - Desktop development with C++
-   - Game development with C++
-   - MSVC v143 x64/x86 build tools
-   - Windows 11 SDK
-4. Git
-5. 그래픽 드라이버 최신 안정 버전
+한 번의 공격은 **입력 → 행동 가능 여부 확인 → 몽타주 재생 → Notify 구간의 타격 검사 → 피해·피격 반응 → 다음 행동 허용**으로 이어집니다.
 
-### 프로젝트 실행
-
-1. 저장소를 복제한다.
-2. `SoulLikeGame.uproject`의 엔진 연결이 Unreal Engine 5.8인지 확인한다.
-3. `SoulLikeGame.uproject` 또는 `SoulLikeGame.slnx`를 Rider에서 연다.
-4. `Development Editor | Win64` 구성을 빌드한다.
-5. Unreal Editor에서 `/Game/Maps/DevMap`을 연다.
-6. PIE(Play In Editor)를 실행해 입력과 애니메이션을 확인한다.
-
-빌드 산출물인 `Binaries`, `DerivedDataCache`, `Intermediate`, `Saved`는 삭제 후 재생성할 수 있다. 팀 또는 원격 저장소 운영 전에는 적절한 Unreal Engine용 `.gitignore` 정책을 확정해야 한다.
-
-## 10. MCP 및 AI 활용 원칙
-
-프로젝트 초반에는 MCP를 이용해 기능을 즉시 생성하는 방식을 지양한다. 자동화를 과도하게 사용하면 Unreal Engine과 C++의 기본 실행 구조를 직접 이해하는 학습 목표가 약해질 수 있기 때문이다.
-
-### 초기 단계
-
-- 가장 기본적인 게임의 틀과 핵심 시스템은 직접 구현한다.
-- 막힌 개념은 MCP/Codex와 질의응답 방식으로 원리부터 확인한다.
-- 오류가 발생하면 정답 코드를 바로 요청하기보다 원인 후보, 확인 방법, 디버깅 지점을 먼저 검토한다.
-- 생성된 코드는 각 클래스의 책임과 호출 순서를 설명할 수 있을 때만 채택한다.
-
-### 기본 시스템 완성 이후
-
-- 반복 작업, 대규모 참조 탐색, 리팩터링, 회귀 테스트와 문서화에 MCP를 적극 활용한다.
-- Blueprint 및 C++ 데이터 흐름 분석, 디버거 기반 검증, 에셋 점검에 활용한다.
-- 신규 콘텐츠 제작에서는 기존 아키텍처와 규칙을 유지하는 보조 수단으로 사용한다.
-- 모든 자동 변경은 diff, 빌드, PIE 또는 테스트 결과를 통해 검증한다.
-
-### 사전 세팅 목적
-
-MCP는 개발 초반부터 남용하기 위해 설정하는 것이 아니라, 프로젝트가 커진 뒤 필요한 분석 및 자동화 기반을 미리 준비하기 위해 세팅한다. 현재 프로젝트는 `ModelContextProtocol`, `AllToolsets`, RiderLink 환경을 기반으로 Codex와 연동한다.
-
-## 11. 개발 로드맵
-
-| 단계 | 주요 결과물 | 상태 |
+| 담당 | 주요 역할 | 관련 코드 |
 | --- | --- | --- |
-| 1. 프로젝트 기반 | 프로젝트/모듈, 개발 맵, GameMode, PlayerController | 진행 중 |
-| 2. 입력과 이동 | Enhanced Input, 카메라 기준 이동 및 회전 | 구현 |
-| 3. 애니메이션 | Idle/Walk/Run, Fall/Land 상태 머신 | 진행 중 |
-| 4. 스태미나/상태 | 스태미나 컴포넌트, HUD, 행동 상태 관리, 구르기 | 예정 |
-| 5. 무기/상호작용 | 장비 탐색, 획득, 교체, 장착/해제 | 예정 |
-| 6. 전투 | 콤보, 충돌, 피해, Hit Reaction, 사망 | 예정 |
-| 7. 적 AI | 인식, 추적, 공격 Behavior Tree | 예정 |
-| 8. 방어구/방패 | 파츠 장비, 방어, 패링, 가드 브레이크 | 예정 |
-| 9. 포션 | 회복 아이템, 사용 애니메이션, 수량 UI | 예정 |
-| 10. 보스 | 패턴, 페이즈, 보스 UI, 전투 종료 | 예정 |
-| 11. 폴리싱 | VFX/SFX, 카메라 피드백, 밸런싱, 최적화 | 예정 |
+| 플레이어 | 이동·전투 입력, 방어·패링·포션 사용 조건, 피격·사망 처리 | [SLCharacter](SoulLikeGame/Source/SoulLikeGame/Character/SLCharacter.cpp) |
+| 행동 상태 | Gameplay Tag 기반 상태와 이동 입력 허용 여부 관리 | [SLStateComponent](SoulLikeGame/Source/SoulLikeGame/Components/SLStateComponent.cpp) |
+| 능력치 | 체력·스태미나·방어력, 피해·회복 계산과 변경 알림 | [SLAttributeComponent](SoulLikeGame/Source/SoulLikeGame/Components/SLAttributeComponent.cpp) |
+| 장비·전투 | 무기·방패·방어구 관리, 전투 모드와 공격 정보 | [SLCombatComponent](SoulLikeGame/Source/SoulLikeGame/Components/SLCombatComponent.cpp) |
+| 무기·타격 | 공격 데이터·피격 몽타주 조회, 충돌 검사와 중복 피해 방지 | [SLWeapon](SoulLikeGame/Source/SoulLikeGame/Equipments/SLWeapon.cpp), [SLWeaponCollisionComponent](SoulLikeGame/Source/SoulLikeGame/Components/SLWeaponCollisionComponent.cpp) |
+| 목표 고정·회전 | 대상 선택·전환, 록온 시점과 적 공격 중 회전 제어 | [SLTargetingComponent](SoulLikeGame/Source/SoulLikeGame/Components/SLTargetingComponent.cpp), [SLRotationComponent](SoulLikeGame/Source/SoulLikeGame/Components/SLRotationComponent.cpp) |
+| 적·AI | 인식·타깃 갱신, 행동 선택, 피격·패링 경직·스턴·사망 처리 | [SLEnemy](SoulLikeGame/Source/SoulLikeGame/Character/SLEnemy.cpp), [SLEnemyAIController](SoulLikeGame/Source/SoulLikeGame/AI/SLEnemyAIController.cpp), [BTService_SelectBehavior](SoulLikeGame/Source/SoulLikeGame/AI/Service/BTService_SelectBehavior.cpp) |
+| 포션 | 잔여 수량과 회복량 관리, 손에 부착할 포션 액터 생성·제거 | [SLPotionInventoryComponent](SoulLikeGame/Source/SoulLikeGame/Components/SLPotionInventoryComponent.cpp), [SLPotion](SoulLikeGame/Source/SoulLikeGame/Items/SLPotion.cpp) |
+| 애니메이션 | 이동 상태 계산, 장착·타격·콤보·패링·포션의 실행 시점 연결 | [Animation](SoulLikeGame/Source/SoulLikeGame/Animation) |
+| UI | 능력치 변경 알림을 받아 체력·스태미나 바 갱신 | [SLPlayerHUDWidget](SoulLikeGame/Source/SoulLikeGame/UI/SLPlayerHUDWidget.cpp) |
 
-## 12. MVP 완료 기준
+무기별 동작은 [SLMontageActionData](SoulLikeGame/Source/SoulLikeGame/Data/SLMontageActionData.h)로 관리합니다. `DA_Fist`, `DA_SwordAndShield`, `DA_TwoHanded`와 적 전용 데이터 에셋을 구분해 캐릭터 코드와 애니메이션 구성을 분리합니다.
 
-다음 항목을 모두 만족하면 1차 플레이 가능한 버전(MVP)으로 간주한다.
+## 최근 개발 내용
 
-- 개발 맵에서 플레이어가 정상적으로 이동하고 카메라를 조작할 수 있다.
-- Idle/Walk/Run/Fall/Land 애니메이션 전환이 안정적으로 작동한다.
-- HP와 스태미나가 행동 및 UI와 동기화된다.
-- 플레이어가 무기를 장착하고 콤보 공격, 회피, 방어 또는 패링을 수행할 수 있다.
-- 공격이 유효 구간에만 충돌하며 중복 피해를 발생시키지 않는다.
-- 일반 적이 플레이어를 인식하고 추적·공격하며 피격 및 사망한다.
-- 포션을 사용해 제한적으로 회복할 수 있다.
-- 최소 한 종류의 보스가 복수 패턴을 사용하고 처치 가능하다.
-- 게임 오버와 재시작을 포함한 하나의 전투 루프가 끊김 없이 진행된다.
-- Development Editor 빌드와 대표 PIE 시나리오에서 치명적인 오류가 없다.
+| 기간 | 주요 작업 |
+| --- | --- |
+| 9월 1~4일 | 프로젝트 기반, 이동·시점, 스태미나·질주·구르기·상태 관리 |
+| 9월 7~11일 | 장비 획득·교체, 장착·해제, 공격·콤보·타격 판정, 적 피격·사망, 목표 고정 |
+| 9월 14~16일 | MetaHuman 적용과 의상·피부·LOD 개선, 프로젝트 문서 정리 |
+| 9월 후반 | 전투 스타일 확장, 적 인식·행동 트리, 체력 UI, 방어구·방패와 방어 처리 |
+| 10월 5일 | 패링 입력·판정 구간, 적 경직과 복구, AI의 경직 행동 연결 |
+| 10월 6일 | 포션 소비·회복, 음용 중 행동 제한, 적 피격 스턴·사망 처리 보완, 판금 갑옷 외형과 피격 방향 처리 개선 |
 
-## 13. 테스트 및 품질 기준
+최근에는 다음 문제를 중심으로 수정했습니다.
 
-- 새 기능마다 정상 흐름, 자원 부족, 입력 연타, 피격 중 상태 변경을 확인한다.
-- 애니메이션 전환 조건과 게임플레이 상태가 서로 불일치하지 않는지 점검한다.
-- 공격 Collision의 시작/종료 및 중복 타격 여부를 시각화하여 확인한다.
-- AI가 NavMesh 이탈, 타겟 소실, 플레이어 사망 상황에서 안전하게 복귀하는지 확인한다.
-- 로그만으로 결론 내리기 어려운 문제는 Rider 디버거로 실제 값과 분기를 검증한다.
-- 엔진 버전 변경 전 별도 브랜치에서 빌드, 에셋 로드, Blueprint 컴파일을 확인한다.
+- **복수 적의 행동 오류:** 행동 선택 서비스가 적 참조를 공유하지 않도록 적별 인스턴스를 사용합니다.
+- **사망 후 타깃·체력바 유지:** 사망한 플레이어·적을 타깃에서 제외하고, 적 사망 시 타깃 갱신과 체력바 표시를 정리합니다.
+- **피격 방향 불일치:** 무기 액터 대신 피격 캐릭터의 위치·회전을 기준으로 방향을 계산하고 좌우 피격 몽타주 연결을 수정했습니다.
+- **갑옷 밖으로 몸이 노출되는 현상:** 적의 몸 메시를 숨기되 포즈·본 갱신을 유지해 부위별 갑옷 애니메이션을 이어갑니다.
 
-## 14. 위험 요소와 대응
+## 다음 개발 범위
 
-| 위험 | 영향 | 대응 |
+- 무기별 스턴 확률과 공격력·방어력·스태미나 비용 등 전투 수치를 정리합니다.
+- 포션 수량·장비 정보 UI, 회피 무적 프레임과 목표 고정 중 구르기 규칙을 보완합니다.
+- 보스의 공격 패턴·페이즈·체력바와 사망 후 재시작을 연결합니다.
+- 맵 진행 동선을 구성하고, VFX·SFX·BGM과 전투 중 외형·성능을 개선합니다.
+
+질주 스태미나는 현재 입력의 `Triggered` 호출마다 차감되므로 프레임 속도에 따른 소비량 차이를 점검해야 합니다. 콤보 예약·포션 반복 입력·피격 중단처럼 여러 상태가 겹치는 상황도 검증 대상입니다.
+
+첫 완성 버전은 **이동 → 장비 사용 → 일반 적 전투 → 회복 → 보스 도전 → 사망 또는 처치 → 재도전**이 이어지는 상태로 정합니다. 멀티플레이, 대규모 오픈 월드, 온라인 운영, 대규모 퀘스트는 현재 개발 범위에 포함하지 않습니다.
+
+## 실행 방법
+
+### 준비
+
+- Unreal Engine **5.8.2** — `SoulLikeGame.uproject`의 `EngineAssociation`은 `5.8`
+- Unreal C++ 프로젝트용 MSVC 빌드 도구와 Windows SDK, Rider 또는 지원되는 C++ 개발 환경
+- Git 및 Git LFS — `.uasset`, `.umap`은 LFS로 관리
+- 프로젝트에서 활성화한 `ModelContextProtocol`, `AllToolsets`, `MetaHumanCharacter` 등 엔진 플러그인
+
+### 열기
+
+1. 저장소를 복제한 뒤 저장소 루트에서 에셋을 내려받습니다.
+
+   ```powershell
+   git lfs install
+   git lfs pull
+   ```
+
+2. [SoulLikeGame/SoulLikeGame.uproject](SoulLikeGame/SoulLikeGame.uproject)를 Rider에서 엽니다.
+3. `Development Editor | Win64` 구성을 빌드합니다.
+4. Unreal Editor에서 `/Game/_Game/Maps/DevMap`을 엽니다.
+5. 실행 시작 위치를 `Default Player Start`로 확인한 뒤 Play를 누릅니다.
+
+`DefaultEngine.ini`의 전역 게임 모드 경로에는 이전 폴더 경로가 남아 있습니다. 다른 맵을 사용할 때에는 World Settings의 GameMode Override에 `BP_SLGameMode`를 지정했는지 확인합니다. RiderLink는 저장소 제외 대상이므로 개발 도구 연동이 필요하면 해당 PC에 설치합니다.
+
+문서 갱신 시 소스·설정·입력 에셋을 확인했으며, 전체 빌드·PIE 회귀 테스트와 새 PC 설치 검증은 별도로 수행해야 합니다.
+
+## 폴더 안내
+
+아래 경로는 저장소 루트 기준입니다.
+
+| 경로 | 내용 |
+| --- | --- |
+| `SoulLikeGame/Source/SoulLikeGame` | 플레이어·적·AI·장비·포션·전투·UI C++ 코드 |
+| `SoulLikeGame/Content/_Game` | 게임용 Blueprint, AI, 입력, 데이터, 개발 맵, UI |
+| `SoulLikeGame/Content/_Assets` | 애니메이션·사운드·효과 등 연결 에셋 |
+| `SoulLikeGame/Content/MetaHumans` | MetaHuman 캐릭터와 의상 |
+| `SoulLikeGame/Config` | 시작 맵, 입력·충돌·렌더링 설정 |
+| `SoulLikeGame/Tools/MetaHuman` | 의상 적용·외형 복구·검증 도구 |
+| `SoulLikeGame/Plugins/MetaHumanWardrobeEditor` | 의상 조립을 보조하는 에디터 확장 |
+| `SoulLikeGame/Docs` | 초기 기획안과 작업 기록 |
+| `SoulLikeGame/SourceAssets` | 의상 원본·가공 자료와 출처 기록 |
+| `.agents/skills` | 주석·커밋·노션 보고서 등 작업 스킬 |
+| `.github/copilot-instructions.md` | Copilot 커밋 메시지 작성 지침 |
+
+## 커밋 컨벤션
+
+제목은 **`<유형>: <한국어 요약>`**, 본문은 **한국어 설명 다음에 같은 의미의 영어 설명**을 작성합니다. 유형은 아래 대소문자를 유지하며 주된 변경 목적에 맞게 하나를 선택합니다.
+
+| 유형 | 사용 기준 | 제목 예시 |
 | --- | --- | --- |
-| 강의와 엔진 버전 차이 | API, UI, 템플릿 에셋 이름 불일치 | 목적 중심으로 분석하고 변경 내역 기록 |
-| C++/Blueprint 책임 혼재 | 수정 범위 확대 및 디버깅 난이도 증가 | 규칙은 C++, 조립/튜닝은 Blueprint 원칙 유지 |
-| 애니메이션과 판정 불일치 | 보이지 않는 타격 또는 입력 지연 | Notify 구간 및 상태 전환을 함께 검증 |
-| 상태 수 증가 | 불가능한 행동 조합과 상태 고착 | 전이 규칙 중앙화 및 디버그 표시 추가 |
-| AI 자동화 조기 의존 | 학습 효과 저하 | 초기 직접 구현, 설명 가능한 코드만 반영 |
-| 대용량 바이너리 에셋 | 저장소 용량과 충돌 증가 | Git LFS 및 에셋 소유/수정 규칙 검토 |
+| `Add` | 새로운 기능·에셋 추가 | `Add: 포션 회복 기능 추가` |
+| `Update` | 기존 기능·설정·에셋의 동작 또는 내용 변경 | `Update: 적 공격 패턴 조정` |
+| `Fix` | 의도와 다르게 동작하는 오류 수정 | `Fix: 피격 방향 계산 기준 수정` |
+| `Refactor` | 동작을 유지하는 코드 구조 개선 | `Refactor: 장비 교체 로직 분리` |
+| `Optimize` | 성능·메모리·리소스 사용 개선 | `Optimize: 미사용 맵 리소스 정리` |
+| `Remove` | 불필요한 기능·코드·에셋 제거 | `Remove: 미사용 디버그 출력 제거` |
+| `Docs` | README·기획서·주석·작업 지침 등 문서 변경 | `Docs: 개발 현황과 커밋 컨벤션 정리` |
+| `Test` | 테스트 추가·수정 | `Test: 스태미나 차감 검증 추가` |
+| `Build` | 빌드 설정·모듈·의존성 변경 | `Build: 프로젝트 모듈 의존성 수정` |
+| `Chore` | 다른 유형에 속하지 않는 저장소 유지보수 | `Chore: 생성 파일 제외 규칙 정리` |
 
-## 15. 문서 관리
+| 구성 | 작성 규칙 |
+| --- | --- |
+| 제목 / Summary | 유형 뒤에 콜론과 공백을 넣고, 핵심 변경을 짧은 한국어 명사형으로 요약 |
+| 한국어 본문 | `한국어:` 아래 핵심 변경 1~3개를 `- ` 목록으로 작성 |
+| 영어 본문 | 빈 줄 뒤 `English:`를 넣고 한국어 항목과 같은 의미·개수·순서로 작성 |
+| 줄바꿈 | 제목과 본문 사이, 두 언어의 본문 사이에 빈 줄 사용 |
+| 작성 범위 | 실제 커밋에 포함할 변경만 요약하고, 코드 식별자는 원문 유지 |
+| 검증 결과 | 실행하지 않은 검사·테스트 결과를 추가하지 않음 |
 
-- 이 README는 프로젝트의 최신 방향과 구현 상태를 나타내는 기준 문서다.
-- Word 기획서는 특정 시점의 공유용 스냅샷이며, 내용 충돌 시 README를 우선한다.
-- 기능 범위, 조작법, 개발 환경 또는 완료 기준이 바뀌면 같은 작업 단위에서 문서도 갱신한다.
-- 완료된 기능은 구현 여부뿐 아니라 검증 방법과 결과를 함께 기록한다.
+```text
+Add: 포션 회복 기능 추가
 
-### 변경 이력
+한국어:
+- 포션 수량 소비와 체력 회복 구현
+- 음용 중 공격·방어·패링·구르기 제한
+
+English:
+- Implement potion consumption and health recovery
+- Restrict attacks, blocking, parrying, and rolling while drinking
+```
+
+GitHub Desktop에서는 첫 줄을 **Summary**, `한국어:`부터 끝까지를 **Description**에 작성합니다. 자동 생성에 사용할 양식은 [Copilot 지침](.github/copilot-instructions.md), Codex의 커밋·푸시 절차는 [git-commit-push 스킬](.agents/skills/git-commit-push/SKILL.md)에서 관리합니다.
+
+## 학습·출처와 문서
+
+핵심 게임 구조를 직접 이해하고 구현하는 것을 우선하며, AI 도구는 원리 확인·문제 분석·반복 작업·문서화에 활용합니다. 외부 에셋의 원작 제작과 이 프로젝트의 적용·수정 작업을 구분하고, 재배포 시 각 에셋의 라이선스를 따릅니다.
+
+- 학습 자료: [인프런 — 실전! 언리얼 소울라이크 개발: A to Z](https://www.inflearn.com/course/%EC%96%B8%EB%A6%AC%EC%96%BC-%EC%86%8C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%81%AC-%EA%B0%9C%EB%B0%9C?cid=337131)
+- 캐릭터: Epic Games MetaHuman
+- 중세 의상: **Red_Ilya — Medieval Peasant Outfit Free**, [출처·라이선스·수정 내역](SoulLikeGame/SourceAssets/Characters/MedievalPeasant/ATTRIBUTION.md)
+- [MetaHuman 의상 작업 기록](SoulLikeGame/Docs/MetaHumanPeasantOutfit.md), [9월 15일 인수인계](SoulLikeGame/Docs/SessionHandoff_2026-09-15.md)
+- [게임 기획서](https://app.notion.com/p/3db0478c5cd280d693f5c9f241c85be0), [초기 기획안 v0.1](SoulLikeGame/Docs/SoulLikeGame_기획서_v0.1.md)
+
+저장소 루트의 이 README를 현재 구현 현황·조작법·실행 방법·커밋 컨벤션의 기준 문서로 사용합니다. 초기 기획안과 과거 작업 기록은 작성 시점의 내용으로 보존합니다.
+
+## 문서 변경 이력
 
 | 버전 | 날짜 | 내용 |
 | --- | --- | --- |
-| 0.1 | 2026-09-02 | 초기 게임 기획, 개발 환경, 학습 중심 MCP 운영 원칙 및 로드맵 작성 |
-
-## 16. 참고 자료
-
-- [인프런 — 실전! 언리얼 소울라이크 개발: A to Z](https://www.inflearn.com/course/%EC%96%B8%EB%A6%AC%EC%96%BC-%EC%86%8C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%81%AC-%EA%B0%9C%EB%B0%9C?cid=337131)
-- [Unreal Engine 공식 문서](https://dev.epicgames.com/documentation/unreal-engine)
-- [JetBrains Rider for Unreal Engine 문서](https://www.jetbrains.com/help/rider/Unreal_Engine__Before_You_Start.html)
-
-> 본 프로젝트는 개인 학습 목적으로 진행되며, 강의와 외부 에셋의 저작권 및 라이선스는 각 권리자에게 있다.
+| 0.4 | 2026-10-06 | 적 AI·장비·방어·패링·포션·스턴 반영, 실제 조작키와 질주 기준 갱신, 루트 README 통합과 커밋 컨벤션 추가 |
+| 0.3 | 2026-09-16 | 장비·전투·적 피격·목표 고정·MetaHuman 작업과 조작표 반영 |
+| 0.2 | 2026-09-04 | 스태미나·질주·구르기·상태·화면 표시 반영 |
+| 0.1 | 2026-09-02 | 초기 기획과 개발 환경 정리 |
