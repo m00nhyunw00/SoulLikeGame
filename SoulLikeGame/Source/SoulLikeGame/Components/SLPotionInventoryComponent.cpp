@@ -23,8 +23,10 @@ void USLPotionInventoryComponent::DrinkPotion()
 	if (USLAttributeComponent* AttributeComp = GetOwner()->GetComponentByClass<USLAttributeComponent>())
 	{
 		PotionQuantity--;
-
 		AttributeComp->HealPlayer(PotionHealAmount);
+		
+		// 회복·수량 차감 후 HUD에 남은 포션 수량 전달
+		BroadcastPotionUpdate();
 	}
 }
 
@@ -49,7 +51,16 @@ void USLPotionInventoryComponent::DespawnPotion()
 	}
 }
 
-void USLPotionInventoryComponent::SetPotionQunatity(int32 InQuantity)
+void USLPotionInventoryComponent::SetPotionQuantity(int32 InQuantity)
 {
 	PotionQuantity = InQuantity;
+	BroadcastPotionUpdate();
+}
+
+void USLPotionInventoryComponent::BroadcastPotionUpdate() const
+{
+	if (OnUpdatePotionAmount.IsBound())
+	{
+		OnUpdatePotionAmount.Broadcast(PotionQuantity);
+	}
 }

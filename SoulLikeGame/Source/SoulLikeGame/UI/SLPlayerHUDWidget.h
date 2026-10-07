@@ -6,10 +6,11 @@
 // Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLPlayerHUDWidget.generated.h"
 
+class USLPotionWidget;
 // 헤더 의존성을 줄이기 위한 전방 선언
 class USLStatBarWidget;
 
-/** 캐릭터 Attribute 변화를 화면에 반영하는 플레이어 HUD */
+/** 캐릭터 능력치와 포션 보유량을 화면에 반영하는 플레이어 HUD */
 UCLASS()
 class SOULLIKEGAME_API USLPlayerHUDWidget : public UUserWidget
 {
@@ -21,6 +22,8 @@ protected:
 	USLStatBarWidget* StaminaBarWidget;
 	UPROPERTY(meta = (BindWidget), BlueprintReadWrite)
 	USLStatBarWidget* HealthBarWidget;
+	UPROPERTY(meta = (BindWidget), BlueprintReadWrite)
+	USLPotionWidget* PotionWidget;
 	
 public:
 	USLPlayerHUDWidget(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
@@ -31,4 +34,6 @@ public:
 protected:
 	// Attribute 타입에 맞는 HUD 요소 갱신
 	void OnAttributeChanged(ESLAttributeType AttributeType, float InValue);
+	// 인벤토리 수량 알림을 포션 표시 위젯에 전달
+	void OnPotionQuantityChanged(int32 InAmount);
 };

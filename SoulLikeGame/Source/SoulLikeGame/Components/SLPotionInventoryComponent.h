@@ -7,11 +7,17 @@
 
 class ASLPotion;
 
+// 현재 포션 수량을 HUD 등 구독자에게 전달할 델리게이트
+DECLARE_MULTICAST_DELEGATE_OneParam(FDelegateOnUpdatePotionAmount, int32);
+
 // 포션 수량·회복량과 음용 연출용 액터 관리
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class SOULLIKEGAME_API USLPotionInventoryComponent : public UActorComponent
 {
 	GENERATED_BODY()
+	
+public:
+	FDelegateOnUpdatePotionAmount OnUpdatePotionAmount;
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
@@ -44,6 +50,10 @@ public:
 
 	void DespawnPotion();
 
-	void SetPotionQunatity(int32 InQuantity);
+	// 외부에서 설정한 포션 수량 반영 및 변경 알림
+	void SetPotionQuantity(int32 InQuantity);
 	FORCEINLINE int GetPotionQuantity() const { return PotionQuantity; }
+	
+	// HUD 초기 표시와 수량 변경에 사용할 현재 보유량 알림
+	void BroadcastPotionUpdate() const;
 };
