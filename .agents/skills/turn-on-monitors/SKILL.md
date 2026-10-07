@@ -15,13 +15,15 @@ description: 사용자가 Windows의 꺼진 모니터 화면을 켜도록 요청
 
 ## 실행
 
-다음 명령은 저장소 루트 기준이다. 실제 경로는 현재 체크아웃에 맞게 지정한다.
+저장소 루트에서 설치된 PowerShell 7(`pwsh.exe`)로 실행한다. 실제 경로는 현재 체크아웃에 맞게 지정한다. 이미 PowerShell 7에서 실행 중이면 `& ".agents\skills\turn-on-monitors\scripts\turn-on-monitors.ps1"`로 직접 호출해도 된다. Windows PowerShell 5.1(`powershell.exe`)은 실행 정책이 별도로 적용되므로 고정 호출하지 않는다. `pwsh.exe`가 PATH에 없으면 현재 실행 중인 PowerShell 7의 `$PSHOME\pwsh.exe` 경로를 사용한다.
 
 ```powershell
-powershell.exe -NoProfile -NonInteractive -File ".agents\skills\turn-on-monitors\scripts\turn-on-monitors.ps1"
+pwsh.exe -NoProfile -NonInteractive -File ".agents\skills\turn-on-monitors\scripts\turn-on-monitors.ps1"
 ```
 
+- Codex Windows 샌드박스에서는 명령이 실제 바탕화면과 다른 `CodexSandboxDesktop`에서 실행될 수 있다. 같은 세션 ID이거나 `UserInteractive=True`인 것만으로 실제 바탕화면이라고 판단하지 않는다. 이 환경에서는 `exec_command`의 `sandbox_permissions="require_escalated"`로 아래 스크립트의 사용자 데스크톱 실행을 요청하고 도구의 승인 결과를 따른다. 스크립트는 `WinSta0\Default`인지 확인하고 다른 데스크톱에서는 메시지를 보내기 전에 오류로 종료한다. 데스크톱 전환이나 보안 설정 변경으로 우회하지 않는다.
 - 실행 정책을 우회하거나 변경하지 않는다. 조직 정책으로 차단되면 원인을 보고한다.
+- 실제 사용자 바탕화면 검사 후 `SetThreadExecutionState(ES_DISPLAY_REQUIRED)`를 한 번 호출해 화면 유휴 타이머를 갱신한다. 켜기 메시지만 보내고 끝내지 않는다. `ES_CONTINUOUS`나 `ES_SYSTEM_REQUIRED`는 추가하지 않으며, 상시 화면 켜짐 유지나 시스템 절전 방지를 설정하지 않는다. API 반환값이 0이면 실패로 보고한다. [Microsoft API 문서](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate).
 - `user32.dll`의 `SendMessageTimeoutW`로 `HWND_BROADCAST`에 `WM_SYSCOMMAND / SC_MONITORPOWER` 메시지와 `lParam=-1`을 보내 전체 디스플레이 전원 켜짐을 요청한다. 화면 끄기 스킬의 `lParam=2`에 대응한다.
 - 타임아웃이 있는 일회성 전송 뒤 PowerShell이 종료된다. 브로드캐스트 타임아웃은 대상 창마다 적용될 수 있으므로 전체 호출이 지정한 1초보다 길어질 수 있다. 상시 실행 프로세스, 반복 전송, 키보드·마우스 입력 주입은 만들지 않는다.
 - Codex 절전 방지, Windows 자동 화면 꺼짐·절전 정책, 기존 작업은 변경하지 않는다. 이 요청이 화면을 계속 켜 두는 것은 아니다.

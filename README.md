@@ -182,8 +182,8 @@
 | 구성 | 작성 규칙 |
 | --- | --- |
 | 제목 / Summary | 유형 뒤에 콜론과 공백을 넣고, 핵심 변경을 짧은 한국어 명사형으로 요약 |
-| 한국어 본문 | `한국어:` 아래 핵심 변경 1~3개를 `- ` 목록으로 작성 |
-| 영어 본문 | 빈 줄 뒤 `English:`를 넣고 한국어 항목과 같은 의미·개수·순서로 작성 |
+| 한국어 본문 | 언어 제목 없이 핵심 변경 1~3개를 `- ` 목록으로 작성 |
+| 영어 본문 | 빈 줄 뒤 언어 제목 없이 한국어 항목과 같은 의미·개수·순서로 작성 |
 | 줄바꿈 | 제목과 본문 사이, 두 언어의 본문 사이에 빈 줄 사용 |
 | 작성 범위 | 실제 커밋에 포함할 변경만 요약하고, 코드 식별자는 원문 유지 |
 | 검증 결과 | 실행하지 않은 검사·테스트 결과를 추가하지 않음 |
@@ -191,16 +191,14 @@
 ```text
 Add: 포션 회복 기능 추가
 
-한국어:
 - 포션 수량 소비와 체력 회복 구현
 - 음용 중 공격·방어·패링·구르기 제한
 
-English:
 - Implement potion consumption and health recovery
 - Restrict attacks, blocking, parrying, and rolling while drinking
 ```
 
-GitHub Desktop에서는 첫 줄을 **Summary**, `한국어:`부터 끝까지를 **Description**에 작성합니다. 자동 생성에 사용할 양식은 [Copilot 지침](.github/copilot-instructions.md), Codex의 커밋·푸시 절차는 [git-commit-push 스킬](.agents/skills/git-commit-push/SKILL.md)에서 관리합니다.
+GitHub Desktop에서는 첫 줄을 **Summary**, 한국어·영어 항목 전체를 **Description**에 작성합니다. `한국어:`, `English:` 같은 언어 제목은 붙이지 않습니다. 메시지 양식과 Codex의 커밋·푸시 절차는 [git-commit-push 스킬](.agents/skills/git-commit-push/SKILL.md)을 기준으로 하며, 자동 생성용 [Copilot 지침](.github/copilot-instructions.md)에도 같은 양식을 적용합니다.
 
 ## 학습·출처와 문서
 

@@ -16,12 +16,13 @@ description: 사용자가 Windows 모니터 화면만 끄도록 요청하면 기
 
 ## 실행
 
-스킬 디렉터리를 기준으로 다음 명령을 실행한다. 실제 경로는 현재 체크아웃에 맞게 지정한다.
+저장소 루트에서 설치된 PowerShell 7(`pwsh.exe`)로 실행한다. 실제 경로는 현재 체크아웃에 맞게 지정한다. 이미 PowerShell 7에서 실행 중이면 `& ".agents\skills\turn-off-monitors\scripts\turn-off-monitors.ps1"`로 직접 호출해도 된다. Windows PowerShell 5.1(`powershell.exe`)은 실행 정책이 별도로 적용되므로 고정 호출하지 않는다. `pwsh.exe`가 PATH에 없으면 현재 실행 중인 PowerShell 7의 `$PSHOME\pwsh.exe` 경로를 사용한다.
 
 ```powershell
-powershell.exe -NoProfile -NonInteractive -File ".agents\skills\turn-off-monitors\scripts\turn-off-monitors.ps1"
+pwsh.exe -NoProfile -NonInteractive -File ".agents\skills\turn-off-monitors\scripts\turn-off-monitors.ps1"
 ```
 
+- Codex Windows 샌드박스에서는 명령이 실제 바탕화면과 다른 `CodexSandboxDesktop`에서 실행될 수 있다. 같은 세션 ID이거나 `UserInteractive=True`인 것만으로 실제 바탕화면이라고 판단하지 않는다. 이 환경에서는 `exec_command`의 `sandbox_permissions="require_escalated"`로 아래 스크립트의 사용자 데스크톱 실행을 요청하고 도구의 승인 결과를 따른다. 스크립트는 `WinSta0\Default`인지 확인하고 다른 데스크톱에서는 메시지를 보내기 전에 오류로 종료한다. 데스크톱 전환이나 보안 설정 변경으로 우회하지 않는다.
 - 실행 정책을 우회하지 않는다. 조직 정책으로 스크립트 실행이 차단되면 정책을 바꾸지 말고 차단 원인을 보고한다.
 - 스크립트는 `user32.dll`의 `SendMessageTimeoutW`로 `HWND_BROADCAST`에 `WM_SYSCOMMAND / SC_MONITORPOWER` 메시지와 `lParam=2`를 전송한다. 개별 모니터 식별 없이 Windows에 전체 디스플레이 화면 꺼짐을 요청한다.
 - 이는 유휴 시간에 따른 화면 꺼짐을 기다리는 방식이 아니다. Codex의 시스템 절전 방지 기능은 변경하거나 해제하지 않는다. 일반적인 시스템 절전 방지 요청과 별개로 화면 꺼짐을 직접 요청한다. 화면 활성화를 반복 요청하는 다른 프로그램이나 입력 이벤트가 있으면 다시 켜질 수 있으므로 절전 방지 설정과 무관한 절대적인 성공을 약속하지 않는다.
