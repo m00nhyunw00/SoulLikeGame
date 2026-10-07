@@ -83,6 +83,12 @@ void ASLEnemy::BeginPlay()
 		// 장착 소켓을 사용하도록 EquipItem 호출 전에 전투 모드 활성화
 		CombatComponent->SetCombatEnabled(true);
 		Weapon->EquipItem();
+		
+		// 최초 무기 장착 완료 후 공격 거리 전달
+		if (ASLEnemyAIController* AIController = Cast<ASLEnemyAIController>(GetController()))
+		{
+			AIController->SetAttackDistance(Weapon->GetAttackDistance());
+		}
 	}
 	
 	// 체력바 설정

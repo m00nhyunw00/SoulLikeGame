@@ -19,6 +19,10 @@ protected:
 	UPROPERTY(EditAnywhere, BLueprintReadWrite)
 	bool bShouldRotate = false;
 	
+	// 초당 회전 각도
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Rotation")
+	float RotationSpeed = 360.f;
+	
 public:	
 	USLRotationComponent();
 

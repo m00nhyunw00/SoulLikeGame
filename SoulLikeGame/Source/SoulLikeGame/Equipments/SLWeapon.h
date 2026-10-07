@@ -78,6 +78,10 @@ protected:
 	UPROPERTY(EditAnywhere)
 	TMap<FGameplayTag, float> DamageMultiplierMap; 
 	
+	// AI가 공격을 시작할 거리
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Equipment | AI")
+	float AttackDistance = 15.f;
+	
 public:
 	ASLWeapon();
 	
@@ -91,6 +95,8 @@ public:
 	UAnimMontage* GetRandomMontageForTag(const FGameplayTag& Tag) const;
 	// 무기 기준 공격자 방향에 대응하는 피격 몽타주 조회
 	UAnimMontage* GetHitReactMontage(const AActor* Attacker) const;
+	// 
+	FORCEINLINE float GetAttackDistance() const { return AttackDistance; }
 	
 	// 공격별 소모 스태미나 조회
 	float GetStaminaCost(const FGameplayTag& InTag) const;

@@ -33,6 +33,9 @@ public:
 public:
 	// 사망·빙의 해제 시 타깃 갱신 중단 및 현재 타깃 해제
 	void StopUpdateTarget();
+	
+	// 무기별 공격 거리를 Blackboard에 기록
+	void SetAttackDistance(float InAttackDistance) const;
 
 protected:
 	virtual void OnPossess(APawn* InPawn) override;

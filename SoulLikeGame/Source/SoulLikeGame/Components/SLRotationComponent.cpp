@@ -28,8 +28,13 @@ void USLRotationComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 		return;
 	}
 	
-	// 높이 차이에 따른 기울기 없이 대상 방향의 Yaw만 즉시 적용
-	const FRotator LookAtRotation = UKismetMathLibrary::FindLookAtRotation(GetOwner()->GetActorLocation(), TargetActor->GetActorLocation());
-	GetOwner()->SetActorRotation(FRotator(0.f, LookAtRotation.Yaw, 0.f));
+	// 플레이어를 바라보는 목표 방향 계산
+	const FRotator LookAtRotation = UKismetMathLibrary::FindLookAtRotation(GetOwner()->GetActorLocation(),TargetActor->GetActorLocation());
+
+	// 현재 방향에서 목표 방향까지 일정한 속도로 회전
+	const FRotator NewRotation = FMath::RInterpConstantTo(GetOwner()->GetActorRotation(),FRotator(0.f, LookAtRotation.Yaw, 0.f),DeltaTime,RotationSpeed);
+
+	// 수평 회전만 적용
+	GetOwner()->SetActorRotation(FRotator(0.f, NewRotation.Yaw, 0.f));
 }
 

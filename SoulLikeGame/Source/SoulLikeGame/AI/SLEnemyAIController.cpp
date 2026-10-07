@@ -3,7 +3,9 @@
 #include "BehaviorTree/BlackboardComponent.h"
 #include "Character/SLCharacter.h"
 #include "Character/SLEnemy.h"
+#include "Components/SLCombatComponent.h"
 #include "Components/SLRotationComponent.h"
+#include "Equipments/SLWeapon.h"
 #include "GameFramework/Character.h"
 #include "Kismet/GameplayStatics.h"
 #include "Perception/AIPerceptionComponent.h"
@@ -20,6 +22,14 @@ void ASLEnemyAIController::StopUpdateTarget()
 	SetTarget(nullptr);
 }
 
+void ASLEnemyAIController::SetAttackDistance(float InAttackDistance) const
+{
+	if (IsValid(Blackboard))
+	{
+		Blackboard->SetValueAsFloat(TEXT("AttackDistance"),FMath::Max(0.f, InAttackDistance));
+	}
+}
+
 void ASLEnemyAIController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
@@ -28,6 +38,20 @@ void ASLEnemyAIController::OnPossess(APawn* InPawn)
 	
 	// 부모의 빙의 처리가 끝난 뒤 지정된 행동 트리 실행
 	RunBehaviorTree(BehaviorTreeAsset);
+	
+	// 이미 무기가 장착된 적에 빙의한 경우 공격 거리 동기화
+	if (IsValid(ControlledEnemy))
+	{
+		if (const USLCombatComponent* CombatComponent = ControlledEnemy->GetComponentByClass<USLCombatComponent>())
+		{
+			const ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
+
+			if (IsValid(Weapon))
+			{
+				SetAttackDistance(Weapon->GetAttackDistance());
+			}
+		}
+	}
 	
 	// UpdateTarget 타이머 등록
 	GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &ThisClass::UpdateTarget, 0.1f, true);
