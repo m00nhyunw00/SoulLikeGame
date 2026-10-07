@@ -455,6 +455,7 @@ void ASLEnemy::PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& Monta
 	// 피격 스턴 중에는 공격 상태 전환과 몽타주 재생 요청 차단
 	FGameplayTagContainer CheckTags;
 	CheckTags.AddTag(SLGameplayTags::Character_State_Stunned);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Parried);
 
 	if (StateComponent->IsCurrentStateEqualToAny(CheckTags))
 	{
