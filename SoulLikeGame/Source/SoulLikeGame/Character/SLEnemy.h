@@ -100,7 +100,10 @@ protected:
 
 	// 피격 시 추가 스턴이 발생할 확률(%)
 	UPROPERTY(EditAnywhere)
-	int StunnedRate = 0;
+	float StunnedRate = 0;
+	// 피해량 1당 추가되는 스턴 확률(%p)
+	UPROPERTY(EditAnywhere)
+	float StunChancePerDamage = 2.f / 3.f;
 	
 public:
 	ASLEnemy();
@@ -130,8 +133,8 @@ protected:
 
 	// 타격 위치에 사운드와 파티클 재생
 	void ImpactEffect(const FVector& Location);
-	// 방향별 피격 몽타주 재생과 확률 스턴 처리
-	void HitReaction(const AActor* Attacker);
+	// 방향별 피격 몽타주 재생과 가한 데미지에 비례한 확률 스턴 처리
+	void HitReaction(const AActor* Attacker, float DamageAmount);
 	
 public:
 	// 록온 선택 여부에 따라 표시 위젯 갱신

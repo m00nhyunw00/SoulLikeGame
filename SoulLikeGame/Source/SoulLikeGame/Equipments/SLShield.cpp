@@ -1,7 +1,10 @@
 #include "Equipments/SLShield.h"
 
 #include "SLWeapon.h"
+#include "Components/SLAttributeComponent.h"
 #include "Components/SLCombatComponent.h"
+
+class USLAttributeComponent;
 
 void ASLShield::EquipItem()
 {
@@ -34,4 +37,48 @@ void ASLShield::EquipItem()
 			AttachToOwner(AttachSocketName);
 		}
 	}
+}
+
+void ASLShield::AttachToOwner(FName SocketName)
+{
+	Super::AttachToOwner(SocketName);
+
+	AActor* OwnerActor = GetOwner();
+	
+	if (!IsValid(OwnerActor))
+	{
+		return;
+	}
+
+	USLAttributeComponent* AttributeComponent = OwnerActor->GetComponentByClass<USLAttributeComponent>();
+	check(AttributeComponent)
+	
+	// 실제로 소유자의 등 소켓에 부착됐는지 확인
+	const bool bOnBack = !UnequipSocketName.IsNone()
+		&& GetAttachParentActor() == OwnerActor
+		&& GetAttachParentSocketName() == UnequipSocketName;
+
+	const float NewDefenseAmount = bOnBack ? FMath::Max(0.f, DefenseAmount) : 0.f;
+
+	// 기존 기여분을 제거하고 현재 상태의 방어력 반영
+	AttributeComponent->DecreaseDefence(AppliedDefenseAmount);
+	AttributeComponent->IncreaseDefence(NewDefenseAmount);
+
+	AppliedDefenseAmount = NewDefenseAmount;
+}
+
+void ASLShield::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	// 교체 등으로 방패가 제거될 때 남은 방어력 보너스 회수
+	if (AActor* OwnerActor = GetOwner(); IsValid(OwnerActor))
+	{
+		if (USLAttributeComponent* AttributeComponent = OwnerActor->GetComponentByClass<USLAttributeComponent>())
+		{
+			AttributeComponent->DecreaseDefence(AppliedDefenseAmount);
+		}
+	}
+
+	AppliedDefenseAmount = 0.f;
+
+	Super::EndPlay(EndPlayReason);
 }

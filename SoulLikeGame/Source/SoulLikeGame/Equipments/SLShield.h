@@ -19,8 +19,21 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	FName UnequipSocketName;
 	
+	// 등에 보관 중일 때 적용할 방어력
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment | Shield")
+	float DefenseAmount = 0.f;
+
+	// 현재 능력치에 반영된 방패 방어력
+	float AppliedDefenseAmount = 0.f;
+
+protected:
+	// 방패 교체·제거 시 방어력 보너스 정리
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	
 public:
 	virtual void EquipItem() override;
+	
+	virtual void AttachToOwner(FName SocketName) override;
 	
 	FORCEINLINE FName GetEquipSocketName() const { return EquipSocketName; }
 	FORCEINLINE FName GetUnequipSocketName() const { return UnequipSocketName; }

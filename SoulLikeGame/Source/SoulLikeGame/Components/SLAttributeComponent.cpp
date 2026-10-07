@@ -70,7 +70,7 @@ void USLAttributeComponent::BroadcastAttributeChanged(ESLAttributeType InAttribu
 	}
 }
 
-void USLAttributeComponent::TakeDamageAmount(float DamageAmount)
+float USLAttributeComponent::TakeDamageAmount(float DamageAmount)
 {
 	// 피해량 대비 방어력이 높을수록 적용 피해량 감쇠
 	const float MaxDamage = DamageAmount * (DamageAmount / (DamageAmount + DefenceStat));
@@ -97,6 +97,8 @@ void USLAttributeComponent::TakeDamageAmount(float DamageAmount)
 			StateComp->SetState(SLGameplayTags::Character_State_Death);
 		}
 	}
+	
+	return TotalDamage;
 }
 
 void USLAttributeComponent::HealPlayer(float HealAmount)

@@ -3,7 +3,7 @@
 #include "CoreMinimal.h"
 #include "SLDefine.h"
 #include "Components/ActorComponent.h"
-// Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
+#include "Engine/Engine.h"
 #include "SLAttributeComponent.generated.h"
 
 DECLARE_MULTICAST_DELEGATE_TwoParams(FDelegateOnAttributeChanged, ESLAttributeType, float);
@@ -69,10 +69,12 @@ public:
 	FORCEINLINE void IncreaseDefence(const float DefenseAmount)
 	{
 		DefenceStat += DefenseAmount;
+		GEngine->AddOnScreenDebugMessage(0, 1.f, FColor::Black, FString::Printf(TEXT("Defence: %.1f"), DefenceStat));
 	}
 	FORCEINLINE void DecreaseDefence(const float DefenseAmount)
 	{
 		DefenceStat -= DefenseAmount;
+		GEngine->AddOnScreenDebugMessage(0, 1.f, FColor::Black, FString::Printf(TEXT("Defence: %.1f"), DefenceStat));
 	}
 	
 	// UI에 전달할 현재 스태미나, 체력 비율 계산
@@ -92,7 +94,7 @@ public:
 	void BroadcastAttributeChanged(ESLAttributeType InAttributeType) const;
 	
 	// 체력 차감 후 소진 여부에 따라 사망 알림과 상태 설정
-	void TakeDamageAmount(float DamageAmount);
+	float TakeDamageAmount(float DamageAmount);
 	
 	// 외부 회복량 반영 및 체력 변경 알림
 	void HealPlayer(float HealAmount);

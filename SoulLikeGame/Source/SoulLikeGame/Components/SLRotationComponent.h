@@ -21,7 +21,7 @@ protected:
 	
 	// 초당 회전 각도
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Rotation")
-	float RotationSpeed = 360.f;
+	float RotationSpeed = 1000.f;
 	
 public:	
 	USLRotationComponent();

@@ -143,7 +143,7 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 	check(AttributeComponent)
 	check(StateComponent)
 	
-	AttributeComponent->TakeDamageAmount(ActualDamage);
+	const float AppliedDamage = AttributeComponent->TakeDamageAmount(ActualDamage);
 	GEngine->AddOnScreenDebugMessage(0, 1.5f, FColor::Cyan, FString::Printf(TEXT("Damaged : %f"), ActualDamage));
 	// 피격 처리 후 상태 컴포넌트의 이동 입력 허용 해제
 	StateComponent->ToggleMovementInput(false);
@@ -160,7 +160,7 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 		// 사망한 프레임에 래그돌 위로 피격 몽타주 재생 방지
 		if (!bDeathHandled && Attacker)
 		{
-			HitReaction(Attacker);
+			HitReaction(Attacker, AppliedDamage);
 		}
 	}
 	
@@ -369,16 +369,20 @@ void ASLEnemy::ImpactEffect(const FVector& Location)
 	}
 }
 
-void ASLEnemy::HitReaction(const AActor* Attacker)
+void ASLEnemy::HitReaction(const AActor* Attacker, float DamageAmount)
 {
 	check(CombatComponent)
 	
-	// 설정 확률에 따라 스턴 상태로 전환하고 추가 경직 시간 선택
+	// 이번 타격의 피해량을 반영한 스턴 확률
+	const float FinalStunChance = FMath::Clamp(StunnedRate + FMath::Max(0.f, DamageAmount) * StunChancePerDamage,0.f,100.f);
+
+	// 최종 확률에 따른 추가 스턴 적용
 	float StunnedDelay = 0.f;
-	if (StunnedRate >= FMath::RandRange(1, 100))
+
+	if (FinalStunChance >= 100.f || FMath::FRandRange(0.f, 100.f) < FinalStunChance)
 	{
 		StateComponent->SetState(SLGameplayTags::Character_State_Stunned);
-		StunnedDelay = FMath::RandRange(0.5f, 2.f);
+		StunnedDelay = FMath::FRandRange(0.5f, 1.5f);
 	}
 
 	if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
