@@ -1,0 +1,4 @@
+interface:
+  display_name: "노션 클래스 다이어그램 갱신"
+  short_description: "현재 코드와 필요한 에셋을 확인해 기존 디자인의 클래스 도표 갱신"
+  default_prompt: "$notion-update-class-diagram 현재 프로젝트 구현을 확인해서 노션 클래스 다이어그램을 기존 형식과 디자인에 맞춰 갱신해줘."
