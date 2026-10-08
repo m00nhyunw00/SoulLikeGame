@@ -151,8 +151,14 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근
 	if (PointDamageEvent)
 	{
-		// AI가 데미지를 인식할 수 있도록 알려줌
-		UAISense_Damage::ReportDamageEvent(GetWorld(), this, EventInstigator->GetPawn(), ActualDamage, LastHitLocation, LastHitLocation);
+		APawn* InstigatorPawn = IsValid(EventInstigator) ? EventInstigator->GetPawn() : nullptr;
+
+		// 플레이어에게 피격 시에만 인식, 적끼리 공격 시 타겟으로 설정 방지
+		if (IsValid(InstigatorPawn) && InstigatorPawn == UGameplayStatics::GetPlayerPawn(GetWorld(), 0))
+		{
+			// AI가 데미지를 인식할 수 있도록 알려줌
+			UAISense_Damage::ReportDamageEvent(GetWorld(), this, InstigatorPawn, ActualDamage, LastHitLocation, LastHitLocation);
+		}
 		
 		// 실제 접촉 지점에 타격 효과 재생
 		ImpactEffect(PointDamageEvent->HitInfo.ImpactPoint);
