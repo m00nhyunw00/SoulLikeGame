@@ -103,7 +103,13 @@ protected:
 	float StunnedRate = 0;
 	// 피해량 1당 추가되는 스턴 확률(%p)
 	UPROPERTY(EditAnywhere)
-	float StunChancePerDamage = 2.f / 3.f;
+	float StunChancePerDamage = 1.f;
+	// 피해량 1당 추가되는 경직 시간(초)
+	UPROPERTY(EditAnywhere)
+	float StunTimePerDamage = 0.035f;
+	// 양손무기 스턴 확률 증가 계수
+	UPROPERTY(EditAnywhere)
+	float StunChanceBuffRate = 1.5f;
 	
 public:
 	ASLEnemy();

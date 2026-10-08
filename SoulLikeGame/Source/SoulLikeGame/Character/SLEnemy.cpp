@@ -373,16 +373,28 @@ void ASLEnemy::HitReaction(const AActor* Attacker, float DamageAmount)
 {
 	check(CombatComponent)
 	
-	// 이번 타격의 피해량을 반영한 스턴 확률
-	const float FinalStunChance = FMath::Clamp(StunnedRate + FMath::Max(0.f, DamageAmount) * StunChancePerDamage,0.f,100.f);
+	// 공격자의 전투 컴포넌트와 장착 무기 조회
+	const USLCombatComponent* AttackerCombat = IsValid(Attacker) ? Attacker->FindComponentByClass<USLCombatComponent>() : nullptr;
 
+	const ASLWeapon* AttackerWeapon = AttackerCombat ? AttackerCombat->GetMainWeapon() : nullptr;
+
+	// 양손 무기 공격에 스턴 확률 배율 적용
+	const float StunMultiplier = IsValid(AttackerWeapon) && AttackerWeapon->GetCombatType() == ECombatType::TwoHanded ? StunChanceBuffRate : 1.f;
+	
+	// 피해량과 무기 배율을 반영한 최종 스턴 확률
+	const float FinalStunChance = FMath::Clamp((StunnedRate + FMath::Max(0.f, DamageAmount) * StunChancePerDamage) * StunMultiplier,0.f,100.f);
+	
 	// 최종 확률에 따른 추가 스턴 적용
 	float StunnedDelay = 0.f;
 
 	if (FinalStunChance >= 100.f || FMath::FRandRange(0.f, 100.f) < FinalStunChance)
 	{
 		StateComponent->SetState(SLGameplayTags::Character_State_Stunned);
-		StunnedDelay = FMath::FRandRange(0.5f, 1.5f);
+		
+		// 두손 무기와 한손 무기 스턴 시간 차등
+		// StunnedDelay = IsValid(AttackerWeapon) && AttackerWeapon->GetCombatType() == ECombatType::TwoHanded ? FMath::FRandRange(0.3f, 0.8f) : FMath::FRandRange(0.5f, 1.5f);
+	
+		StunnedDelay = FMath::Clamp(DamageAmount * StunTimePerDamage,0.3f,1.5f);
 	}
 
 	if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
