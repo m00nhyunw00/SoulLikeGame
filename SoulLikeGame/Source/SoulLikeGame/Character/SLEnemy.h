@@ -46,7 +46,7 @@ protected:
 	UPROPERTY(VisibleAnywhere)
 	UWidgetComponent* LockOnWidgetComponent;
 	
-	// Health Bar 위젯
+	// 머리 위에 표시할 개별 적 체력바 컴포넌트
 	UPROPERTY(VisibleAnywhere)
 	UWidgetComponent* HealthBarWidgetComponent;
 
@@ -124,7 +124,9 @@ protected:
 	virtual void OnDeath();
 	// 사망 상태 등록과 AI 타깃·체력바 정리
 	void SetDeathState();
+	// 능력치 변경 델리게이트 수신 콜백
 	void OnAttributeChanged(ESLAttributeType AttributeType, float InValue);
+	// 머리 위 체력바의 색상과 최초 표시 비율 초기화
 	void SetupHealthBar();
 	
 protected:
@@ -150,8 +152,10 @@ public:
 	// 공격이 패링당했을 때 경직 반응과 지연 복구 시작
 	virtual void Parried() override;
 	
-	// 체력바 토글
+	// 머리 위 체력바 표시 여부 제어
 	void ToggleHealthBarVisibility(bool bVisibility);
+	// AI의 타깃 감지 알림에 파생 클래스의 전용 반응을 연결하는 확장 지점
+	virtual void SeeTarget(AActor* InTargetActor);
 public:
 	// 순찰 지점 미등록 또는 인덱스 상한 초과 시 nullptr 반환
 	FORCEINLINE ATargetPoint* GetPatrolPoint()

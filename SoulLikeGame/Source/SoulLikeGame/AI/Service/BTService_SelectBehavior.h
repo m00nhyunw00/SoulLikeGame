@@ -13,9 +13,6 @@ class SOULLIKEGAME_API UBTService_SelectBehavior : public UBTService
 	GENERATED_BODY()
 	
 protected:
-	UPROPERTY()
-	ASLEnemy* ControlledEnemy;
-	
 	UPROPERTY(EditAnywhere)
 	FBlackboardKeySelector TargetKey;
 	
@@ -38,5 +35,5 @@ protected:
 
 private:
 	void SetBehaviorKey(UBlackboardComponent* BlackboardComp, EAIBehavior Behavior) const;
-	void UpdateBehavior(UBlackboardComponent* BlackboardComp) const;
+	void UpdateBehavior(UBlackboardComponent* BlackboardComp, ASLEnemy* ControlledEnemy) const;
 };

@@ -44,7 +44,7 @@ ASLEnemy::ASLEnemy()
 	LockOnWidgetComponent->SetWidgetSpace(EWidgetSpace::Screen);
 	LockOnWidgetComponent->SetVisibility(false);
 	
-	// Health Bar 생성
+	// 적의 머리 위를 따라가는 화면 공간 체력바 구성; 감지 전에는 숨김
 	HealthBarWidgetComponent = CreateDefaultSubobject<UWidgetComponent>(TEXT("HealthBarWidgetComponent"));
 	HealthBarWidgetComponent->SetupAttachment(GetRootComponent());
 	HealthBarWidgetComponent->SetRelativeLocation(FVector(0.f, 0.f, 100.f));
@@ -151,14 +151,8 @@ float ASLEnemy::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AContr
 	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근
 	if (PointDamageEvent)
 	{
-		APawn* InstigatorPawn = IsValid(EventInstigator) ? EventInstigator->GetPawn() : nullptr;
-
-		// 플레이어에게 피격 시에만 인식, 적끼리 공격 시 타겟으로 설정 방지
-		if (IsValid(InstigatorPawn) && InstigatorPawn == UGameplayStatics::GetPlayerPawn(GetWorld(), 0))
-		{
-			// AI가 데미지를 인식할 수 있도록 알려줌
-			UAISense_Damage::ReportDamageEvent(GetWorld(), this, InstigatorPawn, ActualDamage, LastHitLocation, LastHitLocation);
-		}
+		// 공격자의 진영과 관계없이 피격 감각 이벤트 전달; 타깃 선택은 AI 컨트롤러에서 처리
+		UAISense_Damage::ReportDamageEvent(GetWorld(), this, EventInstigator->GetPawn(), ActualDamage, LastHitLocation, LastHitLocation);
 		
 		// 실제 접촉 지점에 타격 효과 재생
 		ImpactEffect(PointDamageEvent->HitInfo.ImpactPoint);
@@ -411,12 +405,6 @@ void ASLEnemy::HitReaction(const AActor* Attacker, float DamageAmount)
 		// 연속 피격 시 같은 핸들의 기존 스턴 해제 예약 갱신
 		GetWorld()->GetTimerManager().SetTimer(StunnedDelayTimerHandle, TimerDelegate, DelaySeconds, false);
 	}
-
-	// 장착 무기의 방향별 피격 몽타주 조회·재생
-	if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
-	{
-		PlayAnimMontage(HitReactAnimMontage);
-	}
 }
 
 void ASLEnemy::OnTargeted(bool bTargeted)
@@ -534,4 +522,9 @@ void ASLEnemy::ToggleHealthBarVisibility(bool bVisibility)
 	{
 		HealthBarWidgetComponent->SetVisibility(bVisibility);
 	}
+}
+
+void ASLEnemy::SeeTarget(AActor* InTargetActor)
+{
+
 }

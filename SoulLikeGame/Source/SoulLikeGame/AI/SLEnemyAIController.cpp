@@ -83,6 +83,8 @@ void ASLEnemyAIController::UpdateTarget() const
 		{
 			SetTarget(PlayerCharacter);
 			ControlledEnemy->ToggleHealthBarVisibility(true);
+			// 보스 체력바 표시 등 적 종류별 타깃 감지 반응 호출
+			ControlledEnemy->SeeTarget(PlayerCharacter);
 		}
 		else
 		{
