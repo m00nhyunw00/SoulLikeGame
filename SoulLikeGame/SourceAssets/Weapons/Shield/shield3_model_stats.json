@@ -1,0 +1,25 @@
+{
+  "vertices": 20640,
+  "triangles": 38279,
+  "front_axis": "+Y",
+  "grip_reference": "SM_Shield_1 unchanged coordinates and UV",
+  "materials": [
+    "HeraldicFace",
+    "GildedFittings",
+    "ReferenceBacking"
+  ],
+  "bounds_cm": [
+    [
+      -29.19182586669922,
+      29.191757202148438
+    ],
+    [
+      -5.060105323791504,
+      5.253330707550049
+    ],
+    [
+      -50.000003814697266,
+      48.00004577636719
+    ]
+  ]
+}

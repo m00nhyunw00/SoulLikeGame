@@ -1,0 +1,28 @@
+{
+  "vertices": 8292,
+  "triangles": 15580,
+  "cutting_edge_unreal_x": 1,
+  "unreal_bounds": [
+    [
+      -4.29985237121582,
+      3.7200000286102295
+    ],
+    [
+      -14.050000190734863,
+      90.19999694824219
+    ],
+    [
+      -2.700000047683716,
+      2.700000047683716
+    ]
+  ],
+  "grip_reference": "SM_Sword_1, -12..13 cm, 3.75 x 2.62 cm",
+  "materials": [
+    "BladeSteel",
+    "HonedEdge",
+    "BlackIron",
+    "BlackWrap",
+    "RaySkin",
+    "Brass"
+  ]
+}
