@@ -36,6 +36,8 @@ namespace SLGameplayTags
     UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_BlockingHit);
 	// 무기 데이터 에셋의 패링 몽타주 조회용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_ParriedHit);
+	// 무기 데이터 에셋의 넉백 피격 몽타주 조회용 태그
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Action_KnockBackHit);
 	
 	// 일반공격용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Light);

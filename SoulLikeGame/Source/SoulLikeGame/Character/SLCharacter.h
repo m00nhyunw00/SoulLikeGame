@@ -117,7 +117,7 @@ private:
 
 // Effect Section
 protected:
-	// 포인트 데미지의 접촉 지점에서 재생할 타격 효과
+	// 포인트 접촉 지점 또는 범위 데미지 중심에서 재생할 타격 효과
 	UPROPERTY(EditAnywhere, Category="Effect")
 	USoundCue* ImpactSound;
 	
@@ -224,16 +224,16 @@ public:
 	// 적 AI의 타깃 해제 판단에 사용할 사망 여부 조회
 	bool IsDeath() const;
 	
-	// 패링·방어 판정에 따른 피해·스태미나 반영과 포인트 데미지 피격 연출 처리
+	// 패링·방어에 따른 피해 반영과 포인트·범위 데미지별 피격 처리
 	virtual float TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 	// 이동·몽타주 중단 후 래그돌 전환 및 마지막 타격 충격 적용
 	virtual void OnDeath();
-	// 접촉 지점의 타격 사운드·파티클 재생 진입점
+	// 지정 위치의 일반·방어 타격 사운드와 파티클 재생
 	void ImpactEffect(const FVector& Location, bool bBlocked);
 	// 지정 위치에 방패 타격 사운드와 파티클 재생
 	void ShieldBlockingEffect(const FVector& Location);
-	// 방어 판정에 따른 방어 타격·방향별 피격 몽타주 재생
-	void HitReaction(const AActor* Attacker, bool bBlocked);
+	// 방어 여부와 데미지 반응 타입에 따른 방어·방향별 피격·넉백 몽타주 재생
+	void HitReaction(const AActor* Attacker, bool bBlocked, const EDamageType InDamageType);
 	
 // Ragdoll Section
 protected:

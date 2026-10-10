@@ -81,3 +81,11 @@ enum class EEquipmentType : uint8
 	Shield,
 	Armour,
 };
+
+// 일반 피격과 넉백 몽타주 선택용 반응 구분
+UENUM(BlueprintType)
+enum class EDamageType : uint8
+{
+	HitBack,
+	KnockBack,
+};

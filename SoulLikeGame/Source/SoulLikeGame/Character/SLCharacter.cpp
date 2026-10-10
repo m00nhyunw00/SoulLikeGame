@@ -201,108 +201,284 @@ bool ASLCharacter::IsDeath() const
 	return StateComponent->IsCurrentStateEqualToAny(CheckTags);
 }
 
+// float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
+// {
+// 	check(AttributeComponent)
+// 	check(StateComponent)
+// 	
+// 	// 사망 처리 이후 추가 타격에 따른 사망 충격 중복 적용 방지
+// 	if (bDeathHandled)
+// 	{
+// 		return 0.f;
+// 	}
+//
+// 	// 피해 처리 전 음용 중인 포션 액터 제거
+// 	InterruptWhileDrinking();
+//
+// 	// 부모의 데미지 처리 결과를 체력 차감량으로 사용
+// 	const float ActualDamage = Super::TakeDamage(Damage, DamageEvent, EventInstigator, DamageCauser);
+// 	if (ActualDamage <= 0.f)
+// 	{
+// 		return ActualDamage;
+// 	}
+//
+// 	const FPointDamageEvent* PointDamageEvent = DamageEvent.IsOfType(FPointDamageEvent::ClassID) ? static_cast<const FPointDamageEvent*>(&DamageEvent) : nullptr;
+// 	const AActor* Attacker = EventInstigator ? EventInstigator->GetPawn() : DamageCauser;
+//
+// 	// TakeDamageAmount 안에서 OnDeath가 즉시 호출되므로, 체력 차감 전에 이번 타격 정보 기록
+// 	// 위치 정보가 없는 데미지로 사망할 때 과거 타격 정보 재사용 방지
+// 	bHasDeathHit = PointDamageEvent && PointDamageEvent->HitInfo.GetActor() == this;
+// 	if (bHasDeathHit)
+// 	{
+// 		LastHitLocation = PointDamageEvent->HitInfo.ImpactPoint;
+// 		LastHitBoneName = PointDamageEvent->HitInfo.GetComponent() == GetMesh()
+// 			? PointDamageEvent->HitInfo.BoneName : NAME_None;
+// 		LastHitDirection = PointDamageEvent->ShotDirection.GetSafeNormal();
+// 		// 공격 방향이 없으면 공격자 위치, 접촉면 반대 법선 순으로 보완
+// 		if (LastHitDirection.IsNearlyZero() && Attacker)
+// 		{
+// 			LastHitDirection = (GetActorLocation() - Attacker->GetActorLocation()).GetSafeNormal();
+// 		}
+// 		if (LastHitDirection.IsNearlyZero())
+// 		{
+// 			LastHitDirection = -PointDamageEvent->HitInfo.ImpactNormal.GetSafeNormal();
+// 		}
+// 	}
+// 	
+// 	// 캐릭터 정면과 공격자 방향의 내적으로 방어 허용 방향 판정
+// 	bFacingEnemy = UKismetMathLibrary::InRange_FloatFloat(GetDotProductTo(EventInstigator->GetPawn()), -0.1f, 1.f);
+// 	
+// 	// 패링 성공 시 체력 차감과 일반 피격 반응 생략
+// 	if (ParriedAttackSucceed())
+// 	{
+// 		// 공격자의 패링 피격 반응을 전투 인터페이스로 요청
+// 		if (ISLCombatInterface* CombatInterface = Cast<ISLCombatInterface>(EventInstigator->GetPawn()))
+// 		{
+// 			CombatInterface->Parried();
+// 			
+// 			ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon();
+// 			
+// 			if (IsValid(MainWeapon))
+// 			{
+// 				// 플레이어 무기 위치에 방어 타격 효과를 재사용해 패링 성공 연출
+// 				FVector Location = MainWeapon->GetActorLocation();
+// 				ShieldBlockingEffect(Location);
+// 			}
+// 		}
+// 		
+// 		return ActualDamage;
+// 	}
+// 	
+// 	const bool bBlocked = CanPerformBlocking();
+// 	
+// 	// 방어 조건 충족 시 체력 피해 대신 스태미나 비용 적용
+// 	if (bBlocked)
+// 	{
+// 		AttributeComponent->TakeDamageAmount(0.f);
+// 		// 스태미나 차감
+// 		AttributeComponent->DecreaseStamina(20.f);
+// 		StateComponent->SetState(SLGameplayTags::Character_State_Blocking);
+// 	}
+// 	else
+// 	{
+// 		AttributeComponent->TakeDamageAmount(ActualDamage);
+// 		StateComponent->SetState(SLGameplayTags::Character_State_Hit);
+// 	}
+//
+// 	// 피격·방어 타격 연출 중 일반 이동 입력 차단
+// 	StateComponent->ToggleMovementInput(false);
+// 	
+// 	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근
+// 	if (PointDamageEvent)
+// 	{
+// 		// 실제 접촉 지점에 타격 효과 재생
+// 		ImpactEffect(PointDamageEvent->HitInfo.ImpactPoint, bBlocked);
+// 		
+// 		// 사망한 프레임에 래그돌 위로 피격 몽타주 재생 방지
+// 		if (!bDeathHandled && Attacker)
+// 		{
+// 			HitReaction(Attacker, bBlocked, EDamageType::HitBack);
+// 		}
+// 	}
+// 	
+// 	return ActualDamage;
+// }
+
 float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
 {
-	check(AttributeComponent)
-	check(StateComponent)
-	
-	// 사망 처리 이후 추가 타격에 따른 사망 충격 중복 적용 방지
-	if (bDeathHandled)
-	{
-		return 0.f;
-	}
+    check(AttributeComponent)
+    check(StateComponent)
 
-	// 피해 처리 전 음용 중인 포션 액터 제거
-	InterruptWhileDrinking();
+    // 사망 처리 이후 중복 피격 방지
+    if (bDeathHandled)
+    {
+        return 0.f;
+    }
 
-	// 부모의 데미지 처리 결과를 체력 차감량으로 사용
-	const float ActualDamage = Super::TakeDamage(Damage, DamageEvent, EventInstigator, DamageCauser);
-	if (ActualDamage <= 0.f)
-	{
-		return ActualDamage;
-	}
+    // 음용 중인 포션 액터 제거
+    InterruptWhileDrinking();
 
-	const FPointDamageEvent* PointDamageEvent = DamageEvent.IsOfType(FPointDamageEvent::ClassID)
-		? static_cast<const FPointDamageEvent*>(&DamageEvent) : nullptr;
-	const AActor* Attacker = EventInstigator ? EventInstigator->GetPawn() : DamageCauser;
+    const float ActualDamage = Super::TakeDamage(Damage, DamageEvent, EventInstigator, DamageCauser);
+    if (ActualDamage <= 0.f)
+    {
+        return ActualDamage;
+    }
 
-	// TakeDamageAmount 안에서 OnDeath가 즉시 호출되므로, 체력 차감 전에 이번 타격 정보 기록
-	// 위치 정보가 없는 데미지로 사망할 때 과거 타격 정보 재사용 방지
-	bHasDeathHit = PointDamageEvent && PointDamageEvent->HitInfo.GetActor() == this;
-	if (bHasDeathHit)
-	{
-		LastHitLocation = PointDamageEvent->HitInfo.ImpactPoint;
-		LastHitBoneName = PointDamageEvent->HitInfo.GetComponent() == GetMesh()
-			? PointDamageEvent->HitInfo.BoneName : NAME_None;
-		LastHitDirection = PointDamageEvent->ShotDirection.GetSafeNormal();
-		// 공격 방향이 없으면 공격자 위치, 접촉면 반대 법선 순으로 보완
-		if (LastHitDirection.IsNearlyZero() && Attacker)
-		{
-			LastHitDirection = (GetActorLocation() - Attacker->GetActorLocation()).GetSafeNormal();
-		}
-		if (LastHitDirection.IsNearlyZero())
-		{
-			LastHitDirection = -PointDamageEvent->HitInfo.ImpactNormal.GetSafeNormal();
-		}
-	}
-	
-	// 캐릭터 정면과 공격자 방향의 내적으로 방어 허용 방향 판정
-	bFacingEnemy = UKismetMathLibrary::InRange_FloatFloat(GetDotProductTo(EventInstigator->GetPawn()), -0.1f, 1.f);
-	
-	// 패링 성공 시 체력 차감과 일반 피격 반응 생략
-	if (ParriedAttackSucceed())
-	{
-		// 공격자의 패링 피격 반응을 전투 인터페이스로 요청
-		if (ISLCombatInterface* CombatInterface = Cast<ISLCombatInterface>(EventInstigator->GetPawn()))
-		{
-			CombatInterface->Parried();
-			
-			ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon();
-			
-			if (IsValid(MainWeapon))
-			{
-				// 플레이어 무기 위치에 방어 타격 효과를 재사용해 패링 성공 연출
-				FVector Location = MainWeapon->GetActorLocation();
-				ShieldBlockingEffect(Location);
-			}
-		}
-		
-		return ActualDamage;
-	}
-	
-	const bool bBlocked = CanPerformBlocking();
-	
-	// 방어 조건 충족 시 체력 피해 대신 스태미나 비용 적용
-	if (bBlocked)
-	{
-		AttributeComponent->TakeDamageAmount(0.f);
-		// 스태미나 차감
-		AttributeComponent->DecreaseStamina(20.f);
-		StateComponent->SetState(SLGameplayTags::Character_State_Blocking);
-	}
-	else
-	{
-		AttributeComponent->TakeDamageAmount(ActualDamage);
-		StateComponent->SetState(SLGameplayTags::Character_State_Hit);
-	}
+    AActor* Attacker = EventInstigator ? EventInstigator->GetPawn() : nullptr;
+    if (!Attacker)
+    {
+        Attacker = DamageCauser;
+    }
 
-	// 피격·방어 타격 연출 중 일반 이동 입력 차단
-	StateComponent->ToggleMovementInput(false);
-	
-	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근
-	if (PointDamageEvent)
-	{
-		// 실제 접촉 지점에 타격 효과 재생
-		ImpactEffect(PointDamageEvent->HitInfo.ImpactPoint, bBlocked);
-		
-		// 사망한 프레임에 래그돌 위로 피격 몽타주 재생 방지
-		if (!bDeathHandled && Attacker)
-		{
-			HitReaction(Attacker, bBlocked);
-		}
-	}
-	
-	return ActualDamage;
+    // 타격 정보 없는 데미지로 사망할 때 과거 충격 정보 재사용 방지
+    bHasDeathHit = false;
+    LastHitLocation = FVector::ZeroVector;
+    LastHitBoneName = NAME_None;
+    LastHitDirection = FVector::ZeroVector;
+
+    bool bHasImpactEffect = false;
+    FVector ImpactLocation = FVector::ZeroVector;
+    EDamageType HitDamageType = EDamageType::HitBack;
+
+    // 체력 차감 중 OnDeath 호출에 대비한 데미지 종류별 사망 충격 정보 선기록
+    if (DamageEvent.IsOfType(FPointDamageEvent::ClassID))
+    {
+        const FPointDamageEvent* PointDamageEvent = static_cast<const FPointDamageEvent*>(&DamageEvent);
+
+        ImpactLocation = PointDamageEvent->HitInfo.ImpactPoint;
+        bHasImpactEffect = true;
+        HitDamageType = EDamageType::HitBack;
+
+        bHasDeathHit = PointDamageEvent->HitInfo.GetActor() == this;
+        if (bHasDeathHit)
+        {
+            LastHitLocation = PointDamageEvent->HitInfo.ImpactPoint;
+            LastHitBoneName = PointDamageEvent->HitInfo.GetComponent() == GetMesh() ? PointDamageEvent->HitInfo.BoneName : NAME_None;
+            LastHitDirection = PointDamageEvent->ShotDirection.GetSafeNormal();
+
+            // 공격자 위치를 이용한 충격 방향 보완
+            if (LastHitDirection.IsNearlyZero() && Attacker)
+            {
+                LastHitDirection = (GetActorLocation() - Attacker->GetActorLocation()).GetSafeNormal();
+            }
+
+            // 접촉면 반대 법선을 이용한 충격 방향 보완
+            if (LastHitDirection.IsNearlyZero())
+            {
+                LastHitDirection = -PointDamageEvent->HitInfo.ImpactNormal.GetSafeNormal();
+            }
+        }
+    }
+    else if (DamageEvent.IsOfType(FRadialDamageEvent::ClassID))
+    {
+        const FRadialDamageEvent* RadialDamageEvent = static_cast<const FRadialDamageEvent*>(&DamageEvent);
+
+        ImpactLocation = RadialDamageEvent->Origin;
+        bHasImpactEffect = true;
+        HitDamageType = EDamageType::KnockBack;
+
+        // 접촉 정보가 없으면 캐릭터 위치 사용 및 발생 중심에서 바깥쪽으로 충격 방향 계산
+        LastHitLocation = GetActorLocation();
+        LastHitDirection = (GetActorLocation() - RadialDamageEvent->Origin).GetSafeNormal();
+
+        // 현재 캐릭터의 접촉 정보 탐색 및 메시 접촉 우선 선택
+        const FHitResult* CharacterHit = nullptr;
+
+        for (const FHitResult& Hit : RadialDamageEvent->ComponentHits)
+        {
+            if (Hit.GetActor() != this)
+            {
+                continue;
+            }
+
+            if (!CharacterHit)
+            {
+                CharacterHit = &Hit;
+            }
+
+            if (Hit.GetComponent() == GetMesh())
+            {
+                CharacterHit = &Hit;
+                break;
+            }
+        }
+
+        if (CharacterHit)
+        {
+            LastHitLocation = CharacterHit->ImpactPoint;
+            LastHitBoneName = CharacterHit->GetComponent() == GetMesh() ? CharacterHit->BoneName : NAME_None;
+        }
+
+        // 발생 중심과 캐릭터 위치가 같은 경우 방향 보완
+        if (LastHitDirection.IsNearlyZero() && Attacker)
+        {
+            LastHitDirection = (GetActorLocation() - Attacker->GetActorLocation()).GetSafeNormal();
+        }
+
+        if (LastHitDirection.IsNearlyZero() && CharacterHit)
+        {
+            LastHitDirection = -CharacterHit->ImpactNormal.GetSafeNormal();
+        }
+
+        bHasDeathHit = !LastHitDirection.IsNearlyZero();
+    }
+
+    // 공격자 방향에 따른 방어 허용 여부
+    bFacingEnemy = Attacker && UKismetMathLibrary::InRange_FloatFloat(GetDotProductTo(Attacker), -0.1f, 1.f);
+
+    // 패링 성공 시 피해 및 일반 피격 처리 생략
+    if (ParriedAttackSucceed())
+    {
+        if (ISLCombatInterface* CombatInterface = Cast<ISLCombatInterface>(Attacker))
+        {
+            CombatInterface->Parried();
+
+            ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon();
+            if (IsValid(MainWeapon))
+            {
+                ShieldBlockingEffect(MainWeapon->GetActorLocation());
+            }
+        }
+
+        return ActualDamage;
+    }
+
+    const bool bBlocked = CanPerformBlocking();
+
+    if (bBlocked)
+    {
+        // 방어 시 체력 피해 대신 스태미나 차감
+        AttributeComponent->TakeDamageAmount(0.f);
+        AttributeComponent->DecreaseStamina(20.f);
+    }
+    else
+    {
+        // 내부에서 OnDeath 즉시 호출 가능
+        AttributeComponent->TakeDamageAmount(ActualDamage);
+    }
+
+    // 포인트 접촉 지점 또는 범위 데미지 발생 중심에 타격 효과 재생
+    if (bHasImpactEffect)
+    {
+        ImpactEffect(ImpactLocation, bBlocked);
+    }
+
+    // 사망 상태 덮어쓰기 및 피격 몽타주 재생 방지
+    if (bDeathHandled)
+    {
+        return ActualDamage;
+    }
+
+    StateComponent->SetState(bBlocked ? SLGameplayTags::Character_State_Blocking : SLGameplayTags::Character_State_Hit);
+    StateComponent->ToggleMovementInput(false);
+
+    // 포인트 피격과 범위 넉백 반응 분기
+    if (bHasImpactEffect && Attacker)
+    {
+        HitReaction(Attacker, bBlocked, HitDamageType);
+    }
+
+    return ActualDamage;
 }
 
 void ASLCharacter::OnDeath()
@@ -462,7 +638,7 @@ void ASLCharacter::ShieldBlockingEffect(const FVector& Location)
 	}
 }
 
-void ASLCharacter::HitReaction(const AActor* Attacker, bool bBlocked)
+void ASLCharacter::HitReaction(const AActor* Attacker, bool bBlocked, const EDamageType InDamageType)
 {
 	check(CombatComponent)
 	
@@ -477,10 +653,21 @@ void ASLCharacter::HitReaction(const AActor* Attacker, bool bBlocked)
 	}
 	else
 	{
-		// 장착 무기의 피격 몽타주 그룹에서 공격자 방향에 대응하는 동작 선택
-		if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
+		if (InDamageType == EDamageType::HitBack)
 		{
-			PlayAnimMontage(HitReactAnimMontage);
+			// 장착 무기의 피격 몽타주 그룹에서 공격자 방향에 대응하는 동작 선택
+			if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetHitReactMontage(Attacker))
+			{
+				PlayAnimMontage(HitReactAnimMontage);
+			}
+		}
+		else if (InDamageType == EDamageType::KnockBack)
+		{
+			// 공격자 방향과 무관하게 넉백 태그에 등록된 몽타주 선택
+			if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetMontageForTag(SLGameplayTags::Character_Action_KnockBackHit))
+			{
+				PlayAnimMontage(HitReactAnimMontage);
+			}
 		}
 	}
 }
