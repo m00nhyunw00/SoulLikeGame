@@ -96,9 +96,14 @@ for seg in back_segments:
   t=j/22;z=sum(seg[k][0]*((1-t)**3,3*(1-t)**2*t,3*(1-t)*t*t,t**3)[k] for k in range(4));back=sum(seg[k][1]*((1-t)**3,3*(1-t)**2*t,3*(1-t)*t*t,t**3)[k] for k in range(4));cut=hermite(cut_keys,z)
   rows.append((z,back,cut))
 rows.append((113.92,-15.389,-15.38))
+def blade_half_thickness(z):
+ # A substantial root and spine, with gradual distal taper toward the point (cm).
+ return (.66-.20*max(0,min(1,(z-49)/64.92)))*max(.015,min(1,(113.93-z)/2.4))
+
 def cross(z,l,r):
  width=r-l;taper=max(.015,min(1,(113.93-z)/2.4));bw=min(1.05,width*.21);sw=min(.34,width*.12)
- return [(l,.22*taper),(l+sw,.48*taper),(r-bw,.48*taper),(r-.20*bw,.10*taper),(r,.013*taper)]
+ half=blade_half_thickness(z)
+ return [(l,half*.70),(l+sw,half),(r-bw,half),(r-.20*bw,half*.208333),(r,.013*taper)]
 vs=[];fs=[];fm=[]
 # Separate longitudinal strips keep broad faces planar and the bevel crisp.
 for side in [-1,1]:
@@ -115,7 +120,14 @@ for sideindex in [0,4]:
   x,y=cross(z,l,r)[sideindex];vs.extend([(x,-y,z),(x,y,z)])
  for i in range(len(rows)-1):
   f=(off+i*2,off+i*2+2,off+i*2+3,off+i*2+1);fs.append(f if sideindex==0 else f[::-1]);fm.append(0 if sideindex==0 else 1)
+# Seal the small root and tip cross-sections; the root remains seated inside the socket.
+for row,reverse in [(rows[0],True),(rows[-1],False)]:
+ z,l,r=row;cr=cross(z,l,r);off=len(vs)
+ vs.extend([(x,y,z) for x,y in cr]+[(x,-y,z) for x,y in reversed(cr)])
+ f=tuple(range(off,off+10));fs.append(f[::-1] if reverse else f);fm.append(0)
 blade=mesh_obj('ForgedBlade',vs,fs,face_mats=fm)
+region=blade.data.attributes.new('BladeSurface',type='INT',domain='FACE')
+for value in region.data:value.value=1
 uv=blade.data.uv_layers.new(name='UVMap')
 for poly in blade.data.polygons:
  for li in poly.loop_indices:
@@ -179,7 +191,8 @@ def ribbon(name,coords,half_width,side):
  return ob
 for side in [-1,1]:
  for j,line in enumerate(ornaments):
-  ribbon('FlushBronzeInlay', [P(x,y,side*.493) for x,y in line],.115 if j else .16,side)
+  coords=[P(x,y) for x,y in line]
+  ribbon('FlushBronzeInlay',[(x,side*(blade_half_thickness(z)+.013),z) for x,_,z in coords],.115 if j else .16,side)
 # All ornamental geometry stays within the blade. The old thin spine hook is omitted.
 # Standard UVs for fittings/shaft sample texture patches from the existing Polearm PBR atlas.
 for ob in parts:
@@ -199,6 +212,20 @@ bpy.context.view_layer.objects.active=blade;bpy.ops.object.join();weapon=bpy.con
 bpy.context.scene.cursor.location=(0,0,0);bpy.ops.object.origin_set(type='ORIGIN_CURSOR');bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
 for v in weapon.data.vertices:v.co.x*=-1;v.co.y*=-1
 bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode='OBJECT')
+# Disconnected bevel strips have no enclosed volume for automatic normal orientation.
+# Explicitly orient blade faces outward after the common normals pass, including the spine.
+weapon.data.update()
+for face,region in zip(weapon.data.polygons,weapon.data.attributes['BladeSurface'].data):
+ if not region.value:continue
+ z=face.center.z
+ if abs(face.normal.z)>.999 and (z<49.001 or z>113.919):
+  if face.normal.z*(1 if z>100 else -1)<0:face.flip()
+ else:
+  i=min(range(len(rows)),key=lambda j:abs(rows[j][0]-z))
+  centre_x=-(rows[i][1]+rows[i][2])/2
+  if face.normal.dot(Vector((face.center.x-centre_x,face.center.y,0)))<0:face.flip()
+weapon.data.attributes.remove(weapon.data.attributes['BladeSurface'])
+weapon.data.update()
 tri=weapon.modifiers.new('Triangulate','TRIANGULATE');bpy.ops.object.modifier_apply(modifier=tri.name)
 stats={'vertices':len(weapon.data.vertices),'triangles':len(weapon.data.polygons),'bounds':[[min(v.co[k] for v in weapon.data.vertices),max(v.co[k] for v in weapon.data.vertices)] for k in range(3)],'cutting_side':'-X','hook':False,'planar_web':True,'materials':[m.name for m in weapon.data.materials]}
 (W/'model_stats.json').write_text(json.dumps(stats,indent=2))

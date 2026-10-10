@@ -1,0 +1,41 @@
+{
+  "name": "SM_Polearm_4",
+  "scale": 1,
+  "vertices": 33816,
+  "triangles": 57404,
+  "bounds_cm": [
+    [
+      -24.0049991607666,
+      24.0049991607666
+    ],
+    [
+      -2.7241485118865967,
+      2.7241485118865967
+    ],
+    [
+      -113.93399810791016,
+      116.0
+    ]
+  ],
+  "grip_intervals_cm": [
+    [
+      -59.5,
+      -17.4
+    ],
+    [
+      30,
+      43.8
+    ]
+  ],
+  "shaft_radius_cm": 1.78,
+  "cutting_axis": "-X; Polearm 4 has an additional +X edge",
+  "materials": [
+    "ForgedMetal",
+    "HonedEdge",
+    "Brass",
+    "Leather",
+    "Wood",
+    "Inlay",
+    "Recess"
+  ]
+}
