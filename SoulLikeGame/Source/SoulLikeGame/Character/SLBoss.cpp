@@ -1,5 +1,7 @@
 #include "Character/SLBoss.h"
 
+#include "Components/AudioComponent.h"
+#include "Kismet/GameplayStatics.h"
 #include "UI/SLBossHealthBarWidget.h"
 
 void ASLBoss::SeeTarget(AActor* InTargetActor)
@@ -8,6 +10,17 @@ void ASLBoss::SeeTarget(AActor* InTargetActor)
 	if (IsValid(InTargetActor))
 	{
 		BossHealthBarWidget->SetVisibility(ESlateVisibility::Visible);
+	}
+	
+	// 타깃 감지 알림 시 배경음악을 최초 한 번만 생성하고 페이드인
+	if (BossMusicAsset)
+	{
+		if (!bStartedBossMusic)
+		{
+			bStartedBossMusic = true;
+			BossMusic = UGameplayStatics::SpawnSound2D(this, BossMusicAsset);
+			BossMusic->FadeIn(1.f);
+		}
 	}
 }
 
@@ -45,5 +58,11 @@ void ASLBoss::OnDeath()
 	if (BossHealthBarWidget)
 	{
 		BossHealthBarWidget->SetVisibility(ESlateVisibility::Hidden);
+	}
+	
+	// 보스 사망 시 배경음악의 볼륨을 서서히 낮춘 뒤 재생 종료
+	if (IsValid(BossMusic))
+	{
+		BossMusic->FadeOut(2.f, 0);
 	}
 }

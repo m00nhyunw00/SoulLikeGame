@@ -22,7 +22,8 @@ public class SoulLikeGame : ModuleRules
 				"InputCore",		// 기본 입력 타입
 				"EnhancedInput",	// 향상된 입력 시스템
 				"GameplayTags",		// 게임플레이 태그 시스템
-				"AnimGraphRuntime"	// CalculateDirection 등 런타임 애니메이션 유틸리티
+				"AnimGraphRuntime",	// CalculateDirection 등 런타임 애니메이션 유틸리티
+				"NavigationSystem"	// 내비게이션 기반 경로 탐색과 이동 지점 조회
 			});
 
 		// 이 모듈의 내부 구현에서만 사용할 비공개 의존성

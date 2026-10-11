@@ -21,6 +21,18 @@ protected:
 	// 타깃 감지와 사망 시 표시 여부를 제어할 위젯 인스턴스
 	UPROPERTY()
 	USLBossHealthBarWidget* BossHealthBarWidget;
+	
+protected:
+	// 보스 전투 배경음악으로 재생할 사운드 에셋
+	UPROPERTY(EditAnywhere)
+	USoundWave* BossMusicAsset;
+	
+	// 배경음악 재생 컴포넌트
+	UPROPERTY()
+	UAudioComponent* BossMusic;
+	
+	// 반복되는 타깃 감지 알림에 의한 배경음악 중복 생성 방지
+	bool bStartedBossMusic = false;
 
 public:
 	virtual void SeeTarget(AActor* InTargetActor) override;
