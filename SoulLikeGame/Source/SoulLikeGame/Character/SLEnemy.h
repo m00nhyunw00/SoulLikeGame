@@ -153,8 +153,8 @@ public:
 	// Notify의 주·보조 타격 판정 요청을 현재 무기로 중계
 	virtual void ActivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) override;
 	virtual void DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) override;
-	// 공격 태그에 맞는 몽타주를 무작위 재생하고 종료 델리게이트 연결
-	virtual void PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate) override;
+	// 공격 몽타주 재생과 종료 델리게이트 연결 성공 여부 반환
+	virtual bool PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate) override;
 	// 공격이 패링당했을 때 경직 반응과 지연 복구 시작
 	virtual void Parried() override;
 	

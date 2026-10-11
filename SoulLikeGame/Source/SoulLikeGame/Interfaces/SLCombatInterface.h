@@ -21,8 +21,10 @@ public:
 	virtual void ActivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) = 0;
 	virtual void DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) = 0;
 
-	// 공격 태그와 몽타주 종료 델리게이트를 전달하는 확장 지점; 기본 구현은 동작 없음
-	virtual void PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate) {}
+	// 공격 시작 성공 여부 반환; 미구현 캐릭터는 실패로 처리
+	virtual bool PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate) { return false; }
 	// 공격이 패링당했을 때 피격 반응을 요청하는 확장 지점; 기본 구현은 동작 없음
 	virtual void Parried() {}
+	// 무적 판정 활성화/비활성화 지점; 기본 구현은 동작 없음
+	virtual void ToggleIFrames(const bool bEnabled) {}
 };

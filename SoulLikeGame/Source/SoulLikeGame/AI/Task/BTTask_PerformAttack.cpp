@@ -44,10 +44,13 @@ EBTNodeResult::Type UBTTask_PerformAttack::ExecuteTask(UBehaviorTreeComponent& O
 			FinishLatentTask(OwnerComp, EBTNodeResult::Succeeded);
 		});
 		
-		// 캐릭터별 공격 구현에 공격 태그와 종료 콜백 전달
-		CombatInterface->PerformAttack(AttackTypeTag, MontageEndedDelegate);
+		// 공격 시작 실패 시 종료 콜백 대기 없이 태스크 실패 처리
+		if (!CombatInterface->PerformAttack(AttackTypeTag, MontageEndedDelegate))
+		{
+			return EBTNodeResult::Failed;
+		}
 		
-		// 종료 콜백에서 FinishLatentTask를 호출할 때까지 실행 상태 유지
+		// 재생에 성공한 공격만 종료 콜백까지 실행 상태 유지
 		return EBTNodeResult::InProgress;
 	}
 	

@@ -202,6 +202,9 @@ protected:
 	// 마지막 피격 시 계산한 공격자의 방어 허용 방향 포함 여부
 	bool bFacingEnemy = false;
 	
+	// 무적 프레임 활성화 여부
+	bool bEnabledIFrame = false;
+	
 public:
 	ASLCharacter();
 
@@ -254,6 +257,15 @@ private:
 	// 사망 처리와 래그돌 충격의 중복 실행 방지
 	bool bDeathHandled = false;
 	
+	// 넉백으로 인한 구르기 차단 여부
+	bool bKnockbackRollLocked = false;
+
+	// 넘어진 이후 구르기 허용까지의 추가 대기 시간
+	float KnockbackRecoveryDelay = 0.f;
+
+	// 넉백 후 구르기 허용까지의 타이머
+	FTimerHandle KnockbackRecoveryTimer;
+	
 protected:
 	// 래그돌 전환 후 마지막 피격 부위에 한 번만 충격을 준다.
 	void ApplyDeathImpulse();
@@ -267,6 +279,9 @@ protected:
 	
 	// 질주 여부 조회
 	FORCEINLINE bool IsSprinting() const { return bSprinting; }
+	
+	// 무적 상태 여부 조회
+	FORCEINLINE bool CanReceiveDamage() const { return !bEnabledIFrame; }
 	
 	// Axis2D 입력을 카메라 기준 이동 방향으로 변환
 	void Move(const FInputActionValue& Values);
@@ -357,4 +372,13 @@ public:
 	// 전투 인터페이스의 타격 판정 요청을 캐릭터의 주 무기로 중계
 	virtual void ActivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) override;
 	virtual void DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionType) override;
+	virtual void ToggleIFrames(const bool bEnabled) override;
+	
+public:
+	// 넘어짐 완료 Notify에서 거리별 회복 대기 시작
+	void OnKnockdownLanded();
+
+protected:
+	// 넉백 회복 대기 종료 후 구르기 허용
+	void UnlockKnockbackRoll();
 };

@@ -385,7 +385,7 @@ void ASLEnemy::HitReaction(const AActor* Attacker, float DamageAmount)
 	// 피해량과 무기 배율을 반영한 스턴 확률을 유효 범위로 제한
 	const float BaseStunChance = FMath::Clamp((StunnedRate + FMath::Max(0.f, DamageAmount) * StunChancePerDamage) * StunMultiplier,0.f,100.f);
 	// 피격 대상이 보스인 경우 최종 스턴 확률 반감
-	const float FinalStunChance = BaseStunChance * (IsA<ASLBoss>() ? 0.3f : 1.f);
+	const float FinalStunChance = BaseStunChance * (IsA<ASLBoss>() ? 0.5f : 1.f);
 	
 	// 최종 확률에 따른 추가 스턴 적용
 	float StunnedDelay = 0.f;
@@ -459,45 +459,62 @@ void ASLEnemy::DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisionTyp
 	}
 }
 
-void ASLEnemy::PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate)
+bool ASLEnemy::PerformAttack(FGameplayTag& AttackTypeTag, FOnMontageEnded& MontageEndedDelegate)
 {
 	check(StateComponent);
 	check(CombatComponent);
 	check(AttributeComponent);
 	
-	// 피격 스턴 중에는 공격 상태 전환과 몽타주 재생 요청 차단
+	// 스턴·패링·사망 중에는 공격 시작 실패 반환
 	FGameplayTagContainer CheckTags;
 	CheckTags.AddTag(SLGameplayTags::Character_State_Stunned);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Parried);
+	CheckTags.AddTag(SLGameplayTags::Character_State_Death);
 
 	if (StateComponent->IsCurrentStateEqualToAny(CheckTags))
 	{
-		return;
+		return false;
 	}
 
-	if (const ASLWeapon* Weapon = CombatComponent->GetMainWeapon())
+	// 무기와 재생 대상을 확인한 뒤 공격 상태 및 비용 반영
+	const ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
+	if (!IsValid(Weapon))
 	{
-		// 공격 상태와 데미지 배율 계산용 공격 종류 기록 후 스태미나 회복 중단
-		StateComponent->SetState(SLGameplayTags::Character_State_Attacking);
-		CombatComponent->SetLastAttackType(AttackTypeTag);
-		AttributeComponent->ToggleStaminaRegeneration(false);
-		
-		if (UAnimMontage* Montage = Weapon->GetRandomMontageForTag(AttackTypeTag))
-		{
-			if (UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance())
-			{
-				// 종료 콜백 연결에 앞서 공격 몽타주 재생
-				AnimInstance->Montage_Play(Montage);
-				// 몽타주 인자 생략으로 모든 활성 몽타주의 종료 델리게이트 설정
-				AnimInstance->Montage_SetEndDelegate(MontageEndedDelegate);
-			}
-		}
-		
-		// 공격 종류별 스태미나 차감 후 지연 회복 예약
-		const float StaminaCost = Weapon->GetStaminaCost(AttackTypeTag);
-		AttributeComponent->DecreaseStamina(StaminaCost);
-		AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
+		return false;
 	}
+
+	UAnimMontage* Montage = Weapon->GetRandomMontageForTag(AttackTypeTag);
+	if (!IsValid(Montage))
+	{
+		return false;
+	}
+
+	UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (!IsValid(AnimInstance))
+	{
+		return false;
+	}
+
+	// 재생 실패 시 종료 콜백을 기다리는 BT 태스크의 무한 대기 방지
+	if (AnimInstance->Montage_Play(Montage) <= 0.f)
+	{
+		return false;
+	}
+
+	// 이번 공격 몽타주에만 태스크 종료 콜백 연결
+	AnimInstance->Montage_SetEndDelegate(MontageEndedDelegate, Montage);
+
+	// 재생에 성공한 공격의 상태와 데미지 배율 계산용 공격 종류 기록
+	StateComponent->SetState(SLGameplayTags::Character_State_Attacking);
+	CombatComponent->SetLastAttackType(AttackTypeTag);
+	AttributeComponent->ToggleStaminaRegeneration(false);
+
+	// 공격 종류별 스태미나 차감 후 지연 회복 예약
+	const float StaminaCost = Weapon->GetStaminaCost(AttackTypeTag);
+	AttributeComponent->DecreaseStamina(StaminaCost);
+	AttributeComponent->ToggleStaminaRegeneration(true, 1.5f);
+
+	return true;
 }
 
 void ASLEnemy::Parried()

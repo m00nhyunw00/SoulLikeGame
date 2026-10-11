@@ -3,6 +3,7 @@
 
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "EnhancedPlayerInput.h"
 #include "SLEnemy.h"
 #include "Blueprint/UserWidget.h"
 #include "Camera/CameraComponent.h"
@@ -11,6 +12,7 @@
 #include "Components/SLCombatComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/InputSettings.h"
+#include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "UI/SLPlayerHUDWidget.h"
 #include "SLGameplayTags.h"
@@ -201,109 +203,6 @@ bool ASLCharacter::IsDeath() const
 	return StateComponent->IsCurrentStateEqualToAny(CheckTags);
 }
 
-// float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
-// {
-// 	check(AttributeComponent)
-// 	check(StateComponent)
-// 	
-// 	// 사망 처리 이후 추가 타격에 따른 사망 충격 중복 적용 방지
-// 	if (bDeathHandled)
-// 	{
-// 		return 0.f;
-// 	}
-//
-// 	// 피해 처리 전 음용 중인 포션 액터 제거
-// 	InterruptWhileDrinking();
-//
-// 	// 부모의 데미지 처리 결과를 체력 차감량으로 사용
-// 	const float ActualDamage = Super::TakeDamage(Damage, DamageEvent, EventInstigator, DamageCauser);
-// 	if (ActualDamage <= 0.f)
-// 	{
-// 		return ActualDamage;
-// 	}
-//
-// 	const FPointDamageEvent* PointDamageEvent = DamageEvent.IsOfType(FPointDamageEvent::ClassID) ? static_cast<const FPointDamageEvent*>(&DamageEvent) : nullptr;
-// 	const AActor* Attacker = EventInstigator ? EventInstigator->GetPawn() : DamageCauser;
-//
-// 	// TakeDamageAmount 안에서 OnDeath가 즉시 호출되므로, 체력 차감 전에 이번 타격 정보 기록
-// 	// 위치 정보가 없는 데미지로 사망할 때 과거 타격 정보 재사용 방지
-// 	bHasDeathHit = PointDamageEvent && PointDamageEvent->HitInfo.GetActor() == this;
-// 	if (bHasDeathHit)
-// 	{
-// 		LastHitLocation = PointDamageEvent->HitInfo.ImpactPoint;
-// 		LastHitBoneName = PointDamageEvent->HitInfo.GetComponent() == GetMesh()
-// 			? PointDamageEvent->HitInfo.BoneName : NAME_None;
-// 		LastHitDirection = PointDamageEvent->ShotDirection.GetSafeNormal();
-// 		// 공격 방향이 없으면 공격자 위치, 접촉면 반대 법선 순으로 보완
-// 		if (LastHitDirection.IsNearlyZero() && Attacker)
-// 		{
-// 			LastHitDirection = (GetActorLocation() - Attacker->GetActorLocation()).GetSafeNormal();
-// 		}
-// 		if (LastHitDirection.IsNearlyZero())
-// 		{
-// 			LastHitDirection = -PointDamageEvent->HitInfo.ImpactNormal.GetSafeNormal();
-// 		}
-// 	}
-// 	
-// 	// 캐릭터 정면과 공격자 방향의 내적으로 방어 허용 방향 판정
-// 	bFacingEnemy = UKismetMathLibrary::InRange_FloatFloat(GetDotProductTo(EventInstigator->GetPawn()), -0.1f, 1.f);
-// 	
-// 	// 패링 성공 시 체력 차감과 일반 피격 반응 생략
-// 	if (ParriedAttackSucceed())
-// 	{
-// 		// 공격자의 패링 피격 반응을 전투 인터페이스로 요청
-// 		if (ISLCombatInterface* CombatInterface = Cast<ISLCombatInterface>(EventInstigator->GetPawn()))
-// 		{
-// 			CombatInterface->Parried();
-// 			
-// 			ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon();
-// 			
-// 			if (IsValid(MainWeapon))
-// 			{
-// 				// 플레이어 무기 위치에 방어 타격 효과를 재사용해 패링 성공 연출
-// 				FVector Location = MainWeapon->GetActorLocation();
-// 				ShieldBlockingEffect(Location);
-// 			}
-// 		}
-// 		
-// 		return ActualDamage;
-// 	}
-// 	
-// 	const bool bBlocked = CanPerformBlocking();
-// 	
-// 	// 방어 조건 충족 시 체력 피해 대신 스태미나 비용 적용
-// 	if (bBlocked)
-// 	{
-// 		AttributeComponent->TakeDamageAmount(0.f);
-// 		// 스태미나 차감
-// 		AttributeComponent->DecreaseStamina(20.f);
-// 		StateComponent->SetState(SLGameplayTags::Character_State_Blocking);
-// 	}
-// 	else
-// 	{
-// 		AttributeComponent->TakeDamageAmount(ActualDamage);
-// 		StateComponent->SetState(SLGameplayTags::Character_State_Hit);
-// 	}
-//
-// 	// 피격·방어 타격 연출 중 일반 이동 입력 차단
-// 	StateComponent->ToggleMovementInput(false);
-// 	
-// 	// 이벤트 타입 확인 후 포인트 데미지의 히트 정보 접근
-// 	if (PointDamageEvent)
-// 	{
-// 		// 실제 접촉 지점에 타격 효과 재생
-// 		ImpactEffect(PointDamageEvent->HitInfo.ImpactPoint, bBlocked);
-// 		
-// 		// 사망한 프레임에 래그돌 위로 피격 몽타주 재생 방지
-// 		if (!bDeathHandled && Attacker)
-// 		{
-// 			HitReaction(Attacker, bBlocked, EDamageType::HitBack);
-// 		}
-// 	}
-// 	
-// 	return ActualDamage;
-// }
-
 float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
 {
     check(AttributeComponent)
@@ -323,6 +222,11 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
     {
         return ActualDamage;
     }
+	
+	if (!CanReceiveDamage())
+	{
+		return ActualDamage;
+	}
 
     AActor* Attacker = EventInstigator ? EventInstigator->GetPawn() : nullptr;
     if (!Attacker)
@@ -472,11 +376,40 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
     StateComponent->SetState(bBlocked ? SLGameplayTags::Character_State_Blocking : SLGameplayTags::Character_State_Hit);
     StateComponent->ToggleMovementInput(false);
 
-    // 포인트 피격과 범위 넉백 반응 분기
-    if (bHasImpactEffect && Attacker)
-    {
-        HitReaction(Attacker, bBlocked, HitDamageType);
-    }
+	// 포인트 피격과 범위 넉백 반응 분기
+	if (bHasImpactEffect && Attacker)
+	{
+		if (!bBlocked && HitDamageType == EDamageType::KnockBack)
+		{
+			// 이번 범위 공격의 중심과 반경 조회
+			const FRadialDamageEvent* RadialDamageEvent = static_cast<const FRadialDamageEvent*>(&DamageEvent);
+
+			const float DistanceFromCenter = FVector::Distance(GetActorLocation(), RadialDamageEvent->Origin);
+
+			const float DamageRadius = RadialDamageEvent->Params.GetMaxRadius();
+
+			// 중심에서 맞았을 때 넘어짐 완료 이후 추가로 기다릴 최대 시간
+			constexpr float MaxRecoveryDelay = 1.f;
+
+			// 중심은 0, 범위 가장자리는 1
+			const float DistanceRatio = FMath::Clamp(DistanceFromCenter / FMath::Max(DamageRadius, 1.f),0.f,1.f);
+
+			// 중심에 가까울수록 추가 대기 시간 증가
+			KnockbackRecoveryDelay = FMath::Lerp(MaxRecoveryDelay, 0.f, DistanceRatio);
+			
+			// 범위 공격 중심에서 플레이어로 향하는 수평 넉백 방향
+			const FVector KnockbackDirection = LastHitDirection.GetSafeNormal2D();
+
+			if (!KnockbackDirection.IsNearlyZero())
+			{
+				// 뒤로 넘어지는 모션이 공격 중심 바깥쪽으로 진행하도록 정면 정렬
+				const FRotator FacingRotation = (-KnockbackDirection).Rotation();
+				SetActorRotation(FRotator(0.f, FacingRotation.Yaw, 0.f));
+			}
+		}
+
+		HitReaction(Attacker, bBlocked, HitDamageType);
+	}
 
     return ActualDamage;
 }
@@ -666,7 +599,11 @@ void ASLCharacter::HitReaction(const AActor* Attacker, bool bBlocked, const EDam
 			// 공격자 방향과 무관하게 넉백 태그에 등록된 몽타주 선택
 			if (UAnimMontage* HitReactAnimMontage = CombatComponent->GetMainWeapon()->GetMontageForTag(SLGameplayTags::Character_Action_KnockBackHit))
 			{
-				PlayAnimMontage(HitReactAnimMontage);
+				// 이전 넉백의 회복 예약 제거
+				GetWorldTimerManager().ClearTimer(KnockbackRecoveryTimer);
+
+				// 몽타주 재생에 성공한 경우에만 구르기 차단
+				bKnockbackRollLocked = PlayAnimMontage(HitReactAnimMontage) > 0.f;
 			}
 		}
 	}
@@ -813,6 +750,25 @@ void ASLCharacter::Rolling()
 	// 필요한 스태미나를 보유한 경우에만 구르기 시작
 	if (AttributeComponent->CheckHasEnoughStamina(15.f))
 	{
+		// 구르기 시작 시 현재 이동 입력을 카메라 기준 수평 방향으로 변환
+		if (const APlayerController* PlayerController = Cast<APlayerController>(Controller))
+		{
+			if (const UEnhancedPlayerInput* PlayerInput = Cast<UEnhancedPlayerInput>(PlayerController->PlayerInput))
+			{
+				if (MoveAction)
+				{
+					const FVector2D MovementInput = PlayerInput->GetActionValue(MoveAction).Get<FVector2D>();
+					if (!MovementInput.IsNearlyZero())
+					{
+						const FRotator CameraYaw(0.f, PlayerController->GetControlRotation().Yaw, 0.f);
+						const FVector RollDirection = CameraYaw.RotateVector(FVector(MovementInput.Y, MovementInput.X, 0.f));
+						// 일반 이동의 회전 보간 없이 입력 방향으로 정렬 후 몽타주 재생
+						SetActorRotation(FRotator(0.f, RollDirection.Rotation().Yaw, 0.f));
+					}
+				}
+			}
+		}
+
 		// 구르기 처리 중 스태미나 회복 중단
 		AttributeComponent->ToggleStaminaRegeneration(false);
 
@@ -1238,6 +1194,11 @@ bool ASLCharacter::CanPerformParry() const
 
 bool ASLCharacter::CanRolling() const
 {
+	if (bKnockbackRollLocked)
+	{
+		return false;
+	}
+	
 	// 구르기 재입력과 일반 행동·포션 음용 중 구르기 진입 차단
 	FGameplayTagContainer CheckTags;
 	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
@@ -1272,6 +1233,7 @@ bool ASLCharacter::CanDrinkPotion() const
 	CheckTags.AddTag(SLGameplayTags::Character_State_Hit);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Parrying);
 	CheckTags.AddTag(SLGameplayTags::Character_State_Rolling);
+	CheckTags.AddTag(SLGameplayTags::Character_State_DrinkingPotion);
 
 	return PotionInventoryComponent->GetPotionQuantity() > 0 && StateComponent->IsCurrentStateEqualToAny(CheckTags) == false;
 }
@@ -1343,4 +1305,35 @@ void ASLCharacter::DeactivateWeaponCollision(EWeaponCollisionType WeaponCollisio
 {
 	// Notify 구간 종료에 맞춰 지정된 판정만 중단
 	CombatComponent->GetMainWeapon()->DeactivateCollision(WeaponCollisionType);
+}
+
+void ASLCharacter::ToggleIFrames(const bool bEnabled)
+{
+	bEnabledIFrame = bEnabled;
+}
+
+void ASLCharacter::OnKnockdownLanded()
+{
+	if (!bKnockbackRollLocked || bDeathHandled)
+	{
+		return;
+	}
+
+	GetWorldTimerManager().ClearTimer(KnockbackRecoveryTimer);
+
+	// 가장자리 피격 등 추가 대기가 없으면 즉시 구르기 허용
+	if (KnockbackRecoveryDelay <= 0.f)
+	{
+		UnlockKnockbackRoll();
+		return;
+	}
+
+	// 넘어짐 완료 시점부터 거리별 추가 대기 시작
+	GetWorldTimerManager().SetTimer(KnockbackRecoveryTimer,this,&ASLCharacter::UnlockKnockbackRoll,KnockbackRecoveryDelay,false);
+}
+
+void ASLCharacter::UnlockKnockbackRoll()
+{
+	GetWorldTimerManager().ClearTimer(KnockbackRecoveryTimer);
+	bKnockbackRollLocked = false;
 }
