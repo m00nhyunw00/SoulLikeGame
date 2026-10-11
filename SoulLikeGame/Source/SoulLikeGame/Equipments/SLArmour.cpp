@@ -2,6 +2,7 @@
 
 #include "Components/SLAttributeComponent.h"
 #include "Components/SLCombatComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
 
 class USLCombatComponent;
@@ -29,6 +30,7 @@ void ASLArmour::EquipItem()
 		CombatComponent->SetArmour(this);
 		
 		AttachToOwner(NAME_None);
+		SetOwnerHairVisibility(false);
 	}
 	
 	// 장착한 방어구의 방어력을 소유 캐릭터 능력치에 합산
@@ -41,6 +43,7 @@ void ASLArmour::EquipItem()
 void ASLArmour::UnequipItem()
 {
 	Super::UnequipItem();
+	SetOwnerHairVisibility(true);
 	
 	// 해제할 방어구의 기여분을 소유 캐릭터 방어력에서 차감
 	if (USLAttributeComponent* AttributeComponent = GetOwner()->GetComponentByClass<USLAttributeComponent>())
@@ -59,6 +62,37 @@ void ASLArmour::UnequipItem()
 	
 	// 부모 기준의 상대 Transform 값을 유지하며 부착 해제
 	DetachFromActor(FDetachmentTransformRules::KeepRelativeTransform);
+}
+
+void ASLArmour::SetOwnerHairVisibility(bool bVisible) const
+{
+	if (ArmourType != EArmourType::Helmet)
+	{
+		return;
+	}
+
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	if (!Character || !Character->GetMesh())
+	{
+		return;
+	}
+
+	// 캐릭터 Mesh 아래 Face에 부착된 Hair 컴포넌트만 표시 전환
+	for (USceneComponent* Face : Character->GetMesh()->GetAttachChildren())
+	{
+		if (!IsValid(Face) || Face->GetFName() != FName(TEXT("Face")))
+		{
+			continue;
+		}
+
+		for (USceneComponent* Hair : Face->GetAttachChildren())
+		{
+			if (IsValid(Hair) && Hair->GetFName() == FName(TEXT("Hair")))
+			{
+				Hair->SetVisibility(bVisible);
+			}
+		}
+	}
 }
 
 void ASLArmour::AttachToOwner(FName SocketName)

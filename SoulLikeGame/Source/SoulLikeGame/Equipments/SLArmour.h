@@ -20,6 +20,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment | Armour")
 	float DefenseAmount = 0.f;
 
+	// 헬멧 장착 여부에 따른 소유 캐릭터의 머리카락 표시 전환
+	void SetOwnerHairVisibility(bool bVisible) const;
+
 public:
 	ASLArmour();
 	
