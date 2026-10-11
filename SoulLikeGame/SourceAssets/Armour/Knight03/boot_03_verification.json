@@ -1,0 +1,52 @@
+{
+  "static": "/Game/_Assets/Armour/Meshes/SM_boot_03",
+  "skeletal": "/Game/_Assets/Armour/Meshes/SKM_boot_03",
+  "static_skeletal_vertex_max_error_cm": 0.0,
+  "static_skeletal_triangles_equal": true,
+  "bone_hierarchy_and_bind_pose_match": true,
+  "max_bind_translation_error_cm": 0.0,
+  "weight_max_sum_error": 4.470348358154297e-08,
+  "unweighted_vertices": 0,
+  "cross_side_influences": 0,
+  "max_influences": 4,
+  "materials": [
+    "Edge",
+    "RefBoots"
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "static_triangles": 9400,
+      "skeletal_triangles": 9400
+    },
+    {
+      "lod": 1,
+      "static_triangles": 3759,
+      "skeletal_triangles": 2348
+    },
+    {
+      "lod": 2,
+      "static_triangles": 1315,
+      "skeletal_triangles": 1173
+    },
+    {
+      "lod": 3,
+      "static_triangles": 517,
+      "skeletal_triangles": 587
+    }
+  ],
+  "tangents": [
+    {
+      "type": "static",
+      "invalid": 0
+    },
+    {
+      "type": "skeletal",
+      "invalid": 0
+    }
+  ],
+  "preexisting_reference_cross_side_vertices": 0,
+  "unexpected_cross_side_vertices": 0,
+  "convex_collision_count": 0,
+  "physics_asset": "None"
+}

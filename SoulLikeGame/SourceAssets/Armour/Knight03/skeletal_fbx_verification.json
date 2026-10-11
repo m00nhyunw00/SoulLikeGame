@@ -1,0 +1,47 @@
+{
+  "helmet": {
+    "file": "SKM_helmet_03.fbx",
+    "vertices": 159792,
+    "triangles": 242004,
+    "bones": 341,
+    "fbx_root_node": "root",
+    "weight_max_error": 0,
+    "unweighted_vertices": 0
+  },
+  "knight": {
+    "file": "SKM_knight_03.fbx",
+    "vertices": 38888,
+    "triangles": 57412,
+    "bones": 149,
+    "fbx_root_node": "root",
+    "weight_max_error": 5.21540641784668e-08,
+    "unweighted_vertices": 0
+  },
+  "pants": {
+    "file": "SKM_pants_03.fbx",
+    "vertices": 53726,
+    "triangles": 78624,
+    "bones": 149,
+    "fbx_root_node": "root",
+    "weight_max_error": 4.470348358154297e-08,
+    "unweighted_vertices": 0
+  },
+  "glove": {
+    "file": "SKM_glove_03.fbx",
+    "vertices": 72489,
+    "triangles": 103436,
+    "bones": 70,
+    "fbx_root_node": "root",
+    "weight_max_error": 4.6566128730773926e-08,
+    "unweighted_vertices": 0
+  },
+  "boot": {
+    "file": "SKM_boot_03.fbx",
+    "vertices": 6535,
+    "triangles": 9400,
+    "bones": 149,
+    "fbx_root_node": "root",
+    "weight_max_error": 4.470348358154297e-08,
+    "unweighted_vertices": 0
+  }
+}

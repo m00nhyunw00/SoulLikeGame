@@ -1,0 +1,46 @@
+[
+  {
+    "lod": 0,
+    "parts": [
+      "Boots",
+      "Pants",
+      "Chest",
+      "Helmet",
+      "Gloves"
+    ],
+    "camera_distance_cm": 492.09
+  },
+  {
+    "lod": 1,
+    "parts": [
+      "Boots",
+      "Pants",
+      "Chest",
+      "Helmet",
+      "Gloves"
+    ],
+    "camera_distance_cm": 492.09
+  },
+  {
+    "lod": 2,
+    "parts": [
+      "Boots",
+      "Pants",
+      "Chest",
+      "Helmet",
+      "Gloves"
+    ],
+    "camera_distance_cm": 492.09
+  },
+  {
+    "lod": 3,
+    "parts": [
+      "Boots",
+      "Pants",
+      "Chest",
+      "Helmet",
+      "Gloves"
+    ],
+    "camera_distance_cm": 492.09
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "static": "/Game/_Assets/Armour/Meshes/SM_pants_03",
+  "skeletal": "/Game/_Assets/Armour/Meshes/SKM_pants_03",
+  "static_skeletal_vertex_max_error_cm": 1.0986328220496944e-06,
+  "static_skeletal_triangles_equal": true,
+  "bone_hierarchy_and_bind_pose_match": true,
+  "max_bind_translation_error_cm": 0.0,
+  "weight_max_sum_error": 4.470348358154297e-08,
+  "unweighted_vertices": 0,
+  "cross_side_influences": 8,
+  "max_influences": 12,
+  "materials": [
+    "Steel",
+    "Gold",
+    "Edge",
+    "RefPants"
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "static_triangles": 78624,
+      "skeletal_triangles": 78624
+    },
+    {
+      "lod": 1,
+      "static_triangles": 31449,
+      "skeletal_triangles": 19654
+    },
+    {
+      "lod": 2,
+      "static_triangles": 11008,
+      "skeletal_triangles": 9826
+    },
+    {
+      "lod": 3,
+      "static_triangles": 4325,
+      "skeletal_triangles": 4912
+    }
+  ],
+  "tangents": [
+    {
+      "type": "static",
+      "invalid": 0
+    },
+    {
+      "type": "skeletal",
+      "invalid": 0
+    }
+  ],
+  "preexisting_reference_cross_side_vertices": 8,
+  "unexpected_cross_side_vertices": 0,
+  "convex_collision_count": 0,
+  "physics_asset": "None"
+}

@@ -1,0 +1,124 @@
+{
+  "unit": "cm",
+  "revision": "photo_harness_v21",
+  "parts": {
+    "helmet": {
+      "static": "SM_helmet_03",
+      "skeletal": "SKM_helmet_03",
+      "rig_reference": "/Game/_Assets/Characters/MetaHumans/Nasim_High/Body/SKM_Nasim_BodyMesh",
+      "rig_reference_key": "body",
+      "skeleton": "/Game/_Assets/Characters/MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel",
+      "offset": [
+        0,
+        0,
+        155.7938385
+      ],
+      "vertices": 123298,
+      "triangles": 244460,
+      "materials": [
+        "Steel",
+        "Gold",
+        "DarkSteel",
+        "Leather",
+        "Mail",
+        "Edge"
+      ],
+      "components": 492
+    },
+    "knight": {
+      "static": "SM_knight_03",
+      "skeletal": "SKM_knight_03",
+      "rig_reference": "/Game/_Assets/Armour/Meshes/SKM_knight_01",
+      "rig_reference_key": "chest",
+      "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5",
+      "offset": [
+        0,
+        0,
+        117.144
+      ],
+      "vertices": 31378,
+      "triangles": 58938,
+      "materials": [
+        "Steel",
+        "Gold",
+        "DarkSteel",
+        "Leather",
+        "Mail",
+        "Edge",
+        "RefChest"
+      ],
+      "components": 23
+    },
+    "glove": {
+      "static": "SM_glove_03",
+      "skeletal": "SKM_glove_03",
+      "rig_reference": "/Game/_Assets/Armour/Meshes/SKM_glove_01",
+      "rig_reference_key": "gloves",
+      "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5",
+      "offset": [
+        0,
+        0,
+        102.889
+      ],
+      "vertices": 52594,
+      "triangles": 103436,
+      "materials": [
+        "Steel",
+        "Gold",
+        "DarkSteel",
+        "Leather",
+        "Mail",
+        "Edge"
+      ],
+      "components": 57
+    },
+    "pants": {
+      "static": "SM_pants_03",
+      "skeletal": "SKM_pants_03",
+      "rig_reference": "/Game/_Assets/Armour/Meshes/SKM_pants_05",
+      "rig_reference_key": "pants",
+      "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5",
+      "offset": [
+        0,
+        0,
+        62.502
+      ],
+      "vertices": 41588,
+      "triangles": 79008,
+      "materials": [
+        "Steel",
+        "Gold",
+        "DarkSteel",
+        "Leather",
+        "Mail",
+        "Edge",
+        "RefPants"
+      ],
+      "components": 77
+    },
+    "boot": {
+      "static": "SM_boot_03",
+      "skeletal": "SKM_boot_03",
+      "rig_reference": "/Game/_Assets/Armour/Meshes/SKM_boot_04",
+      "rig_reference_key": "boots",
+      "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "vertices": 5617,
+      "triangles": 9800,
+      "materials": [
+        "Steel",
+        "Gold",
+        "DarkSteel",
+        "Leather",
+        "Mail",
+        "Edge",
+        "RefBoots"
+      ],
+      "components": 3
+    }
+  }
+}

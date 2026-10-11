@@ -1,0 +1,69 @@
+{
+  "revision": "photo_harness_v21_final_lod",
+  "status": "PASSED_SAMPLED_VISUAL_AND_TECHNICAL_REVIEW",
+  "additional_final_review": {
+    "date_local": "2026-10-12",
+    "fresh_pie_review_after_saving": true,
+    "reviewed_by": "Codex, using actual saved Unreal screenshots",
+    "result": "All five parts accepted in the recorded views and representative poses. The revised lowest glove LOD retains black underglove coverage in idle and both fist poses; no skin is visible through the hand plates in these checks.",
+    "distance_detail": "Lowest LOD intentionally simplifies fine feathers and plate edges; normal close views use LOD0. LOD3 was additionally forced in hand close-ups to check coverage.",
+    "unmodified_unreal_images": 39
+  },
+  "reference_image": "ReferenceBasis/concept.jpg",
+  "reference_equipment": {
+    "BP_Chest2": "SKM_knight_01",
+    "BP_Pants2": "SKM_pants_05",
+    "BP_Boots2": "SKM_boot_04",
+    "BP_Gloves2": "SKM_glove_01"
+  },
+  "deliverables": {"static_meshes": 5, "skeletal_meshes": 5, "paired_hands_and_feet": true, "editable_blender": "Knight03_Construction.blend", "fbx_files": 10, "new_surface_textures": 9},
+  "visual_review": {
+    "comparison": "Actual Unreal DevMap player with the same capture camera and directional-light setup as the series-2 equipment; source photo examined separately.",
+    "views": ["front", "back", "side", "both three-quarter views", "helmet from both sides", "neck and shoulders", "legs", "five Static asset previews"],
+    "helmet": "Sharp projecting sallet peak, narrow sight opening and cheek pivots; hooked beak and slanted raptor eyes; layered curved wings and rear-swept temple feathers; crown-following front talons and rear hallux.",
+    "chest": "Original fitted harness and articulated pauldrons retain actual reference weights; curved flutes, narrow gold edging, raised overlapping gorget and continuous underarm lining.",
+    "pants": "Pointed overlapping front and rear tassets; thigh bands, smaller articulated knee fans, side straps and preserved black quilted joint coverage.",
+    "gloves": "Matched left/right fitted vambraces, swept gold bands, rolled lips, four overlapping dorsal plates, segmented finger plates and black leather undergloves.",
+    "boots": "Reference-fitted greaves with medial ridge and gilt trim; articulated pointed sabatons, ankle coverage and rear straps.",
+    "unseen_back": "Reconstructed from the front plate language and reference harness articulation; no claim of a supplied rear reference.",
+    "comparison_evidence": ["Preview/reference_full_quarter.png", "Preview/final_review_quarter.png", "Preview/final_review_back.png", "Preview/final_review_helmet.png"]
+  },
+  "issues_corrected": [
+    "Rejected first prototype replaced with measured series-2 reference geometry, bind pose and skin weights.",
+    "Rebuilt raptor head, primary feathers, coverts and temple wings; seated claws against the actual crown surface.",
+    "Raised gorget to cover the different Nasim neck bind; Face and Body remain visible.",
+    "Expanded only the new chest underarm lining after a raised-arm attack close-up revealed a skin triangle.",
+    "Rebuilt gauntlets around the measured reference hands and forearms, added overlap and clearance, and retained the underlying weighted glove surface.",
+    "Replaced aggressive automatic glove reduction with dedicated coverage-preserving LOD settings after an LOD3 hand test exposed skin."
+  ],
+  "runtime_validation": {
+    "player": "Existing BP_Player in disposable PIE",
+    "attachment": "Identity relative transform, NAME_None, SetLeaderPoseComponent(Body)",
+    "body_visible": true,
+    "face_visible": true,
+    "hair_visible": false,
+    "other_grooms": "Original visibility retained, including beard and mustache",
+    "representative_poses": ["walk at 0.35 s", "run at 0.25 s", "attack at 0.30 s", "block at 0.35 s", "roll at 0.38 s"],
+    "joint_closeups": ["left fist blocking", "right fist attacking", "raised arm/elbow at attack 0.58 s", "deep knee roll", "ankle/toe walking"],
+    "maximum_sampled_leader_bone_error_cm": 0.0,
+    "lods": [0, 1, 2, 3],
+    "lod_comparison_distance_cm": 492.09,
+    "extra_lowest_lod_hand_checks": ["idle left hand", "blocking left fist", "attacking right fist"]
+  },
+  "numerical_validation": {
+    "per_part_reports": "*_03_verification.json",
+    "bind_rotation_and_scale_report": "bind_transform_verification.json",
+    "skeletal_exchange_report": "skeletal_fbx_verification.json",
+    "static_skeletal_max_position_difference_cm": 0.000002807617,
+    "maximum_weight_sum_error": 0.0000000521541,
+    "unweighted_vertices": 0,
+    "new_cross_side_influences": 0,
+    "original_reference_cross_side_weights": "Preserved only at matching original positions; not propagated to new geometry.",
+    "invalid_lod0_tangents": 0,
+    "physics_assets": "None; follows the existing worn equipment arrangement",
+    "lod0_total_triangles": 490876
+  },
+  "validation_scope": "Saved poses and inspected viewpoints, not exhaustive every-frame testing. Natural sight and lower-chin openings can reveal the visible face or beard. Cloth/leather between articulated plates is intentional. The 480x714 source is a single concept view; hidden surfaces are inferred.",
+  "permanent_blueprint_changes": false,
+  "saved_state_report": "saved_state_verification.json"
+}

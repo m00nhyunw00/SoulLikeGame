@@ -1,0 +1,54 @@
+{
+  "static": "/Game/_Assets/Armour/Meshes/SM_knight_03",
+  "skeletal": "/Game/_Assets/Armour/Meshes/SKM_knight_03",
+  "static_skeletal_vertex_max_error_cm": 2.807617192956968e-06,
+  "static_skeletal_triangles_equal": true,
+  "bone_hierarchy_and_bind_pose_match": true,
+  "max_bind_translation_error_cm": 0.0,
+  "weight_max_sum_error": 5.21540641784668e-08,
+  "unweighted_vertices": 0,
+  "cross_side_influences": 36,
+  "max_influences": 7,
+  "materials": [
+    "Steel",
+    "Gold",
+    "Edge",
+    "RefChest"
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "static_triangles": 57412,
+      "skeletal_triangles": 57412
+    },
+    {
+      "lod": 1,
+      "static_triangles": 22965,
+      "skeletal_triangles": 14351
+    },
+    {
+      "lod": 2,
+      "static_triangles": 8038,
+      "skeletal_triangles": 7175
+    },
+    {
+      "lod": 3,
+      "static_triangles": 3157,
+      "skeletal_triangles": 3588
+    }
+  ],
+  "tangents": [
+    {
+      "type": "static",
+      "invalid": 0
+    },
+    {
+      "type": "skeletal",
+      "invalid": 0
+    }
+  ],
+  "preexisting_reference_cross_side_vertices": 32,
+  "unexpected_cross_side_vertices": 0,
+  "convex_collision_count": 0,
+  "physics_asset": "None"
+}
