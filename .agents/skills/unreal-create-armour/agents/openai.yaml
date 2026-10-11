@@ -1,0 +1,4 @@
+interface:
+  display_name: "사진으로 방어구 메시 제작"
+  short_description: "사진 속 지정 부위를 플레이어용 Static·Skeletal 메시로 제작"
+  default_prompt: "$unreal-create-armour 이 사진의 투구를 기사 2번 장비 규격에 맞는 Static Mesh와 Skeletal Mesh로 만들어줘."

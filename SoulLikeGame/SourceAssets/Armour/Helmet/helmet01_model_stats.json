@@ -1,0 +1,40 @@
+{
+  "name": "SM_helmet_01",
+  "vertices": 26356,
+  "triangles": 52660,
+  "materials": [
+    "Steel",
+    "Trim",
+    "Recess",
+    "Liner"
+  ],
+  "static_to_skeletal_translation": [
+    0,
+    0,
+    155.79383344454413
+  ],
+  "bounds_static_cm": [
+    [
+      -10.77782154083252,
+      10.77782154083252
+    ],
+    [
+      -15.613506317138672,
+      10.019947052001953
+    ],
+    [
+      -6.960484504699707,
+      18.67918586730957
+    ]
+  ],
+  "vent_apertures": 20,
+  "plate_thickness_cm": 0.38,
+  "skeleton_source": "SKM_Nasim_BodyMesh",
+  "rigid_bone": "head",
+  "lower_lining_bones": [
+    "head",
+    "neck_01"
+  ],
+  "revision": "Reference silhouette, integrated crown flutes, flush connected hinges without latch, silver/brass weathered finish",
+  "fit_policy": "Natural silhouette; Face visible, Hair hidden. No artificial neck collar."
+}

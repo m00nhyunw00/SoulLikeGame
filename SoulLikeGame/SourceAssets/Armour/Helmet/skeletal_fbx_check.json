@@ -1,0 +1,11 @@
+{
+  "armature_bones": 341,
+  "meshes": [
+    {
+      "name": "SKM_helmet_01.001",
+      "vertices": 35859,
+      "triangles": 52621,
+      "invalid_weight_sums": 0
+    }
+  ]
+}

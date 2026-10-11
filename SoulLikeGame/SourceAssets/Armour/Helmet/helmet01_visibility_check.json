@@ -1,0 +1,29 @@
+{
+  "Eyebrows": {
+    "visible": true,
+    "hidden_in_game": false
+  },
+  "Eyelashes": {
+    "visible": true,
+    "hidden_in_game": false
+  },
+  "Fuzz": {
+    "visible": true,
+    "hidden_in_game": false
+  },
+  "Hair": {
+    "visible": false,
+    "hidden_in_game": false
+  },
+  "Mustache": {
+    "visible": true,
+    "hidden_in_game": false
+  },
+  "Beard": {
+    "visible": true,
+    "hidden_in_game": false
+  },
+  "Face": {
+    "visible": true
+  }
+}

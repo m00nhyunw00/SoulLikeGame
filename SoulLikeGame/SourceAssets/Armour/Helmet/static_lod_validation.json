@@ -1,0 +1,32 @@
+[
+  {
+    "shot": "skeletal_lod1",
+    "requested_lod": 1,
+    "predicted_lod": 1
+  },
+  {
+    "shot": "skeletal_lod2",
+    "requested_lod": 2,
+    "predicted_lod": 2
+  },
+  {
+    "shot": "static_front",
+    "requested_lod": 0,
+    "predicted_lod": null
+  },
+  {
+    "shot": "static_back",
+    "requested_lod": 0,
+    "predicted_lod": null
+  },
+  {
+    "shot": "static_lod1",
+    "requested_lod": 1,
+    "predicted_lod": null
+  },
+  {
+    "shot": "static_lod2",
+    "requested_lod": 2,
+    "predicted_lod": null
+  }
+]

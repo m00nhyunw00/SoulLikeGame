@@ -1,0 +1,82 @@
+{
+  "skeletal": "/Game/_Assets/Armour/Meshes/SKM_helmet_01.SKM_helmet_01",
+  "static": "/Game/_Assets/Armour/Meshes/SM_helmet_01.SM_helmet_01",
+  "skeleton": "/Game/_Assets/Characters/MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel",
+  "material_slots": [
+    [
+      "Steel",
+      "/Game/_Assets/Armour/Materials/MI_helmet_01_Steel.MI_helmet_01_Steel"
+    ],
+    [
+      "Trim",
+      "/Game/_Assets/Armour/Materials/MI_helmet_01_Trim.MI_helmet_01_Trim"
+    ],
+    [
+      "Recess",
+      "/Game/_Assets/Armour/Materials/MI_helmet_01_Recess.MI_helmet_01_Recess"
+    ],
+    [
+      "Liner",
+      "/Game/_Assets/Armour/Materials/MI_helmet_01_Liner.MI_helmet_01_Liner"
+    ]
+  ],
+  "static_skeletal_geometry_equal": true,
+  "max_weight_sum_error": 2.9802322387695312e-08,
+  "rigid_upper_vertices_invalid": 0,
+  "used_bones": [
+    "head",
+    "neck_01"
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "static_triangles": 52621,
+      "skeletal_triangles": 52621,
+      "static_vertices": 26356,
+      "skeletal_vertices": 26356
+    },
+    {
+      "lod": 1,
+      "static_triangles": 23680,
+      "skeletal_triangles": 13154,
+      "static_vertices": 22912,
+      "skeletal_vertices": 13482
+    },
+    {
+      "lod": 2,
+      "static_triangles": 9471,
+      "skeletal_triangles": 6577,
+      "static_vertices": 11493,
+      "skeletal_vertices": 7421
+    }
+  ],
+  "fit_policy": "Face visible, Hair hidden; natural silhouette with exposed actual neck.",
+  "tangent_validation": [
+    {
+      "asset": "SM_helmet_01",
+      "invalid_tangents": 0
+    },
+    {
+      "asset": "SKM_helmet_01",
+      "invalid_tangents": 0
+    }
+  ],
+  "static_collision_policy": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+  "static_convex_count": 0,
+  "physics_asset": "None",
+  "protected_files_unchanged": 161,
+  "saved_assets": [
+    "/Game/_Assets/Armour/Meshes/SM_helmet_01",
+    "/Game/_Assets/Armour/Meshes/SKM_helmet_01",
+    "/Game/_Assets/Armour/Materials/M_helmet_01",
+    "/Game/_Assets/Armour/Materials/MI_helmet_01_Steel",
+    "/Game/_Assets/Armour/Materials/MI_helmet_01_Trim",
+    "/Game/_Assets/Armour/Materials/MI_helmet_01_Recess",
+    "/Game/_Assets/Armour/Materials/MI_helmet_01_Liner",
+    "/Game/_Assets/Armour/Textures/T_helmet_01_D",
+    "/Game/_Assets/Armour/Textures/T_helmet_01_N",
+    "/Game/_Assets/Armour/Textures/T_helmet_01_ORM"
+  ],
+  "dirty_content_after": [],
+  "dirty_maps_after": []
+}
