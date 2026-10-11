@@ -134,46 +134,76 @@ def rivet(x,z,height,radius=.23):
   for p in o.data.polygons:p.material_index=1;p.use_smooth=True
   parts.append(o)
 
-# Measured original Polearm 2: radius 1.78 cm, grip sleeves at -59.5..-17.4 and 30..43.8.
-rear_shortening=8 if NUMBER==5 else 0
-lathe('Dark ash shaft',[(-103+rear_shortening,1.78),(46,1.78)],4)
-for z0,z1 in [(-59.5,-17.4),(30,43.8)]:
- lathe('Bound oval leather grip',[(z0,2.20),(z0+.45,2.33),(z1-.45,2.33),(z1,2.20)],3)
- # Narrow overlapping leather seam seated on the sleeve.
- turns=(z1-z0)/2.9;steps=int(turns*24);vs=[]
- for j in range(steps+1):
-  t=j/steps;a=2*math.pi*turns*t
-  for dz in (-.055,.055):vs.append((2.343*math.cos(a),2.343*math.sin(a),z0+(z1-z0)*t+dz))
- fs=[(2*j,2*j+1,2*j+3,2*j+2) for j in range(steps)]
- o=mesh('Leather lap seam',vs,fs,3,closed=False,smooth=True)
- # Explicit outward orientation of the open seam.
- for f in o.data.polygons:
-  if f.normal.dot(Vector((f.center.x,f.center.y,0)))<0:f.flip()
- for z in (z0-.5,z1+.5):
-  lathe('Grip ferrule',[(z-.6,2.28),(z-.3,2.59),(z+.3,2.59),(z+.6,2.28)],2)
-  lathe('Ferrule incised line',[(z-.09,2.603),(z+.09,2.603)],0)
-lathe('Shaft foot socket',[(z+rear_shortening,r) for z,r in [(-105,1.4),(-103,2.1),(-101.4,2.4),(-100.5,2.4),(-99.8,1.8)]],2)
-lathe('Tapered head socket',[(43.5,1.8),(44,2.4),(45.5,2.7),(46.5,2.4),(52,2.1),(55,1.8)],2)
-for z in (45,48.5,52):lathe('Socket turned bands',[(z-.18,2.57 if z<47 else 2.3),(z+.18,2.57 if z<47 else 2.3)],5)
-
-head_script=W/'sculpt_polearm_heads.py'
-exec(compile(head_script.read_text(),str(head_script),'exec'),globals(),globals())
+# Boss revision has its own reference-traced head, continuous metal haft and foot.
+# Polearm 4 retains its original production path below without any geometry change.
 if NUMBER==5:
- # Shorten only the tail behind the lower hand; both original grip intervals stay put.
- for ob in parts:
-  if min(v.co.z for v in ob.data.vertices)<-109 and ob.name.startswith('Matched leaf') or ob.name.startswith('Finial sculpted'):
-   for v in ob.data.vertices:v.co.z+=rear_shortening
+ boss_script=W/'rebuild_boss_polearm5.py'
+ exec(compile(boss_script.read_text(),str(boss_script),'exec'),globals(),globals())
+
+else:
+ # Measured original Polearm 2: radius 1.78 cm, grip sleeves at -59.5..-17.4 and 30..43.8.
+ rear_shortening=8 if NUMBER==5 else 0
+ lathe('Dark ash shaft',[(-103+rear_shortening,1.78),(46,1.78)],4)
+ for z0,z1 in [(-59.5,-17.4),(30,43.8)]:
+  lathe('Bound oval leather grip',[(z0,2.20),(z0+.45,2.33),(z1-.45,2.33),(z1,2.20)],3)
+  # Narrow overlapping leather seam seated on the sleeve.
+  turns=(z1-z0)/2.9;steps=int(turns*24);vs=[]
+  for j in range(steps+1):
+   t=j/steps;a=2*math.pi*turns*t
+   for dz in (-.055,.055):vs.append((2.343*math.cos(a),2.343*math.sin(a),z0+(z1-z0)*t+dz))
+  fs=[(2*j,2*j+1,2*j+3,2*j+2) for j in range(steps)]
+  o=mesh('Leather lap seam',vs,fs,3,closed=False,smooth=True)
+  # Explicit outward orientation of the open seam.
+  for f in o.data.polygons:
+   if f.normal.dot(Vector((f.center.x,f.center.y,0)))<0:f.flip()
+  for z in (z0-.5,z1+.5):
+   lathe('Grip ferrule',[(z-.6,2.28),(z-.3,2.59),(z+.3,2.59),(z+.6,2.28)],2)
+   lathe('Ferrule incised line',[(z-.09,2.603),(z+.09,2.603)],0)
+ lathe('Shaft foot socket',[(z+rear_shortening,r) for z,r in [(-105,1.4),(-103,2.1),(-101.4,2.4),(-100.5,2.4),(-99.8,1.8)]],2)
+ lathe('Tapered head socket',[(43.5,1.8),(44,2.4),(45.5,2.7),(46.5,2.4),(52,2.1),(55,1.8)],2)
+ for z in (45,48.5,52):lathe('Socket turned bands',[(z-.18,2.57 if z<47 else 2.3),(z+.18,2.57 if z<47 else 2.3)],5)
+
+ head_script=W/'sculpt_polearm_heads.py'
+ exec(compile(head_script.read_text(),str(head_script),'exec'),globals(),globals())
+ if NUMBER==5:
+  # Shorten only the tail behind the lower hand; both original grip intervals stay put.
+  for ob in parts:
+   if min(v.co.z for v in ob.data.vertices)<-109 and ob.name.startswith('Matched leaf') or ob.name.startswith('Finial sculpted'):
+    for v in ob.data.vertices:v.co.z+=rear_shortening
 
 # Shared atlas regions are selected in the Unreal material; UVs keep detail scale stable.
 for ob in parts:
+ if NUMBER==5:
+  paint=ob.data.color_attributes.new(name='SculptedFinish',type='FLOAT_COLOR',domain='CORNER')
+  finish_cache={}
  if not ob.data.uv_layers:uv=ob.data.uv_layers.new(name='UVMap')
  else:uv=ob.data.uv_layers.active
  for face in ob.data.polygons:
   for li in face.loop_indices:
    v=ob.data.vertices[ob.data.loops[li].vertex_index].co
-   if face.material_index in (3,4):u=(math.atan2(v.y,v.x)/math.tau)%1;vv=(v.z+114)/28
+   if NUMBER==5 and face.material_index>=7:
+    q=photo_point(Vector((v.x,v.z)));u=q.x/400;vv=1-q.y/460
+   elif face.material_index in (3,4) or (NUMBER==5 and v.z<43):u=(math.atan2(v.y,v.x)/math.tau)%1;vv=(v.z+114)/28
    else:u=(v.x+34)/70*.94+.03;vv=(v.z-43)/78*.94+.03
    uv.data[li].uv=(u,vv)
+   if NUMBER==5:
+    if ob.get('foot_finish'):
+     _,tone,wear=foot_surface(v.x,v.z,interpolate(left,v.z),interpolate(right,v.z))
+     if face.material_index==8:tone=max(tone,.76)
+     foot_blend=max(0,min(1,(-v.z-82)/8));foot_blend=foot_blend*foot_blend*(3-2*foot_blend)
+     root_kind=max(0,min(1,(-v.z-87)/3));root_kind=root_kind*root_kind*(3-2*root_kind)
+     if face.material_index==8:
+      foot_blend=max(0,min(1,(-v.z-92)/6));foot_blend=foot_blend*foot_blend*(3-2*foot_blend)
+      tone=(1-foot_blend)*.64+foot_blend*tone
+     paint.data[li].color=(tone,wear,foot_blend,root_kind)
+    elif face.material_index>=7:
+     key=(round(v.x,6),round(v.z,6))
+     if key not in finish_cache:
+      p=Vector((v.x,v.z));finish_cache[key]=sculpted_finish(p,distance_to_loop(p,boundary))
+     tone,wear=finish_cache[key]
+     blend=max(0,min(1,(v.z-49)/11));blend=blend*blend*(3-2*blend)
+     paint.data[li].color=((1-blend)*.76+blend*tone,(1-blend)*.16+blend*wear,blend,1)
+    else:paint.data[li].color=(1,1,1,1)
 bpy.ops.object.select_all(action='DESELECT')
 for ob in parts:ob.select_set(True)
 bpy.context.view_layer.objects.active=parts[0];bpy.ops.object.join();weapon=bpy.context.object;weapon.name=f'SM_Polearm_{NUMBER}'
@@ -183,5 +213,5 @@ mod=weapon.modifiers.new('Game triangulation','TRIANGULATE');bpy.ops.object.modi
 stats={'name':weapon.name,'scale':1,'vertices':len(weapon.data.vertices),'triangles':len(weapon.data.polygons),'bounds_cm':[[min(v.co[k] for v in weapon.data.vertices),max(v.co[k] for v in weapon.data.vertices)] for k in range(3)],'grip_intervals_cm':[[-59.5,-17.4],[30,43.8]],'shaft_radius_cm':1.78,'cutting_axis':'-X; Polearm 4 has an additional +X edge','materials':[m.name for m in mats]}
 (W/f'polearm{NUMBER}_model_stats.json').write_text(json.dumps(stats,indent=2))
 bpy.ops.wm.save_as_mainfile(filepath=str(W/f'SM_Polearm_{NUMBER}.blend'))
-bpy.ops.export_scene.fbx(filepath=str(W/f'SM_Polearm_{NUMBER}.fbx'),use_selection=True,object_types={'MESH'},global_scale=1,apply_unit_scale=True,axis_forward='-Y',axis_up='Z',use_mesh_modifiers=True,mesh_smooth_type='FACE',add_leaf_bones=False,bake_anim=False)
+bpy.ops.export_scene.fbx(filepath=str(W/f'SM_Polearm_{NUMBER}.fbx'),use_selection=True,object_types={'MESH'},global_scale=1,apply_unit_scale=True,axis_forward='-Y',axis_up='Z',use_mesh_modifiers=True,mesh_smooth_type='FACE',add_leaf_bones=False,bake_anim=False,colors_type='LINEAR' if NUMBER==5 else 'SRGB')
 print('WEAPON_COMPLETE',json.dumps(stats))

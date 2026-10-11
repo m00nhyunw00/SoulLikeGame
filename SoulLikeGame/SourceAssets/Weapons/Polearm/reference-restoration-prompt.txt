@@ -1,0 +1,6 @@
+Built-in image_gen reference restoration, 2026-10-11.
+Source: user-provided Powerwiki polearm screenshot (400 x 460).
+This generated enlargement is an interpreted guide, not recovered source detail.
+The approved shaft/foot are preserved; its blade-region values guide sculpted relief.
+
+Use case: precise-object-edit. This is a strict reference-image restoration/enlargement for studying a game weapon, NOT a redesign. Enlarge this exact low-resolution screenshot to a high-resolution clear image. Preserve the same character, weapon pose, full silhouette, relative proportions, spike positions, sculpted metal planes and existing relief design. Pay particular attention to the polearm head at upper right: recover the softly integrated sculpted metal relief and dark metal fields, not bright wires laid on a flat sheet. Preserve what is actually present. Do not add new holes, spikes, ornaments, insignia or text. Do not turn dark metal into large transparent holes. Keep the original turquoise and silver palette in this reference-only image. Preserve the composition, including the full pointed butt at bottom left and spear tip at upper right. Upscale faithfully, avoid oversharpening and invented micro ornament.

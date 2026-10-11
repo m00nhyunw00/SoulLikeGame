@@ -65,3 +65,8 @@ for number,surfaces in settings.items():
   for k,v in {'Metallic':metal,'RoughnessScale':rs,'RoughnessBias':rb,'NormalStrength':ns,'TextureDetail':detail_strength}.items():ME.set_material_instance_scalar_parameter_value(inst,k,v)
   ME.update_material_instance(inst);created.append(path)
 print('New material family',created,'boss tint',boss_tint)
+
+# Reproduce the current solid cast-brass revision after the shared family setup.
+from pathlib import Path
+boss_finish=Path(unreal.Paths.project_dir()).resolve()/'SourceAssets/Weapons/Polearm/setup_boss_polearm5_materials.py'
+exec(compile(boss_finish.read_text(),str(boss_finish),'exec'),globals(),globals())
