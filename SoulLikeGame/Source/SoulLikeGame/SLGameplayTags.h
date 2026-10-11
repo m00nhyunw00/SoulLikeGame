@@ -47,4 +47,6 @@ namespace SLGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Special);
 	// 강공격용 태그
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Heavy);
+	// 공중공격용 태그
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Character_Attack_Air);
 }

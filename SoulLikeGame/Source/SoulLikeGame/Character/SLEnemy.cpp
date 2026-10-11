@@ -5,6 +5,7 @@
 #include "BrainComponent.h"
 #include "SLGameplayTags.h"
 #include "AI/SLEnemyAIController.h"
+#include "Character/SLBoss.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SLAttributeComponent.h"
 #include "Components/SLCombatComponent.h"
@@ -381,8 +382,10 @@ void ASLEnemy::HitReaction(const AActor* Attacker, float DamageAmount)
 	// 양손 무기 공격에 스턴 확률 배율 적용
 	const float StunMultiplier = IsValid(AttackerWeapon) && AttackerWeapon->GetCombatType() == ECombatType::TwoHanded ? StunChanceBuffRate : 1.f;
 	
-	// 피해량과 무기 배율을 반영한 최종 스턴 확률
-	const float FinalStunChance = FMath::Clamp((StunnedRate + FMath::Max(0.f, DamageAmount) * StunChancePerDamage) * StunMultiplier,0.f,100.f);
+	// 피해량과 무기 배율을 반영한 스턴 확률을 유효 범위로 제한
+	const float BaseStunChance = FMath::Clamp((StunnedRate + FMath::Max(0.f, DamageAmount) * StunChancePerDamage) * StunMultiplier,0.f,100.f);
+	// 피격 대상이 보스인 경우 최종 스턴 확률 반감
+	const float FinalStunChance = BaseStunChance * (IsA<ASLBoss>() ? 0.3f : 1.f);
 	
 	// 최종 확률에 따른 추가 스턴 적용
 	float StunnedDelay = 0.f;
