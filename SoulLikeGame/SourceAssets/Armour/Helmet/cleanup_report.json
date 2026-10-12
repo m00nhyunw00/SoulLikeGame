@@ -3,6 +3,7 @@
   "editor_world": "/Game/_Game/Maps/DevMap.DevMap",
   "dirty_content": [],
   "dirty_maps": [],
-  "protected_files_unchanged": 161,
-  "temporary_state_restored_by_pie_end": true
+  "protected_files_unchanged": 269,
+  "temporary_state_restored_by_pie_end": true,
+  "fresh_play_restore_check": "fresh_pie_restore_check.json"
 }

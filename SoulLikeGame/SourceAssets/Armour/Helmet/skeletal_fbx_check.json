@@ -3,8 +3,8 @@
   "meshes": [
     {
       "name": "SKM_helmet_01.001",
-      "vertices": 35859,
-      "triangles": 52621,
+      "vertices": 36728,
+      "triangles": 52770,
       "invalid_weight_sums": 0
     }
   ]

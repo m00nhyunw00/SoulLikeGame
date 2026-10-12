@@ -45,7 +45,7 @@ ASLCharacter::ASLCharacter()
 	GetCharacterMovement()->bOrientRotationToMovement = true;
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, 500.0f, 0.0f);
 	GetCharacterMovement()->MaxWalkSpeed = 500.0f;
-	GetCharacterMovement()->MaxAcceleration = 2048.f;
+	GetCharacterMovement()->MaxAcceleration = 1500.f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2048.f;
 
 	// 컨트롤러 회전을 추종하는 3인칭 카메라 암 구성
@@ -748,7 +748,7 @@ void ASLCharacter::Rolling()
 	}
 
 	// 필요한 스태미나를 보유한 경우에만 구르기 시작
-	if (AttributeComponent->CheckHasEnoughStamina(15.f))
+	if (AttributeComponent->CheckHasEnoughStamina(10.f))
 	{
 		// 구르기 시작 시 현재 이동 입력을 카메라 기준 수평 방향으로 변환
 		if (const APlayerController* PlayerController = Cast<APlayerController>(Controller))
@@ -776,7 +776,7 @@ void ASLCharacter::Rolling()
 		StateComponent->ToggleMovementInput(false);
 
 		// 구르기 비용 차감
-		AttributeComponent->DecreaseStamina(15.f);
+		AttributeComponent->DecreaseStamina(10.f);
 
 		// 구르기 애니메이션 재생
 		PlayAnimMontage(RollingMontage);

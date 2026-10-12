@@ -19,6 +19,10 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Equipment | Mesh")
 	UMeshComponent* Mesh;
 	
+	// UI 표시 아이콘
+	UPROPERTY(EditAnywhere, Category = "Equipment")
+	UTexture2D* EquipmentIcon;
+	
 public:	
 	ASLEquipment();
 
@@ -40,4 +44,6 @@ public:
 	
 	// Owner 캐릭터의 스켈레탈 메시 소켓에 장비 부착
 	virtual void AttachToOwner(FName SocketName);
+	
+	FORCEINLINE UTexture2D* GetEquipmentIcon() const { return EquipmentIcon; }
 };

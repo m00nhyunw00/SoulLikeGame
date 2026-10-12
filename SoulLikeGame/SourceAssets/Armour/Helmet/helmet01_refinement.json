@@ -1,49 +1,146 @@
 {
+  "revision_date": "2026-10-12",
+  "git_base": "71acc487aefb56f8b640451ddc0baba47f3b9689",
   "requested_changes": [
-    "match actual knight2 shoulder plate silver, roughness and wear",
-    "thin aged gold perimeter trim like shoulder",
-    "hinge axis at overlapping visor and skull plates",
-    "remove side latch protrusion",
-    "refine reference silhouette, angular brow, cheek/chin and two vent rows",
-    "retain close natural size, keep Face visible and hide only Hair",
-    "remove artificial padded neck collar so the actual Face neck remains visible"
+    "몸통 흉갑과 어깨 판금의 중간 금속색",
+    "앞 눈썹판과 얼굴 보호대의 둥근 윤곽을 더 날카롭게 수정",
+    "뒷면 형상·금색 테두리·기존 마모 질감 유지"
   ],
-  "reference_observations": [
-    "low curved crown with forged curved ribs",
-    "separate angular brow with thin rim and narrow dark eyeslit",
-    "projecting faceplate, swept cheek line and pointed chin",
-    "two horizontal rows of rectangular breathing holes",
-    "compact pivot joining overlapping side plates",
-    "worn silver areas, bright rubbed edges and dark irregular oxidation"
+  "steel_tint_linear": [
+    0.62,
+    0.635,
+    0.62
   ],
-  "interpretation": "Unseen back retains articulated nape plates; gold trim follows the user-selected chest design, while helmet shapes follow the photograph.",
-  "shoulder_sample_srgb_median": [
-    0.404,
-    0.4,
-    0.4
+  "preserved_finish_assets": [
+    "MI_helmet_01_Liner.uasset",
+    "MI_helmet_01_Recess.uasset",
+    "MI_helmet_01_Trim.uasset",
+    "M_helmet_01.uasset",
+    "T_helmet_01_D.uasset",
+    "T_helmet_01_N.uasset",
+    "T_helmet_01_ORM.uasset"
   ],
-  "shoulder_sample_roughness_median": 0.565,
-  "geometry_policy": "No player scaling, no BP changes, exact existing skeleton and attachment convention.",
-  "protected_files_unchanged": 161,
-  "preview_images": [
-    "Preview/verified_front.png",
-    "Preview/verified_quarter.png",
-    "Preview/verified_side.png",
-    "Preview/verified_back.png",
-    "Preview/verified_full.png",
-    "Preview/verified_armour.png"
-  ],
+  "rear_surface_check": {
+    "rear_vertices_tested": 9782,
+    "max_rear_surface_deviation_cm": 0.0071536763571202755,
+    "mean_rear_surface_deviation_cm": 0.000574246195760686,
+    "tolerance_cm": 0.035
+  },
+  "reference_face_clearance": {
+    "sampled_face_vertices": 10423,
+    "vertices_under_0_35cm_clearance": 0,
+    "minimum_cm": 1.113677978515625,
+    "worst": [
+      {
+        "point": [
+          -0.6139132380485535,
+          13.33299446105957,
+          157.92665100097656
+        ],
+        "outer_plate_clearance_cm": 1.113677978515625
+      },
+      {
+        "point": [
+          -0.3419596552848816,
+          13.445538520812988,
+          157.91456604003906
+        ],
+        "outer_plate_clearance_cm": 1.1167325973510742
+      },
+      {
+        "point": [
+          -0.3402028977870941,
+          13.448651313781738,
+          158.11080932617188
+        ],
+        "outer_plate_clearance_cm": 1.134592056274414
+      },
+      {
+        "point": [
+          -0.33901944756507874,
+          13.390237808227539,
+          157.7158966064453
+        ],
+        "outer_plate_clearance_cm": 1.1486139297485352
+      },
+      {
+        "point": [
+          -0.6009873151779175,
+          13.275174140930176,
+          157.73277282714844
+        ],
+        "outer_plate_clearance_cm": 1.1524057388305664
+      },
+      {
+        "point": [
+          0.5222083926200867,
+          13.327523231506348,
+          157.91062927246094
+        ],
+        "outer_plate_clearance_cm": 1.1560382843017578
+      },
+      {
+        "point": [
+          0.247267484664917,
+          13.440840721130371,
+          157.90585327148438
+        ],
+        "outer_plate_clearance_cm": 1.1611976623535156
+      },
+      {
+        "point": [
+          0.2504883408546448,
+          13.449792861938477,
+          158.1025390625
+        ],
+        "outer_plate_clearance_cm": 1.1712818145751953
+      },
+      {
+        "point": [
+          -0.33651524782180786,
+          13.418213844299316,
+          158.29876708984375
+        ],
+        "outer_plate_clearance_cm": 1.1859817504882812
+      },
+      {
+        "point": [
+          0.24293838441371918,
+          13.382363319396973,
+          157.7092742919922
+        ],
+        "outer_plate_clearance_cm": 1.1969451904296875
+      },
+      {
+        "point": [
+          0.5080797672271729,
+          13.2686767578125,
+          157.71820068359375
+        ],
+        "outer_plate_clearance_cm": 1.1973247528076172
+      },
+      {
+        "point": [
+          -0.8366824388504028,
+          13.151680946350098,
+          157.9461212158203
+        ],
+        "outer_plate_clearance_cm": 1.1993741989135742
+      }
+    ],
+    "note": "Reference-pose forward ray sample; vents and slit excluded. Actual animated fitting is still required."
+  },
   "current_shape_bounds_cm": [
     [
-      -10.77782154083252,
-      10.77782154083252
+      -10.775460243225098,
+      10.775460243225098
     ],
     [
-      -15.613506317138672,
-      10.019947052001953
+      -15.024635314941406,
+      10.017748832702637
     ],
     [
-      -6.960484504699707,
+      -6.95591926574707,
       18.67918586730957
     ]
   ],
@@ -54,35 +151,24 @@
     "block": 0.0,
     "roll": 0.0
   },
-  "construction_source": "Helmet_01_Construction.blend",
+  "protected_files_unchanged": 269,
   "revised_meshes": [
     "SM_helmet_01",
     "SKM_helmet_01"
   ],
+  "construction_source": "Helmet_01_Construction.blend",
+  "preview_images": [
+    "Preview/verified_front.png",
+    "Preview/verified_quarter.png",
+    "Preview/verified_side.png",
+    "Preview/verified_back.png",
+    "Preview/verified_full.png",
+    "Preview/verified_armour.png"
+  ],
   "visual_review": {
-    "wear": "Steel finish measured against BP_Chest2 shoulder plate, thin aged gold trim",
-    "geometry": "Narrower eye slit, reshaped angular brow/cheeks, integrated shallow crown fluting, shared hinge axis within overlapping visor and skull, no latch lever",
-    "inspected_images": [
-      "front",
-      "quarter",
-      "side",
-      "back",
-      "full",
-      "armour",
-      "walk",
-      "run",
-      "attack",
-      "block",
-      "roll",
-      "static_front",
-      "static_back",
-      "skeletal_lod1",
-      "skeletal_lod2",
-      "static_lod1",
-      "static_lod2"
-    ],
-    "scope": "Representative animation poses and forced LOD previews; not exhaustive per-frame animation collision certification.",
-    "face_visibility": "Actual BP_Player Face visible, only Hair hidden; all other Grooms retain default visible state. No visible skin through exterior plate in inspected views and five representative poses. Exposed jaw/beard below the open lower edge is intentional.",
-    "neck": "Removed artificial padded collar; actual Face neck joins chest naturally."
+    "fit": "Face visible, only Hair hidden; other Grooms retain their normal visibility. No visible skin protrusion through helmet plates in the inspected views and representative poses. Natural exposed jaw, neck, and beard below the opening are retained.",
+    "shape": "Sharper central brow/visor planes, sloping visor and pointed chin; rear and hinge arrangement retained.",
+    "finish": "Helmet visually sits between dark torso and bright shoulder plates under the same scene lighting. Brass trim and original weathered maps are unchanged.",
+    "scope": "Representative poses, source geometry, Static/Skeletal correspondence, render tangents, and three LODs. Not an exhaustive certification of every animation frame or facial expression."
   }
 }

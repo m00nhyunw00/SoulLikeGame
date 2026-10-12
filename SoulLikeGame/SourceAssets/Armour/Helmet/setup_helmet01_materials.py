@@ -50,7 +50,7 @@ ln=node(unreal.MaterialExpressionLinearInterpolate);link(flat,ln,'A');link(norm,
 nn=node(unreal.MaterialExpressionNormalize);link(ln,nn,'VectorInput');ME.connect_material_property(nn,'',unreal.MaterialProperty.MP_NORMAL)
 ME.connect_material_property(orm,'R',unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
 ME.layout_material_expressions(mat);ME.recompile_material(mat)
-settings={'Steel':((1.04,1.035,1.01),1,1.0,.01,.30,(0,0,1,1)), 'Trim':((2.05,1.58,.83),1,.93,.025,.45,(0,0,1,1)), 'Recess':((.19,.16,.12),.8,1.,.10,.50,(0,0,1,1)), 'Liner':((.018,.014,.010),0,1.3,.20,.45,(0,0,1,1))}
+settings={'Steel':((.62,.635,.62),1,1.0,.01,.30,(0,0,1,1)), 'Trim':((2.05,1.58,.83),1,.93,.025,.45,(0,0,1,1)), 'Recess':((.19,.16,.12),.8,1.,.10,.50,(0,0,1,1)), 'Liner':((.018,.014,.010),0,1.3,.20,.45,(0,0,1,1))}
 for n,(t,metal,rs,rb,ns,region) in settings.items():
  name='MI_helmet_01_'+n;path=MP+'/'+name
  mi=unreal.load_asset(path) if unreal.EditorAssetLibrary.does_asset_exist(path) else AT.create_asset(name,MP,unreal.MaterialInstanceConstant,unreal.MaterialInstanceConstantFactoryNew())

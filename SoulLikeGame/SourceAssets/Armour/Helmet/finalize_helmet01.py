@@ -1,7 +1,7 @@
 """Build practical distance LODs, verify assets, and save only owned helmet assets."""
 import unreal,json,math,hashlib
 from pathlib import Path
-R=Path(unreal.Paths.project_dir()).resolve();P=R/'SourceAssets/Armour/Helmet';W=R/'Saved/AssetEditSessions/20261011_HelmetRefinement'
+R=Path(unreal.Paths.project_dir()).resolve();P=R/'SourceAssets/Armour/Helmet';W=R/'Saved/AssetEditSessions/20261012_HelmetTorsoColor'
 def progress(stage):
  (W/'finalize_progress.txt').write_text(stage)
 progress('begin')
@@ -61,12 +61,10 @@ body=unreal.load_asset('/Game/_Assets/Characters/MetaHumans/Nasim_High/Body/SKM_
 report['static_collision_policy']=str(sm.get_editor_property('body_setup').get_editor_property('collision_trace_flag'))
 report['static_convex_count']=st.get_convex_collision_count(sm)
 report['physics_asset']=str(sk.get_editor_property('physics_asset'))
-paths=[MP+'/SM_helmet_01',MP+'/SKM_helmet_01','/Game/_Assets/Armour/Materials/M_helmet_01']
-paths+=['/Game/_Assets/Armour/Materials/MI_helmet_01_'+n for n in ['Steel','Trim','Recess','Liner']]
-paths+=['/Game/_Assets/Armour/Textures/T_helmet_01_'+n for n in ['D','N','ORM']]
+paths=[MP+'/SM_helmet_01',MP+'/SKM_helmet_01','/Game/_Assets/Armour/Materials/MI_helmet_01_Steel']
 for path in paths:assert unreal.EditorAssetLibrary.save_asset(path,only_if_is_dirty=False),path
 progress('saved')
-baseline=json.loads((W/'baseline.json').read_text());changed=[p for p,h in baseline['hashes'].items() if hashlib.sha256(Path(p).read_bytes()).hexdigest()!=h];assert not changed,changed
+baseline=json.loads((W/'baseline.json').read_text(encoding='utf-8-sig'));changed=[p for p,h in baseline['hashes'].items() if hashlib.sha256(Path(p).read_bytes()).hexdigest()!=h];assert not changed,changed
 report['protected_files_unchanged']=len(baseline['hashes']);report['saved_assets']=paths
 report['dirty_content_after']=[p.get_path_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()];report['dirty_maps_after']=[p.get_path_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
 (W/'asset_verification.json').write_text(json.dumps(report,indent=2));(P/'helmet01_asset_report.json').write_text(json.dumps(report,indent=2))

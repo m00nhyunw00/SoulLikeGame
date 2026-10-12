@@ -1,0 +1,137 @@
+[
+  {
+    "name": "T_Polearm1_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Polearm1",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_1.SM_Polearm_1",
+    "size": 512,
+    "lower": 48,
+    "upper": 116.36638259887695,
+    "ortho_width": 70.48314294710168
+  },
+  {
+    "name": "T_Polearm2_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Polearm2",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_2.SM_Polearm_2",
+    "size": 512,
+    "lower": 40,
+    "upper": 113.93385696411133,
+    "ortho_width": 76.2229974870373
+  },
+  {
+    "name": "T_Polearm3_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Polearm3",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_3.SM_Polearm_3",
+    "size": 512,
+    "lower": 38,
+    "upper": 113.91999816894531,
+    "ortho_width": 78.27063360777221
+  },
+  {
+    "name": "T_Polearm4_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Polearm4",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_4.SM_Polearm_4",
+    "size": 512,
+    "lower": 36,
+    "upper": 116.0,
+    "ortho_width": 82.47696048000002
+  },
+  {
+    "name": "T_Polearm5_Boss_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Enemy/Boss/BP_Polearm5_Boss",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_5.SM_Polearm_5",
+    "size": 512,
+    "lower": 30,
+    "upper": 123.99999237060547,
+    "ortho_width": 96.91042069838413
+  },
+  {
+    "name": "T_Shield1_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Shield1",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Shields/SM_Shield_1.SM_Shield_1",
+    "size": 512,
+    "lower": -49.93941879272461,
+    "upper": 49.93941879272461,
+    "ortho_width": 109.86672134399414
+  },
+  {
+    "name": "T_Shield2_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Shield2",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Shields/SM_Shield_2.SM_Shield_2",
+    "size": 512,
+    "lower": -27.413537979125977,
+    "upper": 44.738407135009766,
+    "ortho_width": 79.36718368530273
+  },
+  {
+    "name": "T_Shield3_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Shield3",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Shields/SM_Shield_3.SM_Shield_3",
+    "size": 512,
+    "lower": -50.000003814697266,
+    "upper": 48.00004577636719,
+    "ortho_width": 107.80005455017091
+  },
+  {
+    "name": "T_Shield4_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Shield4",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Shields/SM_Shield_4.SM_Shield_4",
+    "size": 512,
+    "lower": -52.0,
+    "upper": 52.0,
+    "ortho_width": 114.4
+  },
+  {
+    "name": "T_Sword1_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword1",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_1.SM_Sword_1",
+    "size": 512,
+    "lower": -7.0171966552734375,
+    "upper": 90.18872833251953,
+    "ortho_width": 74.23378920037081
+  },
+  {
+    "name": "T_Sword2_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword2",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_2.SM_Sword_2",
+    "size": 512,
+    "lower": -7.75459098815918,
+    "upper": 131.41586685180664,
+    "ortho_width": 114.78356351250369
+  },
+  {
+    "name": "T_Sword3_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword3",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_3.SM_Sword_3",
+    "size": 512,
+    "lower": -8.5496826171875,
+    "upper": 131.74136352539062,
+    "ortho_width": 107.13684322591921
+  },
+  {
+    "name": "T_Sword4_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword4",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_4.SM_Sword_4",
+    "size": 512,
+    "lower": -7.025000095367432,
+    "upper": 90.19999694824219,
+    "ortho_width": 74.24835406327692
+  },
+  {
+    "name": "T_Sword5_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword5",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_5.SM_Sword_5",
+    "size": 512,
+    "lower": -8.5,
+    "upper": 122.80000305175781,
+    "ortho_width": 100.27060335855288
+  },
+  {
+    "name": "T_Sword6_Icon",
+    "blueprint": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword6",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_6.SM_Sword_6",
+    "size": 512,
+    "lower": -10.816912651062012,
+    "upper": 126.0,
+    "ortho_width": 104.48373238627089
+  }
+]

@@ -15,7 +15,7 @@
     0,
     155.79383344454413
   ],
-  "rig": "판금 외피 head rigid, 남은 하단 내피 일부 head/neck_01 blend. Face의 실제 목을 가리던 인공 목 칼라 제거.",
+  "rig": "현재 메시의 유효 웨이트는 head rigid이며, 기존 Body 스켈레톤과 identity 부착/LeaderPose 방식을 유지합니다. Face의 실제 목은 표시합니다.",
   "verification": "실제 BP_Player 착용 앞/옆/뒤/전신 및 걷기·달리기·공격·방어·구르기의 대표 고정 자세 확인. 모든 애니메이션 프레임을 전수 검사한 것은 아닙니다.",
   "sources": {
     "model": "SM_helmet_01.blend",
@@ -29,5 +29,8 @@
     "reference_weights": "knight_reference_weights.json",
     "construction": "Helmet_01_Construction.blend"
   },
-  "refinement_report": "helmet01_refinement.json"
+  "refinement_report": "helmet01_refinement.json",
+  "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Helmet2",
+  "finish": "몸통 흉갑과 어깨 판금 사이의 중간 밝기. Steel Tint=(0.62, 0.635, 0.62). 기존 금색 테두리와 D/N/ORM 마모 텍스처는 그대로 유지합니다.",
+  "shape_revision": "앞 눈썹판에 중앙 능선을 만들고 보호대는 경사면과 V형 턱선으로 수정. 기존 뒤통수·목덮개 디자인 유지."
 }

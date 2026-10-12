@@ -1,7 +1,7 @@
 {
   "name": "SM_helmet_01",
-  "vertices": 26356,
-  "triangles": 52660,
+  "vertices": 26437,
+  "triangles": 52822,
   "materials": [
     "Steel",
     "Trim",
@@ -15,15 +15,15 @@
   ],
   "bounds_static_cm": [
     [
-      -10.77782154083252,
-      10.77782154083252
+      -10.775460243225098,
+      10.775460243225098
     ],
     [
-      -15.613506317138672,
-      10.019947052001953
+      -15.024635314941406,
+      10.017748832702637
     ],
     [
-      -6.960484504699707,
+      -6.95591926574707,
       18.67918586730957
     ]
   ],
@@ -35,6 +35,6 @@
     "head",
     "neck_01"
   ],
-  "revision": "Reference silhouette, integrated crown flutes, flush connected hinges without latch, silver/brass weathered finish",
+  "revision": "Planar forehead and visor, swept V-shaped cheek/chin, preserved rear construction and flush hinges; intermediate torso/shoulder steel with original brass trim and wear",
   "fit_policy": "Natural silhouette; Face visible, Hair hidden. No artificial neck collar."
 }

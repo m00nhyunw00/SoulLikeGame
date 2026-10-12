@@ -42,6 +42,12 @@ void USLCombatComponent::SetWeapon(ASLWeapon* NewWeapon)
 	
 	// 이후 전투 처리에서 사용할 주 무기 참조 저장
 	MainWeapon = NewWeapon;
+	
+	// 구독자가 새 주 무기를 조회할 수 있도록 참조 갱신 후 알림
+	if (OnChangedWeapon.IsBound())
+	{
+		OnChangedWeapon.Broadcast();
+	}
 }
 
 void USLCombatComponent::SetArmour(ASLArmour* NewArmour)
@@ -88,6 +94,12 @@ void USLCombatComponent::SetShield(ASLShield* NewShield)
 	
 	// 소켓 배치 갱신에 사용할 새 방패 참조 저장
 	Shield = NewShield;
+	
+	// 방패 교체도 같은 무기 변경 델리게이트로 알림
+	if (OnChangedWeapon.IsBound())
+	{
+		OnChangedWeapon.Broadcast();
+	}
 }
 
 void USLCombatComponent::SetCombatEnabled(const bool bEnabled)

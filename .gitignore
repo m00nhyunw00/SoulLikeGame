@@ -55,3 +55,6 @@ Desktop.ini
 
 # RiderLink: installed separately on each PC
 **/Plugins/Developer/RiderLink/
+
+# Blender backup files
+*.blend[0-9]*

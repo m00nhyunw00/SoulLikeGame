@@ -1,0 +1,257 @@
+[
+  {
+    "name": "T_Polearm1_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      104,
+      456,
+      512
+    ]
+  },
+  {
+    "name": "T_Polearm2_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      80,
+      432,
+      512
+    ]
+  },
+  {
+    "name": "T_Polearm3_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      111,
+      481,
+      485
+    ]
+  },
+  {
+    "name": "T_Polearm4_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      63,
+      449,
+      512
+    ]
+  },
+  {
+    "name": "T_Polearm5_Boss_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      81,
+      432,
+      512
+    ]
+  },
+  {
+    "name": "T_Shield1_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      135,
+      23,
+      377,
+      489
+    ]
+  },
+  {
+    "name": "T_Shield2_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      23,
+      23,
+      489,
+      489
+    ]
+  },
+  {
+    "name": "T_Shield3_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      117,
+      23,
+      395,
+      489
+    ]
+  },
+  {
+    "name": "T_Shield4_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      113,
+      23,
+      399,
+      489
+    ]
+  },
+  {
+    "name": "T_Sword1_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      50,
+      462,
+      512
+    ]
+  },
+  {
+    "name": "T_Sword2_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      100,
+      482,
+      512
+    ]
+  },
+  {
+    "name": "T_Sword3_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      86,
+      499,
+      512
+    ]
+  },
+  {
+    "name": "T_Sword4_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      69,
+      482,
+      512
+    ]
+  },
+  {
+    "name": "T_Sword5_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      50,
+      462,
+      512
+    ]
+  },
+  {
+    "name": "T_Sword6_Icon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "nonempty_bbox": [
+      0,
+      50,
+      462,
+      512
+    ]
+  }
+]

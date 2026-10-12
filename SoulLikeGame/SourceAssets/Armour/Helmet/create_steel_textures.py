@@ -1,5 +1,7 @@
-"""Author seamless aged plate maps matched to measured knight shoulder steel.
-Reference: sRGB median ~0.40, roughness ~0.56, variable oxide/metal.
+"""Author the original seamless worn-steel detail maps.
+Base calibration: sRGB median ~0.40, roughness ~0.56, variable oxide/metal.
+Keep these maps unchanged for the 2026-10-12 intermediate torso/shoulder finish;
+MI_helmet_01_Steel's Tint supplies that darker final colour without changing wear.
 """
 import numpy as np
 from PIL import Image

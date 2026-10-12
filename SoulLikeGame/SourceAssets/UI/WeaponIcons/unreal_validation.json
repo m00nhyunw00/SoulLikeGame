@@ -1,0 +1,212 @@
+[
+  {
+    "asset": "/Game/_Assets/UI/T_Polearm1_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Polearm1",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_1.SM_Polearm_1",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Polearm2_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Polearm2",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_2.SM_Polearm_2",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Polearm3_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Polearm3",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_3.SM_Polearm_3",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Polearm4_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Polearm4",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_4.SM_Polearm_4",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Polearm5_Boss_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Enemy/Boss/BP_Polearm5_Boss",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Polearm/SM_Polearm_5.SM_Polearm_5",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Shield1_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Shield1",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Shields/SM_Shield_1.SM_Shield_1",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Shield2_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Shield2",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Shields/SM_Shield_2.SM_Shield_2",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Shield3_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Shield3",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Shields/SM_Shield_3.SM_Shield_3",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Shield4_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Shield4",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Shields/SM_Shield_4.SM_Shield_4",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Sword1_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword1",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_1.SM_Sword_1",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Sword2_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword2",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_2.SM_Sword_2",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Sword3_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword3",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_3.SM_Sword_3",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Sword4_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword4",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_4.SM_Sword_4",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Sword5_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword5",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_5.SM_Sword_5",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Sword6_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Player/BP_Sword6",
+    "mesh": "/Game/_Assets/Weapons/Mesh/Weapons/Swords/SM_Sword_6.SM_Sword_6",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  }
+]

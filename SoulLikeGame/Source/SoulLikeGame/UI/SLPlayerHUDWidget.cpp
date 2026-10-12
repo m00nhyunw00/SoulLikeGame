@@ -3,7 +3,11 @@
 #include "SLPotionWidget.h"
 #include "SLStatBarWidget.h"
 #include "Components/SLAttributeComponent.h"
+#include "Components/SLCombatComponent.h"
 #include "Components/SLPotionInventoryComponent.h"
+#include "Equipments/SLShield.h"
+#include "Equipments/SLWeapon.h"
+#include "SLWeaponWidget.h"
 
 USLPlayerHUDWidget::USLPlayerHUDWidget(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
@@ -33,6 +37,12 @@ void USLPlayerHUDWidget::NativeConstruct()
 			// 구독 직후 현재 보유량으로 포션 수량 표시 초기화
 			PotionInventory->BroadcastPotionUpdate();
 		}
+		
+		if (USLCombatComponent* CombatComponent = OwningPawn->GetComponentByClass<USLCombatComponent>())
+		{
+			CombatComponent->OnChangedWeapon.AddUObject(this, &ThisClass::OnWeaponChanged);
+			CombatComponent->OnChangedWeapon.Broadcast();
+		}
 	}
 }
 
@@ -56,5 +66,45 @@ void USLPlayerHUDWidget::OnPotionQuantityChanged(int32 InAmount)
 	if (PotionWidget)
 	{
 		PotionWidget->SetPotionQuantity(InAmount);
+	}
+}
+
+void USLPlayerHUDWidget::OnWeaponChanged()
+{
+	if (const APawn* OwningPawn = GetOwningPlayerPawn())
+	{
+		if (const USLCombatComponent* CombatComponent = OwningPawn->GetComponentByClass<USLCombatComponent>())
+		{
+			UTexture2D* WeaponIconTexture = BlankIcon;
+			UTexture2D* ShieldIconTexture = BlankIcon;
+			
+			// 무기의 아이콘 선택
+			if (const ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon())
+			{
+				if (MainWeapon->GetCombatType() != ECombatType::MeleeFists)
+				{
+					// 무기 아이콘
+					WeaponIconTexture = MainWeapon->GetEquipmentIcon();
+				}
+			}
+			
+			// 방패 아이콘 선택
+			if (const ASLShield* Shield = CombatComponent->GetShield())
+			{
+				ShieldIconTexture = Shield->GetEquipmentIcon();
+			}
+			
+			// 무기 아이콘 적용
+			if (::IsValid(WeaponWidget))
+			{
+				WeaponWidget->SetWeaponImage(WeaponIconTexture);
+			}
+			
+			// 방패 아이콘 적용
+			if (::IsValid(WeaponWidget))
+			{
+				ShieldWidget->SetWeaponImage(ShieldIconTexture);
+			}
+		}
 	}
 }

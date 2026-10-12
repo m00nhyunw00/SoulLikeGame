@@ -8,7 +8,7 @@ from mathutils import Vector
 from mathutils.kdtree import KDTree
 P=Path(__file__).resolve().parent
 R=P.parents[2]
-W=R/'Saved/AssetEditSessions/20261011_HelmetRefinement'
+W=R/'Saved/AssetEditSessions/20261012_HelmetTorsoColor'
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 bpy.context.scene.unit_settings.system='METRIC';bpy.context.scene.unit_settings.scale_length=.01
 parts=[];mats=[]
@@ -71,7 +71,17 @@ def shell(theta,phi,delta=0):
    center=.47+k*.235+.28*math.sin((a-.32)/(3.05-.32)*math.pi)
    ribs+=gate*(.12*math.exp(-((phi-center)/.045)**2)-.13*math.exp(-((phi-center-.065)/.030)**2))
  d=delta+ribs
- return ((11.65+d)*math.sin(theta)*s,1+(ry+d)*c*s,161.8+(13.7+d)*math.cos(phi))
+ x=(11.65+d)*math.sin(theta)*s
+ y=1+(ry+d)*c*s
+ z=161.8+(13.7+d)*math.cos(phi)
+ # Two gently bevelled forehead planes meet at a restrained central arris.
+ # The shaping fades out before the side hinges and never touches the rear.
+ def smooth(t):
+  t=max(0,min(1,t));return t*t*(3-2*t)
+ gate=smooth((c-.25)/.75)*smooth((phi-.60)/.55)
+ plane=16.25-.32*abs(x)-.63*(z-162.70)+delta*.85
+ y+=(plane-y)*gate*.88
+ return (x,y,z)
 def low(theta):
  a=abs(math.atan2(math.sin(theta),math.cos(theta)))
  if a<1.05:return 162.70+.72*(a/1.05)**2
@@ -91,13 +101,19 @@ cap=mesh('Forged crown and closed rear',vs,fs,0,.38,.075,uv)
 
 def visor(u,v,delta=0):
  th=(u*2-1)*1.42;a=abs(u*2-1)
- z0=147.5+9.4*a**1.48
+ z0=147.5+9.4*a**1.02
  z1=162.12+1.35*a*a
  z=z0+(z1-z0)*v
- ry=12.35+3.25*math.sin(v*math.pi*.83)
- # The central keel and swept cheeks create the reference's angular faceplate.
- fac=.83*math.cos(th)+.17*(1-abs(math.sin(th)))
- keel=1.05*(1-a)**4*math.sin(math.pi*v)
+ old_ry=12.35+3.25*math.sin(v*math.pi*.83)
+ planar_ry=12.35+3.45*v+.30*math.sin(math.pi*v)
+ ry=old_ry+(planar_ry-old_ry)*(1-a*a)
+ # Broad cheek planes, a clear centre fold, and a straight sloping profile.
+ # Keep both side attachment points and the slit height in their original place.
+ ax=abs(math.sin(th))/math.sin(1.42)
+ old_fac=.83*math.cos(th)+.17*(1-abs(math.sin(th)))
+ planar_fac=1-ax/3 if ax<=.6 else .8-(ax-.6)*1.6879
+ fac=old_fac+(planar_fac-old_fac)*.72
+ keel=.75*(1-a)*math.sin(math.pi*v)
  return ((11.95+delta)*math.sin(th),1+(ry+delta)*fac+keel,z)
 nu=160;nv=64;vs=[];uv=[]
 for j in range(nv+1):
@@ -237,7 +253,7 @@ for f in o.data.polygons:
   axis=(b-a).normalized();normal=(b-a).cross(c-a).normalized();other=normal.cross(axis)
   for i,v in zip(ids,[a,b,c]):uvlayer.data[i].uv=(.2+(v-a).dot(axis)/12,.2+(v-a).dot(other)/12)
 weighted=o.modifiers.new('Final weighted normals','WEIGHTED_NORMAL');weighted.keep_sharp=True;bpy.ops.object.modifier_apply(modifier=weighted.name)
-stats={'name':o.name,'vertices':len(o.data.vertices),'triangles':len(o.data.polygons),'materials':[m.name for m in mats],'static_to_skeletal_translation':[0,0,155.79383344454413],'bounds_static_cm':[[min(v.co[i] for v in o.data.vertices),max(v.co[i] for v in o.data.vertices)] for i in range(3)],'vent_apertures':20,'plate_thickness_cm':.38,'skeleton_source':'SKM_Nasim_BodyMesh','rigid_bone':'head','lower_lining_bones':['head','neck_01'],'revision':'Reference silhouette, integrated crown flutes, flush connected hinges without latch, silver/brass weathered finish', 'fit_policy':'Natural silhouette; Face visible, Hair hidden. No artificial neck collar.'}
+stats={'name':o.name,'vertices':len(o.data.vertices),'triangles':len(o.data.polygons),'materials':[m.name for m in mats],'static_to_skeletal_translation':[0,0,155.79383344454413],'bounds_static_cm':[[min(v.co[i] for v in o.data.vertices),max(v.co[i] for v in o.data.vertices)] for i in range(3)],'vent_apertures':20,'plate_thickness_cm':.38,'skeleton_source':'SKM_Nasim_BodyMesh','rigid_bone':'head','lower_lining_bones':['head','neck_01'],'revision':'Planar forehead and visor, swept V-shaped cheek/chin, preserved rear construction and flush hinges; intermediate torso/shoulder steel with original brass trim and wear', 'fit_policy':'Natural silhouette; Face visible, Hair hidden. No artificial neck collar.'}
 (P/'helmet01_model_stats.json').write_text(json.dumps(stats,indent=2))
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(P/'SM_helmet_01.blend'))

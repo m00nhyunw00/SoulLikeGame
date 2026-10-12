@@ -7,8 +7,8 @@
 #include "SLPlayerHUDWidget.generated.h"
 
 class USLPotionWidget;
-// 헤더 의존성을 줄이기 위한 전방 선언
 class USLStatBarWidget;
+class USLWeaponWidget;
 
 /** 캐릭터 능력치와 포션 보유량을 화면에 반영하는 플레이어 HUD */
 UCLASS()
@@ -24,6 +24,14 @@ protected:
 	USLStatBarWidget* HealthBarWidget;
 	UPROPERTY(meta = (BindWidget), BlueprintReadWrite)
 	USLPotionWidget* PotionWidget;
+	UPROPERTY(meta = (BindWidget), BlueprintReadWrite)
+	USLWeaponWidget* ShieldWidget;
+	UPROPERTY(meta = (BindWidget), BlueprintReadWrite)
+	USLWeaponWidget* WeaponWidget;
+	
+	// 무기/방패가 없을 때의 아이콘
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UTexture2D* BlankIcon;
 	
 public:
 	USLPlayerHUDWidget(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
@@ -36,4 +44,6 @@ protected:
 	void OnAttributeChanged(ESLAttributeType AttributeType, float InValue);
 	// 인벤토리 수량 알림을 포션 표시 위젯에 전달
 	void OnPotionQuantityChanged(int32 InAmount);
+	// 무기 아이콘 위젯에 전달
+	void OnWeaponChanged();
 };

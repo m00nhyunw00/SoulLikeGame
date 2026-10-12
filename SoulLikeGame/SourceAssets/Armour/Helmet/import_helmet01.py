@@ -1,12 +1,18 @@
 import unreal,json
 from pathlib import Path
-R=Path(unreal.Paths.project_dir()).resolve();P=R/'SourceAssets/Armour/Helmet';W=R/'Saved/AssetEditSessions/20261011_HelmetRefinement'
+R=Path(unreal.Paths.project_dir()).resolve();P=R/'SourceAssets/Armour/Helmet';W=R/'Saved/AssetEditSessions/20261012_HelmetTorsoColor'
 assert unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world() is None
-exec((P/'setup_helmet01_materials.py').read_text(),{'__name__':'helmet_materials'})
+# Keep the existing trim, worn textures, master graph, and lining unchanged.
+mi=unreal.load_asset('/Game/_Assets/Armour/Materials/MI_helmet_01_Steel')
+unreal.MaterialEditingLibrary.set_material_instance_vector_parameter_value(mi,'Tint',unreal.LinearColor(.62,.635,.62,1))
+unreal.MaterialEditingLibrary.update_material_instance(mi)
 MP='/Game/_Assets/Armour/Meshes';MAT='/Game/_Assets/Armour/Materials'
 existing=unreal.EditorAssetLibrary.does_asset_exist(MP+'/SM_helmet_01')
 assert not existing or (W/'backup/Content/_Assets/Armour/Meshes/SM_helmet_01.uasset').exists(),'Reimport requires a current asset backup'
 (W/'owned_assets.json').write_text(json.dumps([MP+'/SM_helmet_01',MP+'/SKM_helmet_01']))
+sm_before=unreal.load_asset(MP+'/SM_helmet_01')
+collision_keys=['collision_reponse','collision_trace_flag','default_instance','double_sided_geometry','phys_material','physics_type','agg_geom']
+collision_saved={k:sm_before.get_editor_property('body_setup').get_editor_property(k) for k in collision_keys}
 opt=unreal.FbxImportUI()
 for k,v in {'import_mesh':True,'import_as_skeletal':False,'import_materials':False,'import_textures':False,'import_animations':False,'mesh_type_to_import':unreal.FBXImportType.FBXIT_STATIC_MESH,'automated_import_should_detect_type':False}.items():opt.set_editor_property(k,v)
 d=opt.static_mesh_import_data
@@ -19,9 +25,8 @@ try:unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
 finally:unreal.SystemLibrary.execute_console_command(w,f'Interchange.FeatureFlags.Import.FBX {prev}')
 sm=unreal.load_asset(MP+'/SM_helmet_01');assert sm
 for i,s in enumerate(sm.static_materials):sm.set_material(i,unreal.load_asset(MAT+'/MI_helmet_01_'+str(s.material_slot_name)))
-ref=unreal.load_asset(MP+'/SM_Knight_01')
-for k in ['collision_reponse','collision_trace_flag','default_instance','double_sided_geometry','phys_material','physics_type']:
- sm.get_editor_property('body_setup').set_editor_property(k,ref.get_editor_property('body_setup').get_editor_property(k))
+# Preserve the user's current static pickup collision settings.
+for k,v in collision_saved.items():sm.get_editor_property('body_setup').set_editor_property(k,v)
 dm=unreal.DynamicMesh();_,ok=unreal.GeometryScript_AssetUtils.copy_mesh_from_static_mesh(sm,dm,unreal.GeometryScriptCopyMeshFromAssetOptions(request_tangents=True),unreal.GeometryScriptMeshReadLOD(lod_index=0));assert ok==unreal.GeometryScriptOutcomePins.SUCCESS
 offset=json.loads((P/'helmet01_model_stats.json').read_text())['static_to_skeletal_translation']
 unreal.GeometryScript_MeshTransforms.translate_mesh(dm,unreal.Vector(*offset))
