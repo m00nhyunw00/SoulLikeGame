@@ -1,0 +1,8 @@
+{
+  "revision": 16,
+  "duplicate_reference_glove_removed": true,
+  "sleeve_vertices_fitted": 1537,
+  "sleeve_rest_clearance_cm": 0.3,
+  "elbow_leaf_objects_removed": true,
+  "wing_location": "outer lower forearm, clear of elbow and wrist"
+}

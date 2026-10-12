@@ -10,29 +10,31 @@
   "cross_side_influences": 0,
   "max_influences": 4,
   "materials": [
-    "Edge",
-    "RefBoots"
+    "Steel",
+    "Gold",
+    "Leather",
+    "Edge"
   ],
   "lods": [
     {
       "lod": 0,
-      "static_triangles": 9400,
-      "skeletal_triangles": 9400
+      "static_triangles": 62610,
+      "skeletal_triangles": 62610
     },
     {
       "lod": 1,
-      "static_triangles": 3759,
-      "skeletal_triangles": 2348
+      "static_triangles": 25043,
+      "skeletal_triangles": 15651
     },
     {
       "lod": 2,
-      "static_triangles": 1315,
-      "skeletal_triangles": 1173
+      "static_triangles": 8765,
+      "skeletal_triangles": 7825
     },
     {
       "lod": 3,
-      "static_triangles": 517,
-      "skeletal_triangles": 587
+      "static_triangles": 3443,
+      "skeletal_triangles": 3912
     }
   ],
   "tangents": [
@@ -45,8 +47,17 @@
       "invalid": 0
     }
   ],
+  "uv_channels": {
+    "static": 2,
+    "skeletal": 2
+  },
+  "high_precision_tangent_basis": {
+    "static": true,
+    "skeletal": true
+  },
   "preexisting_reference_cross_side_vertices": 0,
   "unexpected_cross_side_vertices": 0,
+  "inherited_centerline_correctives_on_fitted_lining": [],
   "convex_collision_count": 0,
   "physics_asset": "None"
 }

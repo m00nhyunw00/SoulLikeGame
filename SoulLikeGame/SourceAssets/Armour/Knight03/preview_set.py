@@ -11,6 +11,12 @@ for actor in unreal.GameplayStatics.get_all_actors_of_class(w,unreal.Actor):
     if 'Pickup' in actor.get_class().get_name():actor.set_actor_hidden_in_game(True)
 p.set_actor_location_and_rotation(unreal.Vector(0,0,100),unreal.Rotator(),False,True)
 body=p.get_component_by_class(unreal.SkeletalMeshComponent);body.set_forced_lod(1)
+if body.is_simulating_physics():
+    body.set_simulate_physics(False)
+    body.attach_to_component(p.get_root_component(),'',unreal.AttachmentRule.KEEP_RELATIVE,unreal.AttachmentRule.KEEP_RELATIVE,unreal.AttachmentRule.KEEP_RELATIVE,False)
+    original=unreal.get_default_object(p.get_class()).get_component_by_class(unreal.SkeletalMeshComponent)
+    body.set_relative_transform(original.get_relative_transform(),False,True)
+assert not body.is_simulating_physics(),'Preview must animate, not remain in combat ragdoll'
 seq=unreal.load_asset('/Game/_Assets/Animations/Common/MM_Idle');assert seq
 body.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE);body.set_animation(seq);body.set_play_rate(0);body.set_position(.5,False)
 for c in p.get_components_by_class(unreal.SkeletalMeshComponent):

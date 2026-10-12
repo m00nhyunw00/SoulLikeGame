@@ -25,6 +25,7 @@ def tick(dt):
             body.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE);body.set_animation(seq);body.set_play_rate(0);body.set_position(t,False)
         if frame in [5,8]:camera(False)
         if frame==12:
+            assert not body.is_simulating_physics(),'Invalid pose capture: active ragdoll'
             errors={}
             for part,ns in checks.items():
                 c=components[part];assert c.get_relative_transform().translation.length()<.001
@@ -34,6 +35,8 @@ def tick(dt):
             hair=next(x for x in p.get_components_by_class(unreal.GroomComponent) if x.get_name()=='Hair')
             assert face.is_visible() and not hair.is_visible()
             snap={'pose':name,'sequence':path,'time':t,'tracking_error_cm':errors,'face_visible':True,'hair_visible':False,'bones':{b['name']:tr(body.get_socket_transform(b['name'],unreal.RelativeTransformSpace.RTS_WORLD)) for b in ref['bones']},'body_world':tr(body.get_world_transform())}
+            snap['actual_body_lod']=body.get_predicted_lod_level()
+            snap['actual_armour_lods']={k:c.get_predicted_lod_level() for k,c in components.items()}
             (W/(tag+'_'+name+'_bones.json')).write_text(json.dumps(snap));records.append({k:v for k,v in snap.items() if k not in ['bones','body_world']})
             unreal.SystemLibrary.execute_console_command(w,f'HighResShot 1600x1800 filename="{W.as_posix()}/{tag}_{name}_front.png"')
         if frame==22:camera(True)

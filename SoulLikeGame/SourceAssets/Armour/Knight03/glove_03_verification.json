@@ -5,36 +5,37 @@
   "static_skeletal_triangles_equal": true,
   "bone_hierarchy_and_bind_pose_match": true,
   "max_bind_translation_error_cm": 0.0,
-  "weight_max_sum_error": 4.6566128730773926e-08,
+  "weight_max_sum_error": 5.4016709327697754e-08,
   "unweighted_vertices": 0,
   "cross_side_influences": 0,
   "max_influences": 7,
   "materials": [
     "Steel",
     "Gold",
+    "DarkSteel",
     "Leather",
     "Edge"
   ],
   "lods": [
     {
       "lod": 0,
-      "static_triangles": 103436,
-      "skeletal_triangles": 103436
+      "static_triangles": 90438,
+      "skeletal_triangles": 90438
     },
     {
       "lod": 1,
-      "static_triangles": 41374,
-      "skeletal_triangles": 51716
+      "static_triangles": 36176,
+      "skeletal_triangles": 45218
     },
     {
       "lod": 2,
-      "static_triangles": 14482,
-      "skeletal_triangles": 31030
+      "static_triangles": 12661,
+      "skeletal_triangles": 27130
     },
     {
       "lod": 3,
-      "static_triangles": 5689,
-      "skeletal_triangles": 22754
+      "static_triangles": 4974,
+      "skeletal_triangles": 19896
     }
   ],
   "tangents": [
@@ -47,24 +48,16 @@
       "invalid": 0
     }
   ],
+  "uv_channels": {
+    "static": 2,
+    "skeletal": 2
+  },
+  "high_precision_tangent_basis": {
+    "static": true,
+    "skeletal": true
+  },
   "preexisting_reference_cross_side_vertices": 0,
   "unexpected_cross_side_vertices": 0,
   "convex_collision_count": 0,
-  "physics_asset": "None",
-  "lod_settings": {
-    "asset": "/Game/_Assets/Armour/Meshes/LOD_knight_03_Gloves.LOD_knight_03_Gloves",
-    "retention": [
-      1,
-      0.5,
-      0.3,
-      0.22
-    ],
-    "prioritized_material_slots": [
-      "Gold",
-      "Leather",
-      "Edge"
-    ],
-    "locked_edges": true,
-    "bone_boundaries": true
-  }
+  "physics_asset": "None"
 }

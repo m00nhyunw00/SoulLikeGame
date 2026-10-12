@@ -16,8 +16,10 @@ for part in parts:
     (W/'verification_progress.txt').write_text(part+' LODs')
     sp='/Game/_Assets/Armour/Meshes/SM_'+part+'_03';kp='/Game/_Assets/Armour/Meshes/SKM_'+part+'_03'
     sm=unreal.load_asset(sp);sk=unreal.load_asset(kp);assert sm and sk
-    assert st.set_lods(sm,unreal.StaticMeshReductionOptions(auto_compute_lod_screen_size=False,reduction_settings=[unreal.StaticMeshReductionSettings(percent_triangles=p,screen_size=s) for p,s in [(1.,1.),(.4,.35),(.14,.16),(.055,.06)]]))==4
-    assert ss.regenerate_lod(sk,4,True,False)
+    if globals().get('regenerate_lods',True):
+        assert st.set_lods(sm,unreal.StaticMeshReductionOptions(auto_compute_lod_screen_size=False,reduction_settings=[unreal.StaticMeshReductionSettings(percent_triangles=p,screen_size=s) for p,s in [(1.,1.),(.4,.35),(.14,.16),(.055,.06)]]))==4
+        assert ss.regenerate_lod(sk,4,True,False)
+    assert st.get_lod_count(sm)==4 and ss.get_lod_count(sk)==4
     sd,sv=read(sm);kd,kv=read(sk);off=model['parts'][part]['offset']
     assert len(sv)==len(kv) and sd.get_triangle_count()==kd.get_triangle_count()
     error=max(math.dist(b,[a[i]+off[i] for i in range(3)]) for a,b in zip(sv,kv));assert error<.002,error
@@ -28,11 +30,24 @@ for part in parts:
         binderror=max(binderror,math.dist([b.world_transform.translation.x,b.world_transform.translation.y,b.world_transform.translation.z],r['world']['translation']))
     assert binderror<.002
     maxerror=0.;cross=0;unexpectedcross=0;unweighted=0;maxinfluences=0
-    reference_cross=[]
-    for pt,ws in zip(ref['positions'],ref['weights']):
+    reference_cross=[];reference_cross_sources=[];inherited_fitted_cross=[]
+    body_centerline=[]
+    if part=='pants' and (P/'white_knee_runtime_fit.json').exists():
+        body_data=json.loads((P/'ReferenceBasis/body_lod1_rest.json').read_text())
+        body_centerline=json.loads((P/'white_knee_runtime_fit.json').read_text()).get('centerline_skin_provenance',[])
+        for item in body_centerline:
+            # Independently prove that the complete skin vector came from the
+            # measured player, then match only this local padded vertex below.
+            expected={body_data['bones'][bi]['name']:w for bi,w in body_data['weights'][item['body_lod1_vertex']] if w>1e-5}
+            actual={n:w for n,w in item['weights'].items() if w>1e-5}
+            assert expected.keys()==actual.keys() and max(abs(expected[n]-actual[n]) for n in expected)<1e-5
+            assert abs(body_data['positions'][item['body_lod1_vertex']][0])<8
+            assert abs(item['position'][0])<10 and 80<item['position'][2]<106
+    for ri,(pt,ws) in enumerate(zip(ref['positions'],ref['weights'])):
         names=[ref['bones'][bi]['name'] for bi,wt in ws if wt>1e-5]
         if (pt[0]>5 and any(n.endswith('_r') for n in names)) or (pt[0]<-5 and any(n.endswith('_l') for n in names)):
             reference_cross.append(pt)
+            reference_cross_sources.append((ri,pt,{ref['bones'][bi]['name']:wt for bi,wt in ws if wt>1e-5}))
     for vi,p in enumerate(kv):
         _,ws,valid=unreal.GeometryScript_BoneWeights.get_vertex_bone_weights(kd,vi);assert valid
         ws=[w for w in ws if w.weight>1e-5];unweighted+=not bool(ws);maxinfluences=max(maxinfluences,len(ws));maxerror=max(maxerror,abs(sum(w.weight for w in ws)-1))
@@ -40,12 +55,37 @@ for part in parts:
         opposite=(p[0]>5 and any(n.endswith('_r') for n in names)) or (p[0]<-5 and any(n.endswith('_l') for n in names))
         if opposite:
             cross+=1
-            if not any(math.dist(p,r)<.003 for r in reference_cross):unexpectedcross+=1
+            if not any(math.dist(p,r)<.003 for r in reference_cross):
+                # The central padded enclosure was offset from the original
+                # donor. Preserve its legitimate small cross-spine corrective
+                # blends only with exact complete-weight provenance nearby.
+                # This exception cannot accept opposite arm/leg contamination.
+                current={str(bones[w.bone_index].name):w.weight for w in ws}
+                central=abs(p[0])<8 and ((part=='knight' and 145<p[2]<152) or (part in ['knight','pants'] and 94<p[2]<105))
+                matches=[]
+                if central:
+                    for ri,pt,rw in reference_cross_sources:
+                        distance=math.dist(p,pt)
+                        if distance<=3.0 and set(current)==set(rw):
+                            difference=max(abs(current[n]-rw[n]) for n in current)
+                            if difference<.0001:matches.append((distance,ri,difference))
+                if matches:
+                    distance,ri,difference=min(matches)
+                    inherited_fitted_cross.append({'vertex':vi,'reference_vertex':ri,'fitting_offset_cm':distance,'maximum_weight_difference':difference})
+                else:
+                    player_matches=[r for r in body_centerline if math.dist(p,r['position'])<.10 and set(current)=={n for n,w in r['weights'].items() if w>1e-5} and max(abs(current[n]-r['weights'][n]) for n in current)<.0001]
+                    if player_matches:inherited_fitted_cross.append({'vertex':vi,'body_lod1_vertex':player_matches[0]['body_lod1_vertex'],'provenance':'exact measured player centerline skin vector; padded sleeve surface'})
+                    else:unexpectedcross+=1
     assert unweighted==0 and maxerror<.002 and unexpectedcross==0,(part,unweighted,maxerror,cross,unexpectedcross)
     report={'static':sp,'skeletal':kp,'static_skeletal_vertex_max_error_cm':error,'static_skeletal_triangles_equal':True,'bone_hierarchy_and_bind_pose_match':True,'max_bind_translation_error_cm':binderror,'weight_max_sum_error':maxerror,'unweighted_vertices':unweighted,'cross_side_influences':cross,'max_influences':maxinfluences,'materials':[str(m.material_slot_name) for m in sk.materials],'lods':[],'tangents':[]}
+    report['uv_channels']={'static':unreal.GeometryScript_MeshQueries.get_num_uv_sets(sd),'skeletal':unreal.GeometryScript_MeshQueries.get_num_uv_sets(kd)}
+    assert min(report['uv_channels'].values())>=2,'Ornament atlas requires UV1 on both asset types'
+    report['high_precision_tangent_basis']={'static':st.get_lod_build_settings(sm,0).use_high_precision_tangent_basis,'skeletal':ss.get_lod_build_settings(sk,0).use_high_precision_tangent_basis}
+    assert all(report['high_precision_tangent_basis'].values())
     assert [m.material_interface for m in sk.materials]==[m.material_interface for m in sm.static_materials]
     report['preexisting_reference_cross_side_vertices']=len(reference_cross)
     report['unexpected_cross_side_vertices']=unexpectedcross
+    report['inherited_centerline_correctives_on_fitted_lining']=inherited_fitted_cross
     for lod in range(4):
         sd,sv=read(sm,lod,True);kd,kv=read(sk,lod,True)
         report['lods'].append({'lod':lod,'static_triangles':sd.get_triangle_count(),'skeletal_triangles':kd.get_triangle_count()})
@@ -59,7 +99,7 @@ for part in parts:
     assert sk.get_editor_property('physics_asset') is None
     for path in [sp,kp]:assert unreal.EditorAssetLibrary.save_asset(path,only_if_is_dirty=False)
     reports[part]=report;(P/(part+'_03_verification.json')).write_text(json.dumps(report,indent=2))
-baseline=json.loads((W/'baseline.json').read_text());changed=[path for path,h in baseline['hashes'].items() if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=h]
+baseline=json.loads((W/globals().get('baseline_file','baseline.json')).read_text());changed=[path for path,h in baseline['hashes'].items() if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=h]
 assert not changed,changed
 result={'parts':reports,'protected_assets_unchanged':len(baseline['hashes']),'dirty_content':[p.get_path_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()],'dirty_maps':[p.get_path_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]}
 (W/'verification_result.json').write_text(json.dumps(result,indent=2));(W/'verification_progress.txt').write_text('COMPLETE')

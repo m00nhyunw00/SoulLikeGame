@@ -1,6 +1,6 @@
 {
   "unit": "cm",
-  "revision": "photo_harness_v21",
+  "revision": "white_knight_redesign_32",
   "parts": {
     "helmet": {
       "static": "SM_helmet_03",
@@ -13,17 +13,18 @@
         0,
         155.7938385
       ],
-      "vertices": 123298,
-      "triangles": 244460,
+      "vertices": 41908,
+      "triangles": 83212,
       "materials": [
         "Steel",
         "Gold",
         "DarkSteel",
         "Leather",
         "Mail",
-        "Edge"
+        "Edge",
+        "Cloth"
       ],
-      "components": 492
+      "components": 111
     },
     "knight": {
       "static": "SM_knight_03",
@@ -36,8 +37,8 @@
         0,
         117.144
       ],
-      "vertices": 31378,
-      "triangles": 58938,
+      "vertices": 58252,
+      "triangles": 111260,
       "materials": [
         "Steel",
         "Gold",
@@ -45,32 +46,9 @@
         "Leather",
         "Mail",
         "Edge",
-        "RefChest"
+        "Cloth"
       ],
-      "components": 23
-    },
-    "glove": {
-      "static": "SM_glove_03",
-      "skeletal": "SKM_glove_03",
-      "rig_reference": "/Game/_Assets/Armour/Meshes/SKM_glove_01",
-      "rig_reference_key": "gloves",
-      "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5",
-      "offset": [
-        0,
-        0,
-        102.889
-      ],
-      "vertices": 52594,
-      "triangles": 103436,
-      "materials": [
-        "Steel",
-        "Gold",
-        "DarkSteel",
-        "Leather",
-        "Mail",
-        "Edge"
-      ],
-      "components": 57
+      "components": 138
     },
     "pants": {
       "static": "SM_pants_03",
@@ -83,8 +61,8 @@
         0,
         62.502
       ],
-      "vertices": 41588,
-      "triangles": 79008,
+      "vertices": 44120,
+      "triangles": 87040,
       "materials": [
         "Steel",
         "Gold",
@@ -92,9 +70,33 @@
         "Leather",
         "Mail",
         "Edge",
-        "RefPants"
+        "Cloth"
       ],
-      "components": 77
+      "components": 95
+    },
+    "glove": {
+      "static": "SM_glove_03",
+      "skeletal": "SKM_glove_03",
+      "rig_reference": "/Game/_Assets/Armour/Meshes/SKM_glove_01",
+      "rig_reference_key": "gloves",
+      "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5",
+      "offset": [
+        0,
+        0,
+        102.889
+      ],
+      "vertices": 47263,
+      "triangles": 93622,
+      "materials": [
+        "Steel",
+        "Gold",
+        "DarkSteel",
+        "Leather",
+        "Mail",
+        "Edge",
+        "Cloth"
+      ],
+      "components": 115
     },
     "boot": {
       "static": "SM_boot_03",
@@ -107,8 +109,8 @@
         0,
         0
       ],
-      "vertices": 5617,
-      "triangles": 9800,
+      "vertices": 32902,
+      "triangles": 65179,
       "materials": [
         "Steel",
         "Gold",
@@ -116,9 +118,9 @@
         "Leather",
         "Mail",
         "Edge",
-        "RefBoots"
+        "Cloth"
       ],
-      "components": 3
+      "components": 82
     }
   }
 }

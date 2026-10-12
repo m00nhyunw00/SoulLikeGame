@@ -1,0 +1,21 @@
+{
+  "revision": 32,
+  "plate_inside_clearance_cm": {
+    "neck_front_upper": 0.38,
+    "waist": 0.42
+  },
+  "changes": {
+    "White Knight fitted mail and padded enclosure knight": {
+      "seated_vertices": 11,
+      "maximum_cm": 6.550251150372333e-07
+    },
+    "White Knight runtime-fitted gorget underlining": {
+      "seated_vertices": 124,
+      "maximum_cm": 6.1269446166737245
+    }
+  },
+  "pants_waist_hem_z_cm": 104.2,
+  "pants_cuff_hem_z_cm": 14.0,
+  "static_skeletal_same_geometry": true,
+  "visual_validation": "Static chest32 / pants30 and white32 actual wearing checks"
+}

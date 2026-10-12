@@ -1,242 +1,62 @@
-[
-  {
-    "file": "final_lod_0.png",
-    "sha256": "43e86e5df4899dbe8583a6e8cb19f0c418f8bc1ad58339414c79fffcef18d402",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_lod_1.png",
-    "sha256": "38c105626433cdbb8c39fbde36667633ad8c789ec2c4dcd0d815418219c8e6fc",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_lod_2.png",
-    "sha256": "f7457688e0a817e3dfc3fdbfc743b93df66c4375224896bfb025b8ce3858e1eb",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_lod_3.png",
-    "sha256": "fa49c71abbc2d237a4ee4e5c381bbd69a93df5bb64382276431927712a0688b9",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_lod_joint_idle_hand.png",
-    "sha256": "b20738776bc891559a7704aae9ea651c37830415880c1dc8a9f3b439af84707b",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_lod_joint_left_fist.png",
-    "sha256": "6bcba513f0b3bc0fa39c9ce4310539038fb54460ddbf7dad1c4bcff82b1b7185",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_lod_joint_results.json",
-    "sha256": "ae4676b8e718f550d6b6b26b5edab573870659130f5df256b501cdc52c4a3458",
-    "source": "Actual Unreal validation record"
-  },
-  {
-    "file": "final_lod_joint_right_fist.png",
-    "sha256": "547802e7c2d2eff6b01eb50d64f0c286f1711c708fb9e0e6cdf503c7fc7228bf",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_lod_results.json",
-    "sha256": "7cf6ba7f807e19d8b27623ea3f6d08089f7de8e6490742aab0f318785f46237f",
-    "source": "Actual Unreal validation record"
-  },
-  {
-    "file": "final_review_back.png",
-    "sha256": "93e11e8f0a8c3eb5e9898bde48e28d960576ebc9b2b452954359f085b0709116",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_review_front.png",
-    "sha256": "a9d41f0120f5cea1276dde3ec08ab01fea2d1a421499ad6114811dda8dcabd02",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_review_helmet.png",
-    "sha256": "a76bbfa8082c83ff7caae85c9efc9048ba58b46057a83e745ef4b8371a2a08e9",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_review_legs.png",
-    "sha256": "5ce85ab6a1205867caa8d88e511dea867e854e72d0fbf18e5ecb4e51c012a96a",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_review_neck.png",
-    "sha256": "9976d39a8111f880ac224403f3cac974ba968eb54ebea070497db671bc821cde",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_review_opposite_helmet.png",
-    "sha256": "c07f1e95070dbb38fa598068b6387f4c26d2cf5cb70211ad0058bbaee60d332d",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_review_opposite_quarter.png",
-    "sha256": "e43baec7c01c86d7baee91348e9bda99fb6d3e8cd4b1cfcb99cdc973d19354b2",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_review_quarter.png",
-    "sha256": "3a31972c3ff8f84e2d23b3bc60ca6ba2344cdc1f5b6029eaab6e69229a98b103",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "final_review_side.png",
-    "sha256": "3af489441c8429e1bf72acd4fa4a5426cfd2e092dbf6189a47fe2a15bc0840bc",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "reference_full_back.png",
-    "sha256": "c7582700ab619646d7bc827133cf9378fc3aa7a529105ff03dde1085981ed273",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "reference_full_front.png",
-    "sha256": "213af11c1dc109f7eadc64fb456c70fe4c217702e2ccf84763e7d9e604e02e3c",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "reference_full_quarter.png",
-    "sha256": "69885db9b6ad92e17c113f50918fdba9ee23930879a4b62d44dac5f02b8efb59",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_joint_ankle_toe.png",
-    "sha256": "c286bed052520d6a9b9c8e00975bf18fd9b83b1c86351ef6054a9f1e6f5c1bee",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_joint_deep_knee.png",
-    "sha256": "b61a8f4cb3aa1525844dc76c902b7c2bcbb914c53efe7303def660c618524433",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_joint_left_fist.png",
-    "sha256": "5dab09da7f8e40c833ce0506294eb64aa75fb35947aaccec824a9749f9509aa6",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_joint_results.json",
-    "sha256": "8da5c199721fce72abd6494e28dac0d3d7d3a5a4c823426d1fc1f3051a7527e0",
-    "source": "Actual Unreal validation record"
-  },
-  {
-    "file": "revision21_joint_right_fist.png",
-    "sha256": "0ce4824bbc5e9b5c14716e977aca4ab4ef7515d3837120657cb1067c24d59ef5",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_joint_shoulder_elbow.png",
-    "sha256": "7af20b57d9a0381dbf1946333bca2823493b58b5eba7c1a13e8535322526ff2c",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_attack_back.png",
-    "sha256": "a9a8fc2ce0e60c982263b0ee3eac42e6ebad9385947d9cde035724e72a63f400",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_attack_bones.json",
-    "sha256": "2315e5811b6c4f2b50ace25fe139b1c95baa228c6c0185c49c9f8279011dd69e",
-    "source": "Actual Unreal validation record"
-  },
-  {
-    "file": "revision21_pose_attack_front.png",
-    "sha256": "16e82712429801a9a030d71d470faf9004dd3ab13fae1db15af99d4926f8e358",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_block_back.png",
-    "sha256": "5cb231961518e6076f65f48c1c38def0949c84b27ca1bb7157201b525d132a4f",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_block_bones.json",
-    "sha256": "ebe11d3dd365df7a808265fb364b9d3186450d90198c0ef17c62081226b220d7",
-    "source": "Actual Unreal validation record"
-  },
-  {
-    "file": "revision21_pose_block_front.png",
-    "sha256": "d5bbb7c085eddde58a57a129a97019924ee444ad80ef2cbc788110d89a4fbe2f",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_results.json",
-    "sha256": "cabb7f3a847c15d9ac1bcd2c6fa5681a698d1c964b7cdb1efd76838bdd1026f4",
-    "source": "Actual Unreal validation record"
-  },
-  {
-    "file": "revision21_pose_roll_back.png",
-    "sha256": "a8224b543ea5268ec17d5f0b1d284339cb05375fb1a63ae16079c9e9b41515c9",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_roll_bones.json",
-    "sha256": "7f508fb53011a716a4aedf32b9484fee6a305493b7a532ce7c9cfb956f871907",
-    "source": "Actual Unreal validation record"
-  },
-  {
-    "file": "revision21_pose_roll_front.png",
-    "sha256": "21a12097a1691baebbf2a527e81defd3ed8f8e2c5090268ae7ebb4702180994a",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_run_back.png",
-    "sha256": "ba2efa5303ef9927b71e25b5497b159d6c9b6211acd0646da82d1b794a9eee6a",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_run_bones.json",
-    "sha256": "cab5504b3aca9ed437a4a93be299afc2b18a929a01da1b590f2252d73abf3f88",
-    "source": "Actual Unreal validation record"
-  },
-  {
-    "file": "revision21_pose_run_front.png",
-    "sha256": "c32771ebc0315a9c7ad0aa5478855a317788ee676f994cdf9662e635f9de686e",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_walk_back.png",
-    "sha256": "6790b775b2bb9f855560f786449e673f552eec45de7e61c72889c3b8c019d7b8",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "revision21_pose_walk_bones.json",
-    "sha256": "15af6c2cac1b12282c810a68b12afbf42e9365dab07196752a059e1d8c607e88",
-    "source": "Actual Unreal validation record"
-  },
-  {
-    "file": "revision21_pose_walk_front.png",
-    "sha256": "efbf748f13aed75181ce2c8b610248be4b71bae4950ec4cc198c9e9c62f08f19",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "static_boot.png",
-    "sha256": "4fe72c853b6601decf1bcec309e5f1224ad05e9d335c294b0cb099ccab27a781",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "static_glove.png",
-    "sha256": "da941d6f3e28ef9022d59ddfa72d4f0da5fd3c6a35730ee05fd66a60b44838cd",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "static_helmet.png",
-    "sha256": "c4f5b7268655916b3136d07dcbaed36ca0a0feb83e89fca869b55b74f417452c",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "static_knight.png",
-    "sha256": "c0daffd6ca70af0d7893d38db4afc2656249d0deba8e1b089b6f1489bae855f4",
-    "source": "Unmodified actual Unreal capture"
-  },
-  {
-    "file": "static_pants.png",
-    "sha256": "843576b7d551e16c9636e43cb6a8d8d333415a0eab667ce2b212949c50d7ed27",
-    "source": "Unmodified actual Unreal capture"
-  }
-]
+{
+  "revision": "white_knight_redesign_32_material25",
+  "current": [
+    "static_boot.png",
+    "static_glove.png",
+    "static_helmet.png",
+    "static_knight.png",
+    "static_pants.png",
+    "white29_joints_ankle_toe.png",
+    "white29_joints_left_fist.png",
+    "white29_joints_right_fist.png",
+    "white29_joints_shoulder_elbow.png",
+    "white31_joints_deep_knee.png",
+    "white31_joints_kneel_left.png",
+    "white31_joints_kneel_right.png",
+    "white31_pants_back.png",
+    "white31_pants_bent_knee.png",
+    "white31_pants_calf_ankle.png",
+    "white31_pants_front.png",
+    "white31_pants_results.json",
+    "white32_final_back.png",
+    "white32_final_front.png",
+    "white32_final_gloves.png",
+    "white32_final_helmet.png",
+    "white32_final_legs.png",
+    "white32_final_neck.png",
+    "white32_final_quarter.png",
+    "white32_final_rear_chest.png",
+    "white32_final_render_settings.json",
+    "white32_final_side.png",
+    "white32r_joints_neck_back.png",
+    "white32r_joints_neck_forward.png",
+    "white32r_joints_results.json",
+    "white32r_lods_0.png",
+    "white32r_lods_1.png",
+    "white32r_lods_2.png",
+    "white32r_lods_3.png",
+    "white32r_lods_results.json",
+    "white32r_motion_attack_back.png",
+    "white32r_motion_attack_bones.json",
+    "white32r_motion_attack_front.png",
+    "white32r_motion_block_back.png",
+    "white32r_motion_block_bones.json",
+    "white32r_motion_block_front.png",
+    "white32r_motion_results.json",
+    "white32r_motion_roll_back.png",
+    "white32r_motion_roll_bones.json",
+    "white32r_motion_roll_front.png",
+    "white32r_motion_run_back.png",
+    "white32r_motion_run_bones.json",
+    "white32r_motion_run_front.png",
+    "white32r_motion_walk_back.png",
+    "white32r_motion_walk_bones.json",
+    "white32r_motion_walk_front.png"
+  ],
+  "reference": [
+    "reference_full_front.png",
+    "reference_full_quarter.png",
+    "reference_full_back.png"
+  ],
+  "note": "Actual Unreal frames. white29 joint details cover unchanged hands, elbows and ankles; white32 rechecks revised neck, waist and knees. No postprocessed illustrations."
+}

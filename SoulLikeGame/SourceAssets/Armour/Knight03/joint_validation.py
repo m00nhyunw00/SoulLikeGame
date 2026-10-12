@@ -17,8 +17,9 @@ def tick(dt):
    target=body.get_socket_location(bone);loc=target+unreal.Vector(*off)
    cam.set_world_location_and_rotation(loc,unreal.MathLibrary.find_look_at_rotation(loc,target),False,True);cam.set_field_of_view(fov)
   if frame==15:
+   assert not body.is_simulating_physics(),'Invalid pose capture: active ragdoll'
    unreal.SystemLibrary.execute_console_command(w,f'HighResShot 1600x1600 filename="{W.as_posix()}/{tag}_{name}.png"')
-   records.append({'detail':name,'animation':path,'time_seconds':t,'target_bone':bone})
+   records.append({'detail':name,'animation':path,'time_seconds':t,'target_bone':bone,'actual_body_lod':body.get_predicted_lod_level(),'body_forced_lod_model':body.get_editor_property('forced_lod_model')})
   frame+=1
   if frame>=27:
    frame=0;index+=1

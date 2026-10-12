@@ -1,27 +1,27 @@
 {
   "helmet": {
     "file": "SKM_helmet_03.fbx",
-    "bytes": 6471872,
+    "bytes": 2765760,
     "skeleton": "/Game/_Assets/Characters/MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel"
   },
   "knight": {
     "file": "SKM_knight_03.fbx",
-    "bytes": 2209760,
+    "bytes": 3681968,
     "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5"
   },
   "pants": {
     "file": "SKM_pants_03.fbx",
-    "bytes": 2560240,
+    "bytes": 2806160,
     "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5"
   },
   "glove": {
     "file": "SKM_glove_03.fbx",
-    "bytes": 3446560,
+    "bytes": 3037280,
     "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5"
   },
   "boot": {
     "file": "SKM_boot_03.fbx",
-    "bytes": 596832,
+    "bytes": 2291728,
     "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5"
   }
 }

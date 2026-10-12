@@ -34,6 +34,10 @@ for i,m in enumerate(sm.static_materials):
     slot=str(m.material_slot_name);mi=unreal.load_asset(MAT+'/MI_knight_03_'+slot);assert mi,slot;sm.set_material(i,mi)
 dm=unreal.DynamicMesh()
 _,ok=unreal.GeometryScript_AssetUtils.copy_mesh_from_static_mesh(sm,dm,unreal.GeometryScriptCopyMeshFromAssetOptions(request_tangents=True),unreal.GeometryScriptMeshReadLOD(lod_index=0));assert ok==unreal.GeometryScriptOutcomePins.SUCCESS
+if part=='boot':
+    # Collapse sub-micron cap edges before tangent generation. The FBX float
+    # round trip can leave a nearly coincident sole corner with a zero tangent.
+    unreal.GeometryScript_MeshRepair.repair_mesh_degenerate_geometry(dm,unreal.GeometryScriptDegenerateTriangleOptions(min_triangle_area=.0001,min_edge_length=.0001,compact_on_completion=True))
 unreal.GeometryScript_Normals.compute_tangents(dm,unreal.GeometryScriptTangentsOptions())
 mats=list(sm.static_materials)
 writeopt=unreal.GeometryScriptCopyMeshToAssetOptions(enable_recompute_normals=False,enable_recompute_tangents=False,replace_materials=True,new_materials=[m.material_interface for m in mats],new_material_slot_names=[m.material_slot_name for m in mats])
@@ -81,7 +85,7 @@ else:
 assert ok==unreal.GeometryScriptOutcomePins.SUCCESS and sk
 sk.set_editor_property('physics_asset',None)
 for asset,sub in [(sm,unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)),(sk,unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem))]:
-    bs=sub.get_lod_build_settings(asset,0);bs.recompute_normals=False;bs.recompute_tangents=False;bs.use_full_precision_u_vs=True;sub.set_lod_build_settings(asset,0,bs)
+    bs=sub.get_lod_build_settings(asset,0);bs.recompute_normals=False;bs.recompute_tangents=False;bs.use_full_precision_u_vs=True;bs.use_high_precision_tangent_basis=True;sub.set_lod_build_settings(asset,0,bs)
 for path in [sp,kp]:assert unreal.EditorAssetLibrary.save_asset(path,only_if_is_dirty=False)
 report={'part':part,'static':sp,'skeletal':kp,'skeleton':sk.skeleton.get_path_name(),'vertices':len(vs),'triangles':dm.get_triangle_count(),'weight_transfer_max_distance_cm':maxdist,'source_weight_max_sum_error':maxerror,'used_bones':sorted(used),'offset':offset,'saved':True}
 (W/(part+'_import_report.json')).write_text(json.dumps(report,indent=2));progress('COMPLETE');print(json.dumps(report))

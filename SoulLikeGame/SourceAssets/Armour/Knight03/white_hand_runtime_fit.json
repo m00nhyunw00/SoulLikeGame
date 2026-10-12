@@ -1,0 +1,11 @@
+{
+  "revision": 20,
+  "glove_reference": "/Game/_Assets/Armour/Meshes/SKM_glove_01",
+  "glove_bone_count": 71,
+  "fitting_surface": "actual Body rendered LOD1",
+  "skin_clearance_cm": 0.42,
+  "normal_seams": "coincident render vertices share padding normals",
+  "reason": "LODSync selects Body LOD1; absent corrective bones cannot be used on an independently visible follower",
+  "body_and_shared_skeleton_modified": false,
+  "verification": "awaiting actual Unreal tests"
+}

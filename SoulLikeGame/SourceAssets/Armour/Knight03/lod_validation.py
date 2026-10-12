@@ -17,7 +17,9 @@ def tick(dt):
    cam.set_world_location_and_rotation(loc,unreal.MathLibrary.find_look_at_rotation(loc,target),False,True);cam.set_field_of_view(53)
   if frame==14:
    unreal.SystemLibrary.execute_console_command(w,f'HighResShot 1600x1800 filename="{W.as_posix()}/{tag}_{index}.png"')
-   records.append({'lod':index,'parts':list(parts),'camera_distance_cm':492.09})
+   actual={k:c.get_predicted_lod_level() for k,c in parts.items()}
+   assert all(v==index for v in actual.values()),('LOD request overridden',index,actual)
+   records.append({'requested_lod':index,'actual_parts_lod':actual,'actual_body_lod':body.get_predicted_lod_level(),'camera_distance_cm':492.09})
   frame+=1
   if frame>=25:
    frame=0;index+=1

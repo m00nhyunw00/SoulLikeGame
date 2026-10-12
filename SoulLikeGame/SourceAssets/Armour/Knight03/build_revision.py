@@ -265,14 +265,20 @@ def studio():
     sc.render.engine='CYCLES';sc.cycles.samples=32;sc.cycles.use_denoising=True;sc.render.resolution_x=1050;sc.render.resolution_y=1400;sc.render.resolution_percentage=100;sc.view_settings.view_transform='AgX'
     return o
 
-def export():
-    stats={'unit':'cm','revision':'photo_harness_v21','parts':{}}
+def export(only_parts=None):
+    stats=json.loads((P/'knight03_model_stats.json').read_text()) if only_parts else {'unit':'cm','parts':{}}
+    stats['revision']=sc.get('white_knight_revision','photo_harness_v21')
+    optimization=[]
+    if sc.get('white_export_optimization'):
+        exec(compile((P/'optimize_white_export.py').read_text(),str(P/'optimize_white_export.py'),'exec'),globals())
     offsets={'helmet':(0,0,155.7938385),'knight':(0,0,117.144),'pants':(0,0,62.502),'glove':(0,0,102.889),'boot':(0,0,0)}
     for part,objects in PARTS.items():
+        if only_parts and part not in only_parts:continue
         copies=[]
         for o in objects:
             c=o.copy();c.data=o.data.copy();sc.collection.objects.link(c);copies.append(c)
             if c.data.uv_layers:c.data.uv_layers[0].name='UVMap'
+            if sc.get('white_export_optimization') and part!='helmet':optimize_white_copy(c,optimization)
         bpy.ops.object.select_all(action='DESELECT')
         for o in copies:o.select_set(True)
         bpy.context.view_layer.objects.active=copies[0];bpy.ops.object.join();o=copies[0];o.name='SM_'+part+'_03'
@@ -291,9 +297,14 @@ def export():
         for v in o.data.vertices:v.co-=blendco(offsets[part])
         activate(o)
         bpy.ops.export_scene.fbx(filepath=str(P/(o.name+'.fbx')),use_selection=True,object_types={'MESH'},axis_forward='-Y',axis_up='Z',global_scale=1.,apply_unit_scale=True,apply_scale_options='FBX_SCALE_NONE',use_mesh_modifiers=True,mesh_smooth_type='FACE',use_tspace=True,add_leaf_bones=False,bake_anim=False)
-        stats['parts'][part]={'static':o.name,'skeletal':'SKM_'+part+'_03','rig_reference':ref['path'],'rig_reference_key':'body' if part=='helmet' else {'knight':'chest','pants':'pants','glove':'gloves','boot':'boots'}[part],'skeleton':ref['skeleton'],'offset':offsets[part],'vertices':len(o.data.vertices),'triangles':len(o.data.polygons),'materials':[m.name for m in o.data.materials],'components':len(objects)}
+        stats['parts'][part]={'static':o.name,'skeletal':'SKM_'+part+'_03','rig_reference':ref['path'],'rig_reference_key':'body' if ref['path']==D['path'] else {'knight':'chest','pants':'pants','glove':'gloves','boot':'boots'}[part],'skeleton':ref['skeleton'],'offset':offsets[part],'vertices':len(o.data.vertices),'triangles':len(o.data.polygons),'materials':[m.name for m in o.data.materials],'components':len(objects)}
         bpy.data.objects.remove(o,do_unlink=True)
     (P/'knight03_model_stats.json').write_text(json.dumps(stats,indent=2));print(json.dumps(stats))
+    if optimization:
+        report=P/'white_export_optimization_report.json'
+        if only_parts and report.exists():
+            optimization=[x for x in json.loads(report.read_text())['components'] if x['part'] not in only_parts]+optimization
+        report.write_text(json.dumps({'source_construction_unchanged':True,'lining_not_decimated':True,'sample_surface_error_limit_cm':.035,'volume_error_limit':.025,'components':optimization},indent=2))
 
 if __name__=='__main__':
     exec((P/'refine_helmet.py').read_text(),globals());refine_helmet(PARTS['helmet'])

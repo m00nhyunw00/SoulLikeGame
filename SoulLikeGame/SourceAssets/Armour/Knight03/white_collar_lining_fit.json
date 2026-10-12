@@ -1,0 +1,9 @@
+{
+  "revision": 27,
+  "fitted_vertices": 1088,
+  "clearance_cm": 0.4,
+  "basis": "Body LOD1 surface and interpolated skin weights in exact chest reference bind",
+  "metal_bridge_added": false,
+  "shared_body_or_skeleton_changed": false,
+  "verification": "Reviewed in white32 actual frames and current Static previews; see quality_review.json for scope and limitations"
+}

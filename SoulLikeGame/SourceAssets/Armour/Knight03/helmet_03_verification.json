@@ -18,23 +18,23 @@
   "lods": [
     {
       "lod": 0,
-      "static_triangles": 242004,
-      "skeletal_triangles": 242004
+      "static_triangles": 83027,
+      "skeletal_triangles": 83027
     },
     {
       "lod": 1,
-      "static_triangles": 96802,
-      "skeletal_triangles": 60500
+      "static_triangles": 33211,
+      "skeletal_triangles": 20756
     },
     {
       "lod": 2,
-      "static_triangles": 33881,
-      "skeletal_triangles": 30249
+      "static_triangles": 11624,
+      "skeletal_triangles": 10378
     },
     {
       "lod": 3,
-      "static_triangles": 13310,
-      "skeletal_triangles": 15125
+      "static_triangles": 4566,
+      "skeletal_triangles": 5188
     }
   ],
   "tangents": [
@@ -47,6 +47,14 @@
       "invalid": 0
     }
   ],
+  "uv_channels": {
+    "static": 2,
+    "skeletal": 2
+  },
+  "high_precision_tangent_basis": {
+    "static": true,
+    "skeletal": true
+  },
   "preexisting_reference_cross_side_vertices": 490,
   "unexpected_cross_side_vertices": 0,
   "convex_collision_count": 0,

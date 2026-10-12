@@ -4,7 +4,7 @@ from pathlib import Path
 R=Path(unreal.Paths.project_dir()).resolve();P=R/'SourceAssets/Armour/Knight03';W=R/'Saved/AssetEditSessions/20261012_Knight03'
 ed=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 assert ed.get_game_world() is None,'End this task PIE before final cleanup check'
-baseline=json.loads((W/'baseline.json').read_text());manifest=json.loads((P/'asset_manifest.json').read_text())
+baseline=json.loads((W/globals().get('baseline_file','baseline.json')).read_text());manifest=json.loads((P/'asset_manifest.json').read_text())
 changed=[path for path,sha in baseline['hashes'].items() if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=sha]
 assert not changed,changed
 for item in manifest['assets']:

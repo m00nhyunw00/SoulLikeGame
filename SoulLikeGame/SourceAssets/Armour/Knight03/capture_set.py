@@ -9,6 +9,8 @@ targets={'front':((440,0,120),(0,0,108),54),'quarter':((385,-245,145),(0,0,108),
 targets['neck']=((160,-90,156),(0,0,146),30)
 targets['opposite_quarter']=((385,245,145),(0,0,108),54)
 targets['opposite_helmet']=((165,95,189),(0,0,176),36)
+targets['rear_chest']=((-225,-115,151),(0,0,128),36)
+targets['rear_legs']=((-245,-95,73),(0,0,54),40)
 def setup(name):
     off,look,fov=targets[name];origin=body.get_world_location();loc=origin+unreal.Vector(*off);target=origin+unreal.Vector(*look)
     cam.set_world_location_and_rotation(loc,unreal.MathLibrary.find_look_at_rotation(loc,target),False,True);cam.set_field_of_view(fov)

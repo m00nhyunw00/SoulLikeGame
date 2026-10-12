@@ -5,36 +5,39 @@
   "static_skeletal_triangles_equal": true,
   "bone_hierarchy_and_bind_pose_match": true,
   "max_bind_translation_error_cm": 0.0,
-  "weight_max_sum_error": 5.21540641784668e-08,
+  "weight_max_sum_error": 4.889443516731262e-08,
   "unweighted_vertices": 0,
-  "cross_side_influences": 36,
-  "max_influences": 7,
+  "cross_side_influences": 4,
+  "max_influences": 10,
   "materials": [
     "Steel",
     "Gold",
+    "DarkSteel",
+    "Leather",
+    "Mail",
     "Edge",
-    "RefChest"
+    "Cloth"
   ],
   "lods": [
     {
       "lod": 0,
-      "static_triangles": 57412,
-      "skeletal_triangles": 57412
+      "static_triangles": 110139,
+      "skeletal_triangles": 110139
     },
     {
       "lod": 1,
-      "static_triangles": 22965,
-      "skeletal_triangles": 14351
+      "static_triangles": 44056,
+      "skeletal_triangles": 27533
     },
     {
       "lod": 2,
-      "static_triangles": 8038,
-      "skeletal_triangles": 7175
+      "static_triangles": 15420,
+      "skeletal_triangles": 13766
     },
     {
       "lod": 3,
-      "static_triangles": 3157,
-      "skeletal_triangles": 3588
+      "static_triangles": 6057,
+      "skeletal_triangles": 6881
     }
   ],
   "tangents": [
@@ -47,8 +50,42 @@
       "invalid": 0
     }
   ],
+  "uv_channels": {
+    "static": 2,
+    "skeletal": 2
+  },
+  "high_precision_tangent_basis": {
+    "static": true,
+    "skeletal": true
+  },
   "preexisting_reference_cross_side_vertices": 32,
   "unexpected_cross_side_vertices": 0,
+  "inherited_centerline_correctives_on_fitted_lining": [
+    {
+      "vertex": 31111,
+      "reference_vertex": 784,
+      "fitting_offset_cm": 2.6000003126409696,
+      "maximum_weight_difference": 0.0
+    },
+    {
+      "vertex": 31159,
+      "reference_vertex": 751,
+      "fitting_offset_cm": 2.5999981943094475,
+      "maximum_weight_difference": 0.0
+    },
+    {
+      "vertex": 31289,
+      "reference_vertex": 751,
+      "fitting_offset_cm": 2.5999981943094475,
+      "maximum_weight_difference": 0.0
+    },
+    {
+      "vertex": 31298,
+      "reference_vertex": 784,
+      "fitting_offset_cm": 2.6000003126409696,
+      "maximum_weight_difference": 0.0
+    }
+  ],
   "convex_collision_count": 0,
   "physics_asset": "None"
 }

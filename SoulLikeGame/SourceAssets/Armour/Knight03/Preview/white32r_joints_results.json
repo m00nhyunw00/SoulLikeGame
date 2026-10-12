@@ -1,0 +1,18 @@
+[
+  {
+    "detail": "neck_forward",
+    "animation": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01",
+    "time_seconds": 0.3,
+    "target_bone": "neck_01",
+    "actual_body_lod": 1,
+    "body_forced_lod_model": 2
+  },
+  {
+    "detail": "neck_back",
+    "animation": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01",
+    "time_seconds": 0.58,
+    "target_bone": "neck_01",
+    "actual_body_lod": 1,
+    "body_forced_lod_model": 2
+  }
+]

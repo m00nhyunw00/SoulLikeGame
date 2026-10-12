@@ -1,4 +1,4 @@
-# Knight03 — 사진 기반 기사 방어구
+# Knight03 — 사진 기반 백기사 방어구
 
 작업 상태와 최종 검증 판정은 `quality_review.json`에 기록한다. 이 문서만으로 품질 통과를 뜻하지 않는다.
 
@@ -14,7 +14,7 @@
 | 장갑 | SM_glove_03 | SKM_glove_03 | BP_Gloves2 / SKM_glove_01 |
 | 신발 | SM_boot_03 | SKM_boot_03 | BP_Boots2 / SKM_boot_04 |
 
-전용 재질은 `/Game/_Assets/Armour/Materials/MI_knight_03_*`, 새 표면 텍스처는 `/Game/_Assets/Armour/Textures/T_knight_03_*`에 있다. 몸통·바지·신발의 원본 표면을 보존한 부분에만 해당 원본의 UV 및 텍스처를 사용했다. 장갑 내피는 검은 가죽 재질이며 새 판금에는 독립 UV와 전용 Metal/Leather/Mail 표면을 사용한다. `reference_material_provenance.json`에 조사한 기준 재질을 기록했다.
+전용 재질은 `/Game/_Assets/Armour/Materials/MI_knight_03_*`, 표면 텍스처는 `/Game/_Assets/Armour/Textures/T_knight_03_*`에 있다. 백기사 수정에서는 노출되는 겉판을 새 토폴로지로 다시 만들고 기존 장비의 아틀라스 재질을 제거한다. `Metal/Leather/Mail/Cloth`는 독립 표면이며 모든 금속 부위가 같은 은백색 재질 계열을 사용한다. 이전 `reference_material_provenance.json`은 기준 조사 기록이며 새 겉판의 재질 공급원이 아니다. 자세한 수정 기준은 `WHITE_KNIGHT_DESIGN.md`에 있다.
 
 ## 착용
 
@@ -26,15 +26,19 @@
 
 ## 편집 및 재현
 
-- `Knight03_Construction.blend`: 개별 판금·깃털·날개·발톱을 분리한 편집 소스. 기준 Albedo 이미지를 패킹했다.
+- `Knight03_Construction.blend`: 개별 겉판·옆 날개 깃털·가동판·뒤 직물 안감을 분리한 편집 소스. 머리 위 새와 발톱 장식은 제거한다.
 - `SM_*.fbx`: Static 교환 파일.
 - `SKM_*.fbx`: Unreal에 저장된 기준 스켈레톤·LOD0 웨이트를 포함하는 Skeletal 교환 파일. Blender에서는 FBX의 `root` 노드가 Armature 오브젝트로 표현된다.
 - `*_skin.json`: 생성 좌표와 정점별 웨이트, 피벗 이동.
 - `ReferenceBasis`: 실제 기준 장비의 메시·본·웨이트·텍스처 및 사용자 컨셉.
 
-Blender 4.5 LTS에서 `build_knight03.py`를 실행하면 구성 메시를 다시 만든다. 현재 `.blend`를 직접 수정했으면 `export_construction.py`를 사용해 재생성 없이 FBX와 스킨 데이터를 갱신한다. 전체 재생성은 현재 구성 파일을 덮으므로 수동 편집본은 먼저 따로 저장한다.
+Blender 4.5 LTS에서 `build_knight03.py`를 실행하면 기준 제작 단계를 거친 뒤 `redesign_white_knight.py`로 백기사 겉판을 다시 만든다. 현재 `.blend`를 직접 수정했으면 `export_construction.py`를 사용해 재생성 없이 FBX와 스킨 데이터를 갱신한다. 전체 재생성은 현재 구성 파일을 덮으므로 수동 편집본은 먼저 따로 저장한다. `redesign_white_knight.py`의 단독 실행 입력은 영구 보존한 `ReferenceBasis/white_redesign_base.blend`이며 `Saved`의 임시 백업에 의존하지 않는다.
 
-Unreal에서는 자기 검증용 PIE를 종료한 뒤 `setup_materials.py`, `setup_reference_materials.py`, `import_part.py` 순서로 처리한다. `import_part.py`에는 `part`를 `helmet/knight/pants/glove/boot` 중 하나로 전달한다. 기존 에셋의 무단 덮어쓰기를 막는 작업 소유권 기록이 필요하다. 무거운 임포트·LOD·저장은 `references/project-reference.md`에 따른 독립 globals의 일회성 Slate post-tick 콜백에서 실행한다.
+일반 Python에서 `create_white_knight_surfaces.py`로 은백색 금속과 직물 표면을 만든다. Unreal에서는 자기 검증용 PIE를 종료한 뒤 `setup_white_knight_materials.py`, `import_part.py` 순서로 처리한다. 이전 `setup_reference_materials.py`를 실행하면 이전 톤으로 되돌아가므로 백기사 재현에는 사용하지 않는다. `import_part.py`에는 `part`를 `helmet/knight/pants/glove/boot` 중 하나로 전달한다. 기존 에셋의 무단 덮어쓰기를 막는 작업 소유권 기록이 필요하다. 무거운 임포트·LOD·저장은 스킬의 실행 규칙에 따른 독립 globals의 일회성 Slate post-tick 콜백에서 실행한다.
+
+`create_white_knight_ornaments.py`는 부위별 4K 음각·낮은 양각 노멀과 마모 마스크를 생성한다. `apply_white_knight_detail.py`가 기존 금속 UV0를 보존하며 두 번째 UV에 문양 영역을 배치한다. 큰 능선·판금 겹침·테두리는 실제 형상이며, 미세한 조각선은 표면 노멀맵이다. `Ornament_Mask`의 R/G/B/A는 각각 홈의 때, 마찰 광택, 음각선, 방향성 잔흠집이다. 재현 시 이 두 스크립트와 재질 설정을 함께 적용한다.
+
+사용자의 추가 요청에 따라 음각의 명암과 깊이 표현을 강화하고, 별도 `Ornament_Inlay` 마스크로 흉갑·전완·다리의 일부 곡선 홈에만 금색 상감을 배치한다. 음각선은 3배 해상도로 그린 뒤 축소해 계단 현상을 줄인다. 노멀맵의 최대 홈 깊이는 제작용 환산치 0.075cm이며 실제 기하학적 구멍을 의미하지 않는다.
 
 다섯 부위 임포트 후 `configure_glove_lods.py`, `verify_and_lods.py`, `verify_bind_transforms.py`, `export_skeletal.py`를 실행한다. 장갑은 전용 `LOD_knight_03_Gloves` 설정에서 내피와 손가락 경계·부피를 보존한다. 일반 자동 감소율을 적용하면 먼 거리에서 내피가 줄어 피부가 드러날 수 있으므로 이 단계를 생략하지 않는다. `check_skeletal_exchange.py`는 Blender에서 최종 Skeletal FBX의 본과 웨이트를 다시 읽는다.
 
@@ -44,4 +48,16 @@ Unreal에서는 자기 검증용 PIE를 종료한 뒤 `setup_materials.py`, `set
 
 `*_verification.json`, `bind_transform_verification.json`, `skeletal_fbx_verification.json`은 수치 검사다. `Preview`에는 실제 Unreal 착용·관절·Static 및 추가 최종 검토 화면을 보존한다. 대표 자세 검증은 모든 애니메이션 프레임과 표정의 무관통을 보장하지 않는다.
 
+`combination_validation.py`는 신발만 잠시 숨긴 상태에서 바지의 종아리·발목 길이와 무릎 굽힘을 확인하고 기존 표시 상태를 복구한다. 이 검사에서 발이 맨발로 보이는 것은 의도한 조건이며, 신발을 착용한 밑창에서 피부가 비치는 결함과 구분한다.
+
+플레이어의 `LODSync`가 Body의 실제 LOD를 다시 설정하므로 `set_forced_lod(1)` 호출만으로 LOD0 검사라고 기록하면 안 된다. 관절 검사는 촬영 시 `get_predicted_lod_level()`을 기록한다. `ReferenceBasis/body_lod1_rest.json`은 실제 렌더 LOD1의 읽기 전용 측정이며, 새 장갑의 내피 피팅에 사용한다. 장갑은 기존 71본 계층을 유지하고 그 계층에 없는 손가락 half-angle 영향은 인접 기본 본으로 분배한다. 실제 동작과 LOD 검증 결과는 별도로 확인해야 한다.
+
 원본 사진에 보이지 않는 등판·허리 뒤·잠금 구조는 앞면 디자인과 기준 장비의 가동 구조를 이어 설계했다.
+
+최신 마감은 은백색 바탕에 소량의 잔흠집·모서리 마찰만 남긴다. 바지 내피는 `refine_white_runtime_knees.py`에서 실제 Body LOD1 표면과 웨이트로 다시 맞추며, 무릎은 0.65cm, 허벅지·종아리는 0.42cm의 제작 여유를 둔다. 기존 바지의 본 150개와 bind pose는 유지한다. 중앙 골반의 소량 반대편 보정 웨이트는 실제 Body의 전체 웨이트 벡터와 출처 정점을 대조해 기록하며 팔다리의 임의 좌우 혼입으로 허용하지 않는다.
+
+`refine_white_collar_lining.py`는 승모근 내피를 실제 몸 표면에 0.40cm 여유로 맞추고 해당 표면의 웨이트를 보간한다. 목과 어깨 연결부에 새 금속판을 추가하지 않는다. 이 수치는 제작 여유이며 실제 관통 판정은 저장된 메시의 Unreal 착용 사진을 따른다.
+
+목과 승모근에는 Face 컴포넌트의 표면도 포함된다. `refine_white_face_neck.py`는 읽기 전용으로 측정한 `ReferenceBasis/face_lod1_rest.json`을 이용해 해당 경계를 0.60cm 여유의 유연한 내피로 연결한다. `refine_white_thigh_clearance.py`는 좌우 공통 단면으로 허벅지 판금과 내피 사이를 보정한다. Body·Face를 숨기거나 기준 메시를 변형하지 않는다.
+
+드롭용 Static에서도 내피 경계를 확인한다. `refine_white_drop_seams.py`는 목 정면 상단과 허리의 내피를 판금 안쪽으로 정리한다. 목 옆·어깨의 피부 커버리지는 보존한다. 바지 내피의 허리·발목 끝단은 삼각형 단위 절단 대신 연속 높이의 마감선으로 연결한다. 착용용과 드롭용 모두 같은 형상을 사용하며, 목 숙임·무릎 굽힘은 해당 변경 뒤 다시 확인한다.

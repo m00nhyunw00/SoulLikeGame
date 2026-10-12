@@ -9,15 +9,15 @@
     "maximum_scale_distance": 0.0,
     "bone_count": 150
   },
-  "glove": {
-    "maximum_quaternion_component_distance": 0.0,
-    "maximum_scale_distance": 0.0,
-    "bone_count": 71
-  },
   "pants": {
     "maximum_quaternion_component_distance": 0.0,
     "maximum_scale_distance": 0.0,
     "bone_count": 150
+  },
+  "glove": {
+    "maximum_quaternion_component_distance": 0.0,
+    "maximum_scale_distance": 0.0,
+    "bone_count": 71
   },
   "boot": {
     "maximum_quaternion_component_distance": 0.0,
