@@ -29,4 +29,4 @@ def refine_white_drop_seams():
                 v.co=blendco(center+q*((d-margin)/r));count+=1;maxmove=max(maxmove,delta)
         finish(ob,0,0);changes[ob.name]={'seated_vertices':count,'maximum_cm':maxmove}
     sc['white_drop_seams']=1
-    (P/'white_drop_seams.json').write_text(json.dumps({'revision':32,'plate_inside_clearance_cm':{'neck_front_upper':.38,'waist':.42},'changes':changes,'pants_waist_hem_z_cm':104.2,'pants_cuff_hem_z_cm':14.0,'static_skeletal_same_geometry':True},indent=2))
+    (P/'white_drop_seams.json').write_text(json.dumps({'revision':32,'plate_inside_clearance_cm':{'neck_front_upper':.38,'waist':.42},'changes':changes,'pants_boundary_note':'Final continuous waist/cuff clipping is recorded by refine_white_waist_coverage.py','static_skeletal_same_geometry':True},indent=2))

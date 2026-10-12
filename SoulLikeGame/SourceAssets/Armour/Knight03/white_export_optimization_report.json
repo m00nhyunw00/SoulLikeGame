@@ -1394,136 +1394,57 @@
       "part": "pants",
       "component": "l White Knight articulated posterior cuisse 1.001",
       "triangles_before": 6064,
-      "triangles_after": 1516,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.019552186131477356,
-      "volume_relative_error": 0.005712152220129774
+      "triangles_after": 6064,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "l White Knight articulated posterior cuisse 2.001",
       "triangles_before": 6064,
-      "triangles_after": 1516,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.01448248140513897,
-      "volume_relative_error": 0.005438133878480467
+      "triangles_after": 6064,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "l White Knight front cuisse shell.001",
       "triangles_before": 9504,
-      "triangles_after": 4276,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.025616660714149475,
-      "volume_relative_error": 0.0027986786877385317
+      "triangles_after": 9504,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "l White Knight oblique cuisse overlap 0.001",
       "triangles_before": 3380,
-      "triangles_after": 844,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.018882816657423973,
-      "volume_relative_error": 0.014736702540992241
+      "triangles_after": 3380,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "l White Knight oblique cuisse overlap 1.001",
       "triangles_before": 3380,
-      "triangles_after": 844,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.015950581058859825,
-      "volume_relative_error": 0.01582357694410086
+      "triangles_after": 3380,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "l White Knight posterior cuisse forged hem 1.001",
       "triangles_before": 2684,
-      "triangles_after": 1744,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.002074534771963954,
-      "volume_relative_error": 0.0002447168516745979
+      "triangles_after": 2684,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "l White Knight posterior cuisse forged hem 2.001",
       "triangles_before": 2684,
-      "triangles_after": 1744,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.022421283647418022,
-      "volume_relative_error": 0.0028914092206985265
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight rear tasset seated side rim.004",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0015388882020488381,
-      "volume_relative_error": 0.001668534335030225
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight rear tasset seated side rim.005",
-      "triangles_before": 682,
-      "triangles_after": 682,
+      "triangles_after": 2684,
       "reduced": false,
-      "maximum_sample_surface_error_cm": 0.0,
-      "volume_relative_error": 0.0
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight rear tasset seated side rim.006",
-      "triangles_before": 682,
-      "triangles_after": 682,
-      "reduced": false,
-      "maximum_sample_surface_error_cm": 0.0,
-      "volume_relative_error": 0.0
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight rear tasset seated side rim.007",
-      "triangles_before": 682,
-      "triangles_after": 682,
-      "reduced": false,
-      "maximum_sample_surface_error_cm": 0.0,
-      "volume_relative_error": 0.0
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight rear tasset turned lower hem.002",
-      "triangles_before": 1164,
-      "triangles_after": 290,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.010331537574529648,
-      "volume_relative_error": 0.013639757527711405
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight rear tasset turned lower hem.003",
-      "triangles_before": 1164,
-      "triangles_after": 290,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.011252455413341522,
-      "volume_relative_error": 0.0159097800098007
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight shaped rear tasset leaf 0.001",
-      "triangles_before": 6624,
-      "triangles_after": 1656,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.004036969039589167,
-      "volume_relative_error": 1.1021383419240749e-05
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight shaped rear tasset leaf 1.001",
-      "triangles_before": 6624,
-      "triangles_after": 1656,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.004555453546345234,
-      "volume_relative_error": 0.0006470350064992081
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
@@ -1554,39 +1475,19 @@
     },
     {
       "part": "pants",
-      "component": "l White Knight split front tasset leaf 0.001",
-      "triangles_before": 5128,
-      "triangles_after": 1282,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.003709823591634631,
-      "volume_relative_error": 0.00014669415148793608
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight split front tasset leaf 1.001",
-      "triangles_before": 5128,
-      "triangles_after": 1282,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.00282010599039495,
-      "volume_relative_error": 0.000391277127658074
-    },
-    {
-      "part": "pants",
       "component": "r White Knight articulated posterior cuisse 1.001",
       "triangles_before": 6064,
-      "triangles_after": 1516,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.02122386358678341,
-      "volume_relative_error": 0.005965098481614639
+      "triangles_after": 6064,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "r White Knight articulated posterior cuisse 2.001",
       "triangles_before": 6064,
-      "triangles_after": 1516,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.015488961711525917,
-      "volume_relative_error": 0.004839413025515049
+      "triangles_after": 6064,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
@@ -1594,116 +1495,39 @@
       "triangles_before": 9504,
       "triangles_after": 9504,
       "reduced": false,
-      "maximum_sample_surface_error_cm": 0.0,
-      "volume_relative_error": 0.0
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "r White Knight oblique cuisse overlap 0.001",
       "triangles_before": 3380,
-      "triangles_after": 844,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.019842179492115974,
-      "volume_relative_error": 0.01377452648487587
+      "triangles_after": 3380,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "r White Knight oblique cuisse overlap 1.001",
       "triangles_before": 3380,
-      "triangles_after": 844,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.014546636492013931,
-      "volume_relative_error": 0.0150974960051099
+      "triangles_after": 3380,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "r White Knight posterior cuisse forged hem 1.001",
       "triangles_before": 2684,
-      "triangles_after": 1744,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0021193441934883595,
-      "volume_relative_error": 0.0006213084171825534
+      "triangles_after": 2684,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "r White Knight posterior cuisse forged hem 2.001",
       "triangles_before": 2684,
-      "triangles_after": 1206,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0036150708328932524,
-      "volume_relative_error": 0.005996611645307293
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight rear tasset seated side rim.004",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0017838982166722417,
-      "volume_relative_error": 0.0022666854030726213
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight rear tasset seated side rim.005",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0011978772236034274,
-      "volume_relative_error": 0.016181586562094452
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight rear tasset seated side rim.006",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.001438833773136139,
-      "volume_relative_error": 0.00927018761131082
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight rear tasset seated side rim.007",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0007123691611923277,
-      "volume_relative_error": 0.007925589987997195
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight rear tasset turned lower hem.002",
-      "triangles_before": 1164,
-      "triangles_after": 290,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.00971372239291668,
-      "volume_relative_error": 0.010666880662160372
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight rear tasset turned lower hem.003",
-      "triangles_before": 1164,
-      "triangles_after": 290,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.01270951610058546,
-      "volume_relative_error": 0.009462373300613391
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight shaped rear tasset leaf 0.001",
-      "triangles_before": 6624,
-      "triangles_after": 1656,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0034216665662825108,
-      "volume_relative_error": 0.0002905248423656914
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight shaped rear tasset leaf 1.001",
-      "triangles_before": 6624,
-      "triangles_after": 1656,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0044978768564760685,
-      "volume_relative_error": 0.0008608424008119675
+      "triangles_after": 2684,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
@@ -1734,129 +1558,67 @@
     },
     {
       "part": "pants",
-      "component": "r White Knight split front tasset leaf 0.001",
-      "triangles_before": 5128,
-      "triangles_after": 1282,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0037101609632372856,
-      "volume_relative_error": 2.4639618264821195e-05
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight split front tasset leaf 1.001",
-      "triangles_before": 5128,
-      "triangles_after": 1282,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0028125497046858072,
-      "volume_relative_error": 0.00028541829359374216
-    },
-    {
-      "part": "pants",
       "component": "White Knight cuisse rolled lip.002",
       "triangles_before": 1292,
-      "triangles_after": 580,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.01445738784968853,
-      "volume_relative_error": 0.008181548944646844
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "White Knight cuisse rolled lip.003",
       "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.020592164248228073,
-      "volume_relative_error": 0.009632604781341758
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "White Knight cuisse rolled lip.006",
       "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.03240825608372688,
-      "volume_relative_error": 0.01342336586001247
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "White Knight cuisse rolled lip.007",
       "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.021789629012346268,
-      "volume_relative_error": 0.015558561258086967
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "White Knight diagonal cuisse fine gilt lip.004",
       "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.030119236558675766,
-      "volume_relative_error": 0.013283824902801888
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "White Knight diagonal cuisse fine gilt lip.005",
       "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.026844915002584457,
-      "volume_relative_error": 0.011186411698628662
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "White Knight diagonal cuisse fine gilt lip.006",
       "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.030261585488915443,
-      "volume_relative_error": 0.01630873156694268
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
       "component": "White Knight diagonal cuisse fine gilt lip.007",
       "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.02681356482207775,
-      "volume_relative_error": 0.013176049052368799
-    },
-    {
-      "part": "pants",
-      "component": "White Knight pointed tasset bottom.002",
-      "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.004079371690750122,
-      "volume_relative_error": 0.024550613484467743
-    },
-    {
-      "part": "pants",
-      "component": "White Knight pointed tasset bottom.003",
-      "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0037484520580619574,
-      "volume_relative_error": 0.00362037424150663
-    },
-    {
-      "part": "pants",
-      "component": "White Knight pointed tasset bottom.006",
-      "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0033262569922953844,
-      "volume_relative_error": 0.02000740755521191
-    },
-    {
-      "part": "pants",
-      "component": "White Knight pointed tasset bottom.007",
-      "triangles_before": 1292,
-      "triangles_after": 322,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.003361755982041359,
-      "volume_relative_error": 0.004725655099488524
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "pants",
@@ -1911,78 +1673,6 @@
       "reduced": true,
       "maximum_sample_surface_error_cm": 0.021772610023617744,
       "volume_relative_error": 0.0016066411896424881
-    },
-    {
-      "part": "pants",
-      "component": "White Knight tasset fine longitudinal rim.004",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 7.76234628574457e-06,
-      "volume_relative_error": 0.0041002718657927595
-    },
-    {
-      "part": "pants",
-      "component": "White Knight tasset fine longitudinal rim.005",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 7.68876816437114e-06,
-      "volume_relative_error": 0.024580850462163184
-    },
-    {
-      "part": "pants",
-      "component": "White Knight tasset fine longitudinal rim.006",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 1.537753632874228e-05,
-      "volume_relative_error": 0.021842202407885702
-    },
-    {
-      "part": "pants",
-      "component": "White Knight tasset fine longitudinal rim.007",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 1.5325696949730627e-05,
-      "volume_relative_error": 0.0018416448208011804
-    },
-    {
-      "part": "pants",
-      "component": "White Knight tasset fine longitudinal rim.012",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 7.864199687901419e-06,
-      "volume_relative_error": 0.004264982695915798
-    },
-    {
-      "part": "pants",
-      "component": "White Knight tasset fine longitudinal rim.013",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 7.921813448774628e-06,
-      "volume_relative_error": 0.017300527281468026
-    },
-    {
-      "part": "pants",
-      "component": "White Knight tasset fine longitudinal rim.014",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 1.537753632874228e-05,
-      "volume_relative_error": 0.019061622352323893
-    },
-    {
-      "part": "pants",
-      "component": "White Knight tasset fine longitudinal rim.015",
-      "triangles_before": 682,
-      "triangles_after": 170,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 1.5325696949730627e-05,
-      "volume_relative_error": 0.016008884344151708
     },
     {
       "part": "knight",
@@ -2175,6 +1865,24 @@
     },
     {
       "part": "knight",
+      "component": "l White Knight split front tasset leaf 0.001",
+      "triangles_before": 5128,
+      "triangles_after": 1282,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.003709823591634631,
+      "volume_relative_error": 0.00014669415148793608
+    },
+    {
+      "part": "knight",
+      "component": "l White Knight split front tasset leaf 1.001",
+      "triangles_before": 5128,
+      "triangles_after": 1282,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.00282010599039495,
+      "volume_relative_error": 0.000391277127658074
+    },
+    {
+      "part": "knight",
       "component": "r White Knight closed tapered rerebrace.001",
       "triangles_before": 7040,
       "triangles_after": 1760,
@@ -2310,30 +2018,45 @@
     },
     {
       "part": "knight",
+      "component": "r White Knight split front tasset leaf 0.001",
+      "triangles_before": 5128,
+      "triangles_after": 1282,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0037101609632372856,
+      "volume_relative_error": 2.4639618264821195e-05
+    },
+    {
+      "part": "knight",
+      "component": "r White Knight split front tasset leaf 1.001",
+      "triangles_before": 5128,
+      "triangles_after": 1282,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0028125497046858072,
+      "volume_relative_error": 0.00028541829359374216
+    },
+    {
+      "part": "knight",
       "component": "White Knight articulated waist lame 0.001",
       "triangles_before": 5216,
-      "triangles_after": 1304,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.013193650171160698,
-      "volume_relative_error": 0.013459625533457698
+      "triangles_after": 5216,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "knight",
       "component": "White Knight articulated waist lame 1.001",
       "triangles_before": 5216,
-      "triangles_after": 1304,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.014319187961518764,
-      "volume_relative_error": 0.010643233665940888
+      "triangles_after": 5216,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "knight",
       "component": "White Knight articulated waist lame 2.001",
       "triangles_before": 5216,
-      "triangles_after": 1304,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.014331545680761337,
-      "volume_relative_error": 0.011672576663687595
+      "triangles_after": 5216,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     },
     {
       "part": "knight",
@@ -2373,6 +2096,42 @@
     },
     {
       "part": "knight",
+      "component": "White Knight continuous rear apron rolled hem.001",
+      "triangles_before": 1932,
+      "triangles_after": 482,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.007807372137904167,
+      "volume_relative_error": 0.001197886916660007
+    },
+    {
+      "part": "knight",
+      "component": "White Knight continuous rear apron side roll.002",
+      "triangles_before": 780,
+      "triangles_after": 194,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0020720767788589,
+      "volume_relative_error": 0.01874383032622684
+    },
+    {
+      "part": "knight",
+      "component": "White Knight continuous rear apron side roll.003",
+      "triangles_before": 780,
+      "triangles_after": 194,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0018981751054525375,
+      "volume_relative_error": 0.006532776830943665
+    },
+    {
+      "part": "knight",
+      "component": "White Knight continuous rear tasset leaf.001",
+      "triangles_before": 18144,
+      "triangles_after": 4536,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0043761576525866985,
+      "volume_relative_error": 0.00010358247720732017
+    },
+    {
+      "part": "knight",
       "component": "White Knight cuirass rolled perimeter.002",
       "triangles_before": 1292,
       "triangles_after": 1292,
@@ -2388,24 +2147,6 @@
       "reduced": true,
       "maximum_sample_surface_error_cm": 0.023071102797985077,
       "volume_relative_error": 0.01614434839468004
-    },
-    {
-      "part": "knight",
-      "component": "White Knight dorsal swept gilt hem 0.001",
-      "triangles_before": 2684,
-      "triangles_after": 1206,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.005732949357479811,
-      "volume_relative_error": 0.015301454731076691
-    },
-    {
-      "part": "knight",
-      "component": "White Knight dorsal swept gilt hem 1.001",
-      "triangles_before": 2684,
-      "triangles_after": 1206,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0034940987825393677,
-      "volume_relative_error": 0.019168005080583694
     },
     {
       "part": "knight",
@@ -2460,6 +2201,42 @@
       "reduced": true,
       "maximum_sample_surface_error_cm": 0.0043596187606453896,
       "volume_relative_error": 0.008010277496309781
+    },
+    {
+      "part": "knight",
+      "component": "White Knight pointed tasset bottom.002",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.004079371690750122,
+      "volume_relative_error": 0.024550613484467743
+    },
+    {
+      "part": "knight",
+      "component": "White Knight pointed tasset bottom.003",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0037484520580619574,
+      "volume_relative_error": 0.00362037424150663
+    },
+    {
+      "part": "knight",
+      "component": "White Knight pointed tasset bottom.006",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0033262569922953844,
+      "volume_relative_error": 0.02000740755521191
+    },
+    {
+      "part": "knight",
+      "component": "White Knight pointed tasset bottom.007",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.003361755982041359,
+      "volume_relative_error": 0.004725655099488524
     },
     {
       "part": "knight",
@@ -2544,39 +2321,83 @@
     },
     {
       "part": "knight",
-      "component": "White Knight sculpted dorsal overlap 0.001",
-      "triangles_before": 17280,
-      "triangles_after": 4320,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.013280099257826805,
-      "volume_relative_error": 0.0018345181859398263
-    },
-    {
-      "part": "knight",
-      "component": "White Knight sculpted dorsal overlap 1.001",
-      "triangles_before": 17280,
-      "triangles_after": 4320,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0069628809578716755,
-      "volume_relative_error": 0.0007101757089627014
-    },
-    {
-      "part": "knight",
-      "component": "White Knight sculpted dorsal overlap 2.001",
-      "triangles_before": 17280,
-      "triangles_after": 4320,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.005812522489577532,
-      "volume_relative_error": 0.0001311949256672662
-    },
-    {
-      "part": "knight",
       "component": "White Knight swept keeled breastplate.001",
       "triangles_before": 45184,
-      "triangles_after": 11296,
+      "triangles_after": 45184,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "knight",
+      "component": "White Knight tasset fine longitudinal rim.004",
+      "triangles_before": 682,
+      "triangles_after": 170,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.010985172353684902,
-      "volume_relative_error": 0.00023326450999150428
+      "maximum_sample_surface_error_cm": 7.76234628574457e-06,
+      "volume_relative_error": 0.0041002718657927595
+    },
+    {
+      "part": "knight",
+      "component": "White Knight tasset fine longitudinal rim.005",
+      "triangles_before": 682,
+      "triangles_after": 170,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 7.68876816437114e-06,
+      "volume_relative_error": 0.024580850462163184
+    },
+    {
+      "part": "knight",
+      "component": "White Knight tasset fine longitudinal rim.006",
+      "triangles_before": 682,
+      "triangles_after": 170,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 1.537753632874228e-05,
+      "volume_relative_error": 0.021842202407885702
+    },
+    {
+      "part": "knight",
+      "component": "White Knight tasset fine longitudinal rim.007",
+      "triangles_before": 682,
+      "triangles_after": 170,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 1.5325696949730627e-05,
+      "volume_relative_error": 0.0018416448208011804
+    },
+    {
+      "part": "knight",
+      "component": "White Knight tasset fine longitudinal rim.012",
+      "triangles_before": 682,
+      "triangles_after": 170,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 7.864199687901419e-06,
+      "volume_relative_error": 0.004264982695915798
+    },
+    {
+      "part": "knight",
+      "component": "White Knight tasset fine longitudinal rim.013",
+      "triangles_before": 682,
+      "triangles_after": 170,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 7.921813448774628e-06,
+      "volume_relative_error": 0.017300527281468026
+    },
+    {
+      "part": "knight",
+      "component": "White Knight tasset fine longitudinal rim.014",
+      "triangles_before": 682,
+      "triangles_after": 170,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 1.537753632874228e-05,
+      "volume_relative_error": 0.019061622352323893
+    },
+    {
+      "part": "knight",
+      "component": "White Knight tasset fine longitudinal rim.015",
+      "triangles_before": 682,
+      "triangles_after": 170,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 1.5325696949730627e-05,
+      "volume_relative_error": 0.016008884344151708
     },
     {
       "part": "knight",
@@ -2595,6 +2416,48 @@
       "reduced": true,
       "maximum_sample_surface_error_cm": 0.0079551562666893,
       "volume_relative_error": 0.012481665037071266
+    },
+    {
+      "part": "knight",
+      "component": "White Knight sculpted dorsal overlap 0.001",
+      "triangles_before": 17280,
+      "triangles_after": 17280,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "knight",
+      "component": "White Knight dorsal swept gilt hem 0.001",
+      "triangles_before": 3708,
+      "triangles_after": 2410,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0024676183238625526,
+      "volume_relative_error": 0.013102011698405636
+    },
+    {
+      "part": "knight",
+      "component": "White Knight sculpted dorsal overlap 1.001",
+      "triangles_before": 17280,
+      "triangles_after": 17280,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "knight",
+      "component": "White Knight dorsal swept gilt hem 1.001",
+      "triangles_before": 3708,
+      "triangles_after": 1668,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0028934888541698456,
+      "volume_relative_error": 0.017330411404924306
+    },
+    {
+      "part": "knight",
+      "component": "White Knight sculpted dorsal overlap 2.001",
+      "triangles_before": 17280,
+      "triangles_after": 17280,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
     }
   ]
 }

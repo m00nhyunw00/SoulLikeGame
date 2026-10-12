@@ -6,12 +6,12 @@
   },
   "knight": {
     "file": "SKM_knight_03.fbx",
-    "bytes": 3681968,
+    "bytes": 6657936,
     "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5"
   },
   "pants": {
     "file": "SKM_pants_03.fbx",
-    "bytes": 2806160,
+    "bytes": 2814720,
     "skeleton": "/Game/_Assets/Armour/Base/SK_Mannequin_UE5.SK_Mannequin_UE5"
   },
   "glove": {

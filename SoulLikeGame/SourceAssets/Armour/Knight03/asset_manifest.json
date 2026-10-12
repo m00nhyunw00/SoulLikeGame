@@ -1,5 +1,5 @@
 {
-  "revision": "white_knight_redesign_32_material25",
+  "revision": "white_knight_redesign_37_material25",
   "pairs": {
     "helmet": [
       "/Game/_Assets/Armour/Meshes/SM_helmet_03",
@@ -153,12 +153,12 @@
     {
       "asset": "/Game/_Assets/Armour/Meshes/SKM_knight_03",
       "file": "Content/_Assets/Armour/Meshes/SKM_knight_03.uasset",
-      "sha256": "1426b8953ae7b4f48c3e80fca8405d335e7998a11d29e70be74da4efbc185be7"
+      "sha256": "3e8d0dc3113063355192ab6c38ba4c53ba4a3adb641e2f82961157f5578001a4"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SKM_pants_03",
       "file": "Content/_Assets/Armour/Meshes/SKM_pants_03.uasset",
-      "sha256": "d003c5326ae66a60fc4a1a72110dbb45aa83fb3badbfab579ef26497b532d5a2"
+      "sha256": "7091af344a35a795d72748a69bd58a085f88056a2f84f24bbea620f9f5cb571b"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SM_boot_03",
@@ -178,12 +178,12 @@
     {
       "asset": "/Game/_Assets/Armour/Meshes/SM_knight_03",
       "file": "Content/_Assets/Armour/Meshes/SM_knight_03.uasset",
-      "sha256": "ecf63c20b190e4267ce3f9e0e953ad9acfe0ec041c7c7f5cc5ce81ad5979e701"
+      "sha256": "a98d084c76653e86e46a71b1bae1c9d78ecc15ce6233f48e1ca3331356436dbe"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SM_pants_03",
       "file": "Content/_Assets/Armour/Meshes/SM_pants_03.uasset",
-      "sha256": "b5a1120d07c1ef1926738791f7ed3f0a8c03c6f355571a66c7d6e908b41141d9"
+      "sha256": "e2aba24efd477c844323849f31e6a83110e5f677e87f0f4601f3c5e2bcfb9b46"
     },
     {
       "asset": "/Game/_Assets/Armour/Textures/T_knight_03_Cloth_D",

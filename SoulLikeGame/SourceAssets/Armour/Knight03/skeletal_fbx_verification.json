@@ -10,17 +10,17 @@
   },
   "knight": {
     "file": "SKM_knight_03.fbx",
-    "vertices": 75154,
-    "triangles": 110139,
+    "vertices": 147563,
+    "triangles": 229539,
     "bones": 149,
     "fbx_root_node": "root",
-    "weight_max_error": 4.889443516731262e-08,
+    "weight_max_error": 4.936009645462036e-08,
     "unweighted_vertices": 0
   },
   "pants": {
     "file": "SKM_pants_03.fbx",
-    "vertices": 57298,
-    "triangles": 86464,
+    "vertices": 64421,
+    "triangles": 93464,
     "bones": 149,
     "fbx_root_node": "root",
     "weight_max_error": 5.21540641784668e-08,

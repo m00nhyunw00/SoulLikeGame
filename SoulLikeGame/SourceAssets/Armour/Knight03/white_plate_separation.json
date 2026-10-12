@@ -1,0 +1,38 @@
+{
+  "revision": 34,
+  "dorsal_face_intersections_before": 1148,
+  "dorsal_face_intersections_after": 0,
+  "dorsal_layer_spacing_cm": 0.65,
+  "reseated_attachments": [
+    "Peened rivet.006",
+    "Peened rivet.008",
+    "Peened rivet.011",
+    "Peened rivet.013",
+    "Peened rivet.062",
+    "Peened rivet.063",
+    "Peened rivet.064",
+    "Peened rivet.065",
+    "Peened rivet.066",
+    "Peened rivet.067",
+    "Peened rivet.068",
+    "Peened rivet.069",
+    "Peened rivet.070",
+    "Peened rivet.071",
+    "Peened rivet.072",
+    "Peened rivet.073"
+  ],
+  "posterior_cuisses": [
+    {
+      "side": "l",
+      "before_intersections": 331,
+      "after_intersections": 0
+    },
+    {
+      "side": "r",
+      "before_intersections": 331,
+      "after_intersections": 0
+    }
+  ],
+  "material_and_renderer_unchanged": true,
+  "verification": "PASSED: zero measured pair intersections and actual original-light views"
+}

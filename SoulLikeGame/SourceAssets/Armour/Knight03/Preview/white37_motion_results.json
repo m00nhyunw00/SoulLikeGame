@@ -1,0 +1,247 @@
+[
+  {
+    "pose": "walk",
+    "sequence": "Common/MM_Walk_InPlace",
+    "time": 0.35,
+    "tracking_error_cm": {
+      "Helmet": {
+        "head": 0.0
+      },
+      "Chest": {
+        "spine_05": 0.0,
+        "upperarm_l": 0.0,
+        "lowerarm_l": 0.0,
+        "upperarm_r": 0.0
+      },
+      "Pants": {
+        "pelvis": 0.0,
+        "thigh_l": 0.0,
+        "thigh_r": 0.0,
+        "calf_l": 0.0
+      },
+      "Boots": {
+        "calf_l": 0.0,
+        "foot_l": 0.0,
+        "ball_l": 0.0,
+        "calf_r": 0.0,
+        "foot_r": 0.0,
+        "ball_r": 0.0
+      },
+      "Gloves": {
+        "lowerarm_l": 0.0,
+        "hand_l": 0.0,
+        "index_02_l": 0.0,
+        "middle_03_l": 0.0,
+        "lowerarm_r": 0.0,
+        "hand_r": 0.0,
+        "thumb_02_r": 0.0
+      }
+    },
+    "face_visible": true,
+    "hair_visible": false,
+    "actual_body_lod": 1,
+    "actual_armour_lods": {
+      "Boots": 0,
+      "Pants": 0,
+      "Chest": 0,
+      "Helmet": 0,
+      "Gloves": 0
+    }
+  },
+  {
+    "pose": "run",
+    "sequence": "Sword_and_Shield/Run_Combat/Run_Combat_Forward",
+    "time": 0.25,
+    "tracking_error_cm": {
+      "Helmet": {
+        "head": 0.0
+      },
+      "Chest": {
+        "spine_05": 0.0,
+        "upperarm_l": 0.0,
+        "lowerarm_l": 0.0,
+        "upperarm_r": 0.0
+      },
+      "Pants": {
+        "pelvis": 0.0,
+        "thigh_l": 0.0,
+        "thigh_r": 0.0,
+        "calf_l": 0.0
+      },
+      "Boots": {
+        "calf_l": 0.0,
+        "foot_l": 0.0,
+        "ball_l": 0.0,
+        "calf_r": 0.0,
+        "foot_r": 0.0,
+        "ball_r": 0.0
+      },
+      "Gloves": {
+        "lowerarm_l": 0.0,
+        "hand_l": 0.0,
+        "index_02_l": 0.0,
+        "middle_03_l": 0.0,
+        "lowerarm_r": 0.0,
+        "hand_r": 0.0,
+        "thumb_02_r": 0.0
+      }
+    },
+    "face_visible": true,
+    "hair_visible": false,
+    "actual_body_lod": 1,
+    "actual_armour_lods": {
+      "Boots": 0,
+      "Pants": 0,
+      "Chest": 0,
+      "Helmet": 0,
+      "Gloves": 0
+    }
+  },
+  {
+    "pose": "attack",
+    "sequence": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01",
+    "time": 0.3,
+    "tracking_error_cm": {
+      "Helmet": {
+        "head": 0.0
+      },
+      "Chest": {
+        "spine_05": 0.0,
+        "upperarm_l": 0.0,
+        "lowerarm_l": 0.0,
+        "upperarm_r": 0.0
+      },
+      "Pants": {
+        "pelvis": 0.0,
+        "thigh_l": 0.0,
+        "thigh_r": 0.0,
+        "calf_l": 0.0
+      },
+      "Boots": {
+        "calf_l": 0.0,
+        "foot_l": 0.0,
+        "ball_l": 0.0,
+        "calf_r": 0.0,
+        "foot_r": 0.0,
+        "ball_r": 0.0
+      },
+      "Gloves": {
+        "lowerarm_l": 0.0,
+        "hand_l": 0.0,
+        "index_02_l": 0.0,
+        "middle_03_l": 0.0,
+        "lowerarm_r": 0.0,
+        "hand_r": 0.0,
+        "thumb_02_r": 0.0
+      }
+    },
+    "face_visible": true,
+    "hair_visible": false,
+    "actual_body_lod": 1,
+    "actual_armour_lods": {
+      "Boots": 0,
+      "Pants": 0,
+      "Chest": 0,
+      "Helmet": 0,
+      "Gloves": 0
+    }
+  },
+  {
+    "pose": "block",
+    "sequence": "Sword_and_Shield/Blocking/Block_Idle",
+    "time": 0.35,
+    "tracking_error_cm": {
+      "Helmet": {
+        "head": 0.0
+      },
+      "Chest": {
+        "spine_05": 0.0,
+        "upperarm_l": 0.0,
+        "lowerarm_l": 0.0,
+        "upperarm_r": 0.0
+      },
+      "Pants": {
+        "pelvis": 0.0,
+        "thigh_l": 0.0,
+        "thigh_r": 0.0,
+        "calf_l": 0.0
+      },
+      "Boots": {
+        "calf_l": 0.0,
+        "foot_l": 0.0,
+        "ball_l": 0.0,
+        "calf_r": 0.0,
+        "foot_r": 0.0,
+        "ball_r": 0.0
+      },
+      "Gloves": {
+        "lowerarm_l": 0.0,
+        "hand_l": 0.0,
+        "index_02_l": 0.0,
+        "middle_03_l": 0.0,
+        "lowerarm_r": 0.0,
+        "hand_r": 0.0,
+        "thumb_02_r": 0.0
+      }
+    },
+    "face_visible": true,
+    "hair_visible": false,
+    "actual_body_lod": 1,
+    "actual_armour_lods": {
+      "Boots": 0,
+      "Pants": 0,
+      "Chest": 0,
+      "Helmet": 0,
+      "Gloves": 0
+    }
+  },
+  {
+    "pose": "roll",
+    "sequence": "Sword_and_Shield/Roll/Roll_F_0",
+    "time": 0.38,
+    "tracking_error_cm": {
+      "Helmet": {
+        "head": 0.0
+      },
+      "Chest": {
+        "spine_05": 0.0,
+        "upperarm_l": 0.0,
+        "lowerarm_l": 0.0,
+        "upperarm_r": 0.0
+      },
+      "Pants": {
+        "pelvis": 0.0,
+        "thigh_l": 0.0,
+        "thigh_r": 0.0,
+        "calf_l": 0.0
+      },
+      "Boots": {
+        "calf_l": 0.0,
+        "foot_l": 0.0,
+        "ball_l": 0.0,
+        "calf_r": 0.0,
+        "foot_r": 0.0,
+        "ball_r": 0.0
+      },
+      "Gloves": {
+        "lowerarm_l": 0.0,
+        "hand_l": 0.0,
+        "index_02_l": 0.0,
+        "middle_03_l": 0.0,
+        "lowerarm_r": 0.0,
+        "hand_r": 0.0,
+        "thumb_02_r": 0.0
+      }
+    },
+    "face_visible": true,
+    "hair_visible": false,
+    "actual_body_lod": 1,
+    "actual_armour_lods": {
+      "Boots": 0,
+      "Pants": 0,
+      "Chest": 0,
+      "Helmet": 0,
+      "Gloves": 0
+    }
+  }
+]

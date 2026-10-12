@@ -1,0 +1,18 @@
+[
+  {
+    "detail": "kneel_left",
+    "animation": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01",
+    "time_seconds": 0.3,
+    "target_bone": "calf_l",
+    "actual_body_lod": 1,
+    "body_forced_lod_model": 2
+  },
+  {
+    "detail": "kneel_right",
+    "animation": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01",
+    "time_seconds": 0.3,
+    "target_bone": "calf_r",
+    "actual_body_lod": 1,
+    "body_forced_lod_model": 2
+  }
+]

@@ -1,6 +1,6 @@
 {
   "unit": "cm",
-  "revision": "white_knight_redesign_32",
+  "revision": "white_knight_redesign_37",
   "parts": {
     "helmet": {
       "static": "SM_helmet_03",
@@ -37,8 +37,8 @@
         0,
         117.144
       ],
-      "vertices": 58252,
-      "triangles": 111260,
+      "vertices": 118368,
+      "triangles": 230948,
       "materials": [
         "Steel",
         "Gold",
@@ -48,7 +48,7 @@
         "Edge",
         "Cloth"
       ],
-      "components": 138
+      "components": 173
     },
     "pants": {
       "static": "SM_pants_03",
@@ -61,8 +61,8 @@
         0,
         62.502
       ],
-      "vertices": 44120,
-      "triangles": 87040,
+      "vertices": 47048,
+      "triangles": 93660,
       "materials": [
         "Steel",
         "Gold",
@@ -72,7 +72,7 @@
         "Edge",
         "Cloth"
       ],
-      "components": 95
+      "components": 43
     },
     "glove": {
       "static": "SM_glove_03",

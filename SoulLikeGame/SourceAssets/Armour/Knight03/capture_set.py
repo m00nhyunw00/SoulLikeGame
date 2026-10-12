@@ -11,10 +11,12 @@ targets['opposite_quarter']=((385,245,145),(0,0,108),54)
 targets['opposite_helmet']=((165,95,189),(0,0,176),36)
 targets['rear_chest']=((-225,-115,151),(0,0,128),36)
 targets['rear_legs']=((-245,-95,73),(0,0,54),40)
+targets.update(globals().get('extra_targets',{}))
 def setup(name):
     off,look,fov=targets[name];origin=body.get_world_location();loc=origin+unreal.Vector(*off);target=origin+unreal.Vector(*look)
     cam.set_world_location_and_rotation(loc,unreal.MathLibrary.find_look_at_rotation(loc,target),False,True);cam.set_field_of_view(fov)
-    for light in unreal.GameplayStatics.get_all_actors_of_class(w,unreal.DirectionalLight):light.set_actor_rotation(unreal.Rotator(pitch=-35,yaw=135,roll=0),False)
+    if not globals().get('preserve_lighting',False):
+        for light in unreal.GameplayStatics.get_all_actors_of_class(w,unreal.DirectionalLight):light.set_actor_rotation(unreal.Rotator(pitch=-35,yaw=135,roll=0),False)
 def tick(dt):
     global i,frame
     try:

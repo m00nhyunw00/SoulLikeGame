@@ -1,8 +1,8 @@
 {
-  "status": "PASS_FOR_RECORDED_VIEWS_AND_REPRESENTATIVE_POSES",
-  "revision": "white_knight_redesign_32_material25",
-  "supersedes": "849015c; prior visual result rejected by user",
-  "scope": "Five parts, ten matching Static/Skeletal assets; current editable source and exchange files.",
+  "status": "PASSED_RECORDED_CHECKS",
+  "revision": "white_knight_redesign_37_material25",
+  "supersedes": "5c16717b armour revision32",
+  "scope": "Latest edit: Chest/Pants ownership, merged rear apron, continuous waist lining, smooth broad backplates. Ten asset set retained.",
   "design": [
     "Standing crown bird removed; shaped larger attached side feathers and pointed helmet.",
     "Independent exterior geometry; series2 used for scale, bind and fitting only.",
@@ -10,11 +10,11 @@
     "Compact elbow couters and seated outer forearm ornament; fitted rear tassets and short curved cloth."
   ],
   "latest_fixes": [
-    "Body-derived full-length pants lining covers the bent knee.",
-    "Paired thigh plate clearance; no isolated inner-thigh lining penetration in inspected views.",
-    "Face-neck and trapezius lining fitted to the visible player.",
-    "Front gorget lining seated inside metal; confirmed absent from the final Static preview.",
-    "Pants waist/cuff boundary made continuous; the stepped inner waist edge is removed in the Static preview."
+    "Belt, waist lames and all front/side/rear tassets belong to Chest. Rear metal apron and lining are each one continuous surface with pelvis-only weights.",
+    "Pants keep waist-to-ankle coverage; Body-derived clipped continuous waist and Chest undershirt overlap at the waist.",
+    "Repeated narrow dorsal geometric flutes removed; continuous crowned backplate no longer produces the checker-like direct highlight seen from below.",
+    "Physical intersections between dorsal layers and posterior cuisses removed; broad plate tessellation retained.",
+    "Static meshes updated in place, preserving existing BP3 references and the user-added simple collision."
   ],
   "numerical": [
     "Static/Skeletal corresponding geometry and pivot offsets",
@@ -24,12 +24,15 @@
     "Exported Skeletal FBX re-imported in Blender with bones and skin checked"
   ],
   "actual_checks": [
-    "Fresh saved-asset full-set front, quarter, side, back, helmet, neck, rear chest, legs and gloves",
-    "Five representative motion poses: walk, run, attack, block and roll",
-    "Neck forward/back, kneeling and deep knee after latest seam edits",
-    "Pants without boots, front/back/calf and bent knee",
-    "LOD0 through LOD3 with actual predicted LOD recorded",
-    "All five Static asset previews"
+    "Original-light front, side, back, rear closeup and matching low back view",
+    "Under-front and under-back skin coverage",
+    "Pants without Chest or Boots; continuous waist edge and full-length lining",
+    "Chest without Pants; belt and single rear apron remain with Chest",
+    "Five representative walk, run, attack, block and roll poses; exact LeaderPose bone tracking",
+    "Kneeling attack frame on both knees and deep knee in roll",
+    "Four actual gear LODs; LOD3 is intended for distant use and loses fine detail",
+    "Fresh live Static thumbnails of the changed Chest and Pants",
+    "Fresh final quarter/back/low-back after all motion checks"
   ],
   "visibility": {
     "Body": true,
@@ -39,10 +42,10 @@
   },
   "limitations": [
     "Sampled poses and views do not guarantee every animation frame or expression.",
-    "Small flexible mail-to-plate overlaps can remain in deeply flexed or raised-arm poses; no exposed knee skin in the reviewed kneeling views.",
-    "High-detail review uses temporary Lumen sampling settings, restored afterward; default project sampling can show coarse indirect-light variation.",
+    "Flexible mail and rigid overlapping plates may intersect in extreme flexion; inspected knees, waist and soles show no exposed skin with the full set.",
     "Fine engraving uses normal maps; major ridges, overlaps, bevels and silhouettes are geometry."
   ],
-  "fresh_review": "white32_final, captured from saved assets after motion and boundary checks; actual images visually reviewed before acceptance.",
-  "remaining": []
+  "fresh_review": "white37r_final and white37_static; actual images inspected after saved-mesh edits and motion checks.",
+  "remaining": [],
+  "preserved_user_changes": "Existing BP3, DevMap actor placements, unrelated Helmet01/AI/skills, and Static3 collision choices preserved. Only the changed Chest/Pants assets and owned source/evidence are in this commit."
 }

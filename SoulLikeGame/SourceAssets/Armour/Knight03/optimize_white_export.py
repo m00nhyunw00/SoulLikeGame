@@ -4,7 +4,13 @@ def optimize_white_copy(ob,records):
     from mathutils.bvhtree import BVHTree
     name=ob.name.lower();original=ob.data
     original.calc_loop_triangles();before=len(original.loop_triangles)
-    if before<600 or any(w in name for w in ['lining','fitted mail','reference-fitted']):return
+    if before<600 or any(w in name for w in ['lining','undershirt','fitted mail','reference-fitted']):return
+    # Keep the authored grid on broad reflective plates. Positional error alone
+    # is insufficient: a thin reduced plate can retain its silhouette while
+    # making its interpolated normals visibly patchy in glancing highlights.
+    if any(w in name for w in ['breastplate','dorsal overlap','waist lame','cuisse','calf backplate']):
+        records.append({'part':ob.get('part'),'component':ob.name,'triangles_before':before,'triangles_after':before,'reduced':False,'reason':'preserve continuous broad-plate shading grid'})
+        return
     points=[v.co.copy() for v in original.vertices]
     tree=BVHTree.FromPolygons(points,[tuple(t.vertices) for t in original.loop_triangles],all_triangles=True)
     def volume(me):

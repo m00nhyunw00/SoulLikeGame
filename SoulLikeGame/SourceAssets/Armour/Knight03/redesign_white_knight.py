@@ -500,6 +500,14 @@ exec(compile((P/'refine_white_face_neck.py').read_text(),str(P/'refine_white_fac
 refine_white_face_neck()
 exec(compile((P/'refine_white_drop_seams.py').read_text(),str(P/'refine_white_drop_seams.py'),'exec'),globals())
 refine_white_drop_seams()
+exec(compile((P/'refine_white_chest_skirt.py').read_text(),str(P/'refine_white_chest_skirt.py'),'exec'),globals())
+refine_white_chest_skirt()
+exec(compile((P/'refine_white_waist_coverage.py').read_text(),str(P/'refine_white_waist_coverage.py'),'exec'),globals())
+refine_white_waist_coverage()
+exec(compile((P/'refine_white_plate_separation.py').read_text(),str(P/'refine_white_plate_separation.py'),'exec'),globals())
+refine_white_plate_separation()
+exec(compile((P/'refine_white_dorsal_surface.py').read_text(),str(P/'refine_white_dorsal_surface.py'),'exec'),globals())
+refine_white_dorsal_surface()
 exec(compile((P/'apply_white_knight_detail.py').read_text(),str(P/'apply_white_knight_detail.py'),'exec'),globals())
 apply_white_knight_detail()
 
@@ -526,7 +534,7 @@ for mat,col,rough in [(MATS[0],(.68,.72,.76),.38),(MATS[1],(.69,.61,.42),.38),(M
         if link.to_node==bs and link.to_socket.name=='Base Color':mat.node_tree.links.remove(link)
     bs.inputs['Base Color'].default_value=(*col,1);bs.inputs['Roughness'].default_value=rough
 sc['white_knight_design']='No crown bird. New outer panels, pale silver finish, champagne wing castings.'
-sc['white_knight_revision']='white_knight_redesign_32'
+sc['white_knight_revision']='white_knight_redesign_37'
 sc['white_export_optimization']=1
 if (P/'white_knight_material_palette.json').exists() and (P/'T_knight_03_Ornament_Inlay.png').exists():
     tree=ast.parse((P/'setup_blender_preview.py').read_text());tree.body=[n for n in tree.body if isinstance(n,ast.FunctionDef)]

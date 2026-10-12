@@ -293,7 +293,9 @@ def export(only_parts=None):
         assert all(abs(sum(w for n,w in ws)-1)<.002 for ws in weights)
         ref=D if part=='helmet' else REFS[part]
         assert all(n in {b['name'] for b in ref['bones']} for ws in weights for n,w in ws)
-        (P/(part+'_03_skin.json')).write_text(json.dumps({'positions':positions,'weights':weights,'static_to_skeletal_translation':offsets[part],'rig_reference':ref['path']}))
+        skin_path=P/(part+'_03_skin.json');skin_pending=skin_path.with_suffix('.export.json')
+        skin_pending.write_text(json.dumps({'positions':positions,'weights':weights,'static_to_skeletal_translation':offsets[part],'rig_reference':ref['path']}))
+        skin_pending.replace(skin_path)
         for v in o.data.vertices:v.co-=blendco(offsets[part])
         activate(o)
         bpy.ops.export_scene.fbx(filepath=str(P/(o.name+'.fbx')),use_selection=True,object_types={'MESH'},axis_forward='-Y',axis_up='Z',global_scale=1.,apply_unit_scale=True,apply_scale_options='FBX_SCALE_NONE',use_mesh_modifiers=True,mesh_smooth_type='FACE',use_tspace=True,add_leaf_bones=False,bake_anim=False)

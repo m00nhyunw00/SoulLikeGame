@@ -32,6 +32,24 @@ for part in parts:
     maxerror=0.;cross=0;unexpectedcross=0;unweighted=0;maxinfluences=0
     reference_cross=[];reference_cross_sources=[];inherited_fitted_cross=[]
     body_centerline=[]
+    clipped_centerline=[]
+    if part in ['knight','pants'] and (P/'white_waist_coverage.json').exists():
+        body_data=json.loads((P/'ReferenceBasis/body_lod1_rest.json').read_text())
+        clipped_centerline=json.loads((P/'white_waist_coverage.json').read_text()).get('centerline_skin_provenance',{}).get(part,[])
+        target_names={b['name'] for b in ref['bones']}
+        for item in clipped_centerline:
+            expected={};coeffs=item['body_source_coefficients']
+            assert abs(sum(coeffs.values())-1)<1e-6
+            for source_index,coef in coeffs.items():
+                source_index=int(source_index);bp=body_data['positions'][source_index]
+                assert abs(bp[0])<10 and 70<bp[2]<112 and coef>=0
+                for bi,w in body_data['weights'][source_index]:
+                    b=body_data['bones'][bi]
+                    while b['name'] not in target_names and b['parent']>=0:b=body_data['bones'][b['parent']]
+                    expected[b['name']]=expected.get(b['name'],0)+coef*w
+            expected={n:w for n,w in expected.items() if w>1e-5}
+            actual={n:w for n,w in item['weights'].items() if w>1e-5}
+            assert expected.keys()==actual.keys() and max(abs(expected[n]-actual[n]) for n in expected)<1e-5
     if part=='pants' and (P/'white_knee_runtime_fit.json').exists():
         body_data=json.loads((P/'ReferenceBasis/body_lod1_rest.json').read_text())
         body_centerline=json.loads((P/'white_knee_runtime_fit.json').read_text()).get('centerline_skin_provenance',[])
@@ -42,7 +60,9 @@ for part in parts:
             actual={n:w for n,w in item['weights'].items() if w>1e-5}
             assert expected.keys()==actual.keys() and max(abs(expected[n]-actual[n]) for n in expected)<1e-5
             assert abs(body_data['positions'][item['body_lod1_vertex']][0])<8
-            assert abs(item['position'][0])<10 and 80<item['position'][2]<106
+            # Revision33 adds 0.06 cm to the hip clearance; the two original
+            # front waist correctives now reach Z=106.058 in the pants bind.
+            assert abs(item['position'][0])<10 and 80<item['position'][2]<106.2
     for ri,(pt,ws) in enumerate(zip(ref['positions'],ref['weights'])):
         names=[ref['bones'][bi]['name'] for bi,wt in ws if wt>1e-5]
         if (pt[0]>5 and any(n.endswith('_r') for n in names)) or (pt[0]<-5 and any(n.endswith('_l') for n in names)):
@@ -75,7 +95,10 @@ for part in parts:
                 else:
                     player_matches=[r for r in body_centerline if math.dist(p,r['position'])<.10 and set(current)=={n for n,w in r['weights'].items() if w>1e-5} and max(abs(current[n]-r['weights'][n]) for n in current)<.0001]
                     if player_matches:inherited_fitted_cross.append({'vertex':vi,'body_lod1_vertex':player_matches[0]['body_lod1_vertex'],'provenance':'exact measured player centerline skin vector; padded sleeve surface'})
-                    else:unexpectedcross+=1
+                    else:
+                        clipped_matches=[r for r in clipped_centerline if math.dist(p,r['position'])<.10 and set(current)=={n for n,w in r['weights'].items() if w>1e-5} and max(abs(current[n]-r['weights'][n]) for n in current)<.0001]
+                        if clipped_matches:inherited_fitted_cross.append({'vertex':vi,'body_source_coefficients':clipped_matches[0]['body_source_coefficients'],'provenance':'independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex'})
+                        else:unexpectedcross+=1
     assert unweighted==0 and maxerror<.002 and unexpectedcross==0,(part,unweighted,maxerror,cross,unexpectedcross)
     report={'static':sp,'skeletal':kp,'static_skeletal_vertex_max_error_cm':error,'static_skeletal_triangles_equal':True,'bone_hierarchy_and_bind_pose_match':True,'max_bind_translation_error_cm':binderror,'weight_max_sum_error':maxerror,'unweighted_vertices':unweighted,'cross_side_influences':cross,'max_influences':maxinfluences,'materials':[str(m.material_slot_name) for m in sk.materials],'lods':[],'tangents':[]}
     report['uv_channels']={'static':unreal.GeometryScript_MeshQueries.get_num_uv_sets(sd),'skeletal':unreal.GeometryScript_MeshQueries.get_num_uv_sets(kd)}

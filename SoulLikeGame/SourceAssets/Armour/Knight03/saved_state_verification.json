@@ -1,9 +1,24 @@
 {
   "saved_asset_count": 41,
-  "protected_original_files_unchanged": 796,
-  "dirty_content": [],
-  "dirty_maps": [],
+  "protected_original_files_unchanged": 2386,
+  "dirty_content": [
+    "/Game/_Game/Blueprints/AI/BT_Boss"
+  ],
+  "dirty_maps": [
+    "/Game/__ExternalActors__/_Game/Maps/DevMap/8/HL/CWRKW558ZTIC7LOTQ9WXCI",
+    "/Game/__ExternalActors__/_Game/Maps/DevMap/C/01/OHMNGAPZLY7YG8D4S9ZNY7"
+  ],
   "editor_world": "/Game/_Game/Maps/DevMap.DevMap",
   "pie_active": false,
-  "original_blueprints_and_skeletons_unchanged": true
+  "original_blueprints_and_skeletons_unchanged": true,
+  "preexisting_local_asset_edits_preserved": [
+    "/Game/_Assets/Armour/Meshes/SM_boot_03",
+    "/Game/_Assets/Armour/Meshes/SM_glove_03",
+    "/Game/_Assets/Armour/Meshes/SM_helmet_03"
+  ],
+  "concurrent_unrelated_dirty_packages_preserved": [
+    "/Game/_Game/Blueprints/AI/BT_Boss",
+    "/Game/__ExternalActors__/_Game/Maps/DevMap/8/HL/CWRKW558ZTIC7LOTQ9WXCI",
+    "/Game/__ExternalActors__/_Game/Maps/DevMap/C/01/OHMNGAPZLY7YG8D4S9ZNY7"
+  ]
 }
