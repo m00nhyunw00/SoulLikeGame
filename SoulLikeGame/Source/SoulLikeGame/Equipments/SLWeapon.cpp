@@ -8,6 +8,7 @@
 #include "Data/SLMontageActionData.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "Particles/ParticleSystemComponent.h"
 
 void ASLWeapon::BeginPlay()
 {
@@ -48,6 +49,37 @@ ASLWeapon::ASLWeapon()
 	DamageMultiplierMap.Add(SLGameplayTags::Character_Attack_Heavy, 1.8f);
 	DamageMultiplierMap.Add(SLGameplayTags::Character_Attack_Running, 1.8f);
 	DamageMultiplierMap.Add(SLGameplayTags::Character_Attack_Special, 2.1f);
+	
+	// 무기 메시를 기준으로 소켓을 조회할 잔상 컴포넌트
+	WeaponTrail = CreateDefaultSubobject<UParticleSystemComponent>(TEXT("WeaponTrail"));
+
+	WeaponTrail->SetupAttachment(Mesh);
+	WeaponTrail->SetAutoActivate(false);
+	WeaponTrail->bAutoDestroy = false;
+}
+
+void ASLWeapon::BeginWeaponTrail()
+{
+	if (!IsValid(WeaponTrail) || !IsValid(Mesh) || !IsValid(WeaponTrail->Template))
+	{
+		return;
+	}
+
+	// 무기에 두 소켓이 모두 있을 때만 잔상 생성
+	if (!Mesh->DoesSocketExist(TrailStartSocket) || !Mesh->DoesSocketExist(TrailEndSocket))
+	{
+		return;
+	}
+
+	WeaponTrail->BeginTrails(TrailStartSocket,TrailEndSocket,ETrailWidthMode_FromCentre,1.0f);
+}
+
+void ASLWeapon::EndWeaponTrail()
+{
+	if (IsValid(WeaponTrail))
+	{
+		WeaponTrail->EndTrails();
+	}
 }
 
 void ASLWeapon::EquipItem()

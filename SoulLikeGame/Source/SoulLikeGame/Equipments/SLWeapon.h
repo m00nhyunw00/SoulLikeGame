@@ -10,7 +10,9 @@
 class USLMontageActionData;
 
 class USLCombatComponent;
-/** 전투 컴포넌트에 등록하고 장착·보관 소켓으로 배치할 무기 */
+
+class UParticleSystemComponent;
+
 UCLASS()
 class SOULLIKEGAME_API ASLWeapon : public ASLEquipment
 {
@@ -82,8 +84,27 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Equipment | AI")
 	float AttackDistance = 15.f;
 	
+protected:
+	// 무기 메시의 소켓을 따라 생성할 잔상
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Equipment | Trail")
+	TObjectPtr<UParticleSystemComponent> WeaponTrail;
+
+	// 잔상의 시작점과 끝점
+	UPROPERTY(EditAnywhere, Category = "Equipment | Trail")
+	FName TrailStartSocket = TEXT("WeaponStart");
+
+	UPROPERTY(EditAnywhere, Category = "Equipment | Trail")
+	FName TrailEndSocket = TEXT("WeaponEnd");
+	
 public:
 	ASLWeapon();
+	
+public:
+	// 무기 소켓 사이의 잔상 생성 시작
+	void BeginWeaponTrail();
+
+	// 새 잔상 생성 종료
+	void EndWeaponTrail();
 	
 public:
 	// 주 무기로 등록하고 현재 전투 모드에 맞는 소켓에 부착
