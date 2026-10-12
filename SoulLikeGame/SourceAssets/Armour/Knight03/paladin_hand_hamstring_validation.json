@@ -1,0 +1,722 @@
+{
+  "revision": 39,
+  "checked_at": "2026-10-12T22:53:16.189625",
+  "mesh_checks": {
+    "pants": {
+      "static_skeletal_max_position_error_cm": 1.0986328220496944e-06,
+      "matching_triangles": true,
+      "bones_and_bind_preserved": true,
+      "weight_sum_error": 5.21540641784668e-08,
+      "unweighted": 0,
+      "lods": [
+        {
+          "lod": 0,
+          "static_triangles": 109640,
+          "skeletal_triangles": 109640
+        },
+        {
+          "lod": 1,
+          "static_triangles": 43856,
+          "skeletal_triangles": 27408
+        },
+        {
+          "lod": 2,
+          "static_triangles": 15350,
+          "skeletal_triangles": 13704
+        },
+        {
+          "lod": 3,
+          "static_triangles": 6030,
+          "skeletal_triangles": 6852
+        }
+      ],
+      "valid_tangents": true
+    },
+    "glove": {
+      "static_skeletal_max_position_error_cm": 6.1035152043587e-08,
+      "matching_triangles": true,
+      "bones_and_bind_preserved": true,
+      "weight_sum_error": 5.4016709327697754e-08,
+      "unweighted": 0,
+      "lods": [
+        {
+          "lod": 0,
+          "static_triangles": 78998,
+          "skeletal_triangles": 78998
+        },
+        {
+          "lod": 1,
+          "static_triangles": 31599,
+          "skeletal_triangles": 39498
+        },
+        {
+          "lod": 2,
+          "static_triangles": 11060,
+          "skeletal_triangles": 23698
+        },
+        {
+          "lod": 3,
+          "static_triangles": 4345,
+          "skeletal_triangles": 17378
+        }
+      ],
+      "valid_tangents": true
+    },
+    "dirty_content": [],
+    "dirty_maps": [
+      "/Game/__ExternalActors__/_Game/Maps/DevMap/D/UY/EGHQSCQVPFE0C0FGJDJR3S",
+      "/Game/__ExternalActors__/_Game/Maps/DevMap/0/EF/67R98CX57WY93ZR7JXHNW4",
+      "/Game/__ExternalActors__/_Game/Maps/DevMap/3/2X/BIHYBGLY2JL87RK7HT36MR",
+      "/Game/__ExternalActors__/_Game/Maps/DevMap/C/01/OHMNGAPZLY7YG8D4S9ZNY7",
+      "/Game/__ExternalActors__/_Game/Maps/DevMap/8/HL/CWRKW558ZTIC7LOTQ9WXCI"
+    ],
+    "boot": {
+      "static_skeletal_max_position_error_cm": 0.0,
+      "matching_triangles": true,
+      "bones_and_bind_preserved": true,
+      "weight_sum_error": 4.470348358154297e-08,
+      "unweighted": 0,
+      "lods": [
+        {
+          "lod": 0,
+          "static_triangles": 87042,
+          "skeletal_triangles": 87042
+        },
+        {
+          "lod": 1,
+          "static_triangles": 34816,
+          "skeletal_triangles": 21759
+        },
+        {
+          "lod": 2,
+          "static_triangles": 12185,
+          "skeletal_triangles": 10880
+        },
+        {
+          "lod": 3,
+          "static_triangles": 4788,
+          "skeletal_triangles": 5439
+        }
+      ],
+      "valid_tangents": true
+    }
+  },
+  "flexible_parts_and_new_guards_vs_lining": {
+    "after": {
+      "walk": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "run": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "block": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "roll": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "0.08": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "0.16": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "0.24": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "0.32": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "0.4": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "0.48": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "0.56": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "0.64": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      },
+      "0.72": {
+        "Paladin38 continuous white cloth rear skirt": 0,
+        "Paladin38 l broad cuisse fastening band": 0,
+        "Paladin38 l cuisse riveted strap anchor 1": 0,
+        "Paladin38 r broad cuisse fastening band": 0,
+        "Paladin38 r cuisse riveted strap anchor 0": 0,
+        "Paladin39 l hamstring strap rivet -3.5": 0,
+        "Paladin39 l hamstring strap rivet 3.5": 0,
+        "Paladin39 l hamstring vertical forged flute -3.4": 0,
+        "Paladin39 l hamstring vertical forged flute 0": 0,
+        "Paladin39 l hamstring vertical forged flute 3.4": 0,
+        "Paladin39 l short hamstring plate": 0,
+        "Paladin39 r hamstring strap rivet -3.5": 0,
+        "Paladin39 r hamstring strap rivet 3.5": 0,
+        "Paladin39 r hamstring vertical forged flute -3.4": 0,
+        "Paladin39 r hamstring vertical forged flute 0": 0,
+        "Paladin39 r hamstring vertical forged flute 3.4": 0,
+        "Paladin39 r short hamstring plate": 0
+      }
+    }
+  },
+  "motion_checks": [
+    {
+      "pose": "walk",
+      "sequence": "Common/MM_Walk_InPlace",
+      "time": 0.35,
+      "tracking_error_cm": {
+        "Helmet": {
+          "head": 0.0
+        },
+        "Chest": {
+          "spine_05": 0.0,
+          "upperarm_l": 0.0,
+          "lowerarm_l": 0.0,
+          "upperarm_r": 0.0
+        },
+        "Pants": {
+          "pelvis": 0.0,
+          "thigh_l": 0.0,
+          "thigh_r": 0.0,
+          "calf_l": 0.0
+        },
+        "Boots": {
+          "calf_l": 0.0,
+          "foot_l": 0.0,
+          "ball_l": 0.0,
+          "calf_r": 0.0,
+          "foot_r": 0.0,
+          "ball_r": 0.0
+        },
+        "Gloves": {
+          "lowerarm_l": 0.0,
+          "hand_l": 0.0,
+          "index_02_l": 0.0,
+          "middle_03_l": 0.0,
+          "lowerarm_r": 0.0,
+          "hand_r": 0.0,
+          "thumb_02_r": 0.0
+        }
+      },
+      "face_visible": true,
+      "hair_visible": false,
+      "actual_body_lod": 1,
+      "actual_armour_lods": {
+        "Boots": 0,
+        "Pants": 0,
+        "Chest": 0,
+        "Helmet": 0,
+        "Gloves": 0
+      }
+    },
+    {
+      "pose": "run",
+      "sequence": "Sword_and_Shield/Run_Combat/Run_Combat_Forward",
+      "time": 0.25,
+      "tracking_error_cm": {
+        "Helmet": {
+          "head": 0.0
+        },
+        "Chest": {
+          "spine_05": 0.0,
+          "upperarm_l": 0.0,
+          "lowerarm_l": 0.0,
+          "upperarm_r": 0.0
+        },
+        "Pants": {
+          "pelvis": 0.0,
+          "thigh_l": 0.0,
+          "thigh_r": 0.0,
+          "calf_l": 0.0
+        },
+        "Boots": {
+          "calf_l": 0.0,
+          "foot_l": 0.0,
+          "ball_l": 0.0,
+          "calf_r": 0.0,
+          "foot_r": 0.0,
+          "ball_r": 0.0
+        },
+        "Gloves": {
+          "lowerarm_l": 0.0,
+          "hand_l": 0.0,
+          "index_02_l": 0.0,
+          "middle_03_l": 0.0,
+          "lowerarm_r": 0.0,
+          "hand_r": 0.0,
+          "thumb_02_r": 0.0
+        }
+      },
+      "face_visible": true,
+      "hair_visible": false,
+      "actual_body_lod": 1,
+      "actual_armour_lods": {
+        "Boots": 0,
+        "Pants": 0,
+        "Chest": 0,
+        "Helmet": 0,
+        "Gloves": 0
+      }
+    },
+    {
+      "pose": "attack",
+      "sequence": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01",
+      "time": 0.3,
+      "tracking_error_cm": {
+        "Helmet": {
+          "head": 0.0
+        },
+        "Chest": {
+          "spine_05": 0.0,
+          "upperarm_l": 0.0,
+          "lowerarm_l": 0.0,
+          "upperarm_r": 0.0
+        },
+        "Pants": {
+          "pelvis": 0.0,
+          "thigh_l": 0.0,
+          "thigh_r": 0.0,
+          "calf_l": 0.0
+        },
+        "Boots": {
+          "calf_l": 0.0,
+          "foot_l": 0.0,
+          "ball_l": 0.0,
+          "calf_r": 0.0,
+          "foot_r": 0.0,
+          "ball_r": 0.0
+        },
+        "Gloves": {
+          "lowerarm_l": 0.0,
+          "hand_l": 0.0,
+          "index_02_l": 0.0,
+          "middle_03_l": 0.0,
+          "lowerarm_r": 0.0,
+          "hand_r": 0.0,
+          "thumb_02_r": 0.0
+        }
+      },
+      "face_visible": true,
+      "hair_visible": false,
+      "actual_body_lod": 1,
+      "actual_armour_lods": {
+        "Boots": 0,
+        "Pants": 0,
+        "Chest": 0,
+        "Helmet": 0,
+        "Gloves": 0
+      }
+    },
+    {
+      "pose": "block",
+      "sequence": "Sword_and_Shield/Blocking/Block_Idle",
+      "time": 0.35,
+      "tracking_error_cm": {
+        "Helmet": {
+          "head": 0.0
+        },
+        "Chest": {
+          "spine_05": 0.0,
+          "upperarm_l": 0.0,
+          "lowerarm_l": 0.0,
+          "upperarm_r": 0.0
+        },
+        "Pants": {
+          "pelvis": 0.0,
+          "thigh_l": 0.0,
+          "thigh_r": 0.0,
+          "calf_l": 0.0
+        },
+        "Boots": {
+          "calf_l": 0.0,
+          "foot_l": 0.0,
+          "ball_l": 0.0,
+          "calf_r": 0.0,
+          "foot_r": 0.0,
+          "ball_r": 0.0
+        },
+        "Gloves": {
+          "lowerarm_l": 0.0,
+          "hand_l": 0.0,
+          "index_02_l": 0.0,
+          "middle_03_l": 0.0,
+          "lowerarm_r": 0.0,
+          "hand_r": 0.0,
+          "thumb_02_r": 0.0
+        }
+      },
+      "face_visible": true,
+      "hair_visible": false,
+      "actual_body_lod": 1,
+      "actual_armour_lods": {
+        "Boots": 0,
+        "Pants": 0,
+        "Chest": 0,
+        "Helmet": 0,
+        "Gloves": 0
+      }
+    },
+    {
+      "pose": "roll",
+      "sequence": "Sword_and_Shield/Roll/Roll_F_0",
+      "time": 0.38,
+      "tracking_error_cm": {
+        "Helmet": {
+          "head": 0.0
+        },
+        "Chest": {
+          "spine_05": 0.0,
+          "upperarm_l": 0.0,
+          "lowerarm_l": 0.0,
+          "upperarm_r": 0.0
+        },
+        "Pants": {
+          "pelvis": 0.0,
+          "thigh_l": 0.0,
+          "thigh_r": 0.0,
+          "calf_l": 0.0
+        },
+        "Boots": {
+          "calf_l": 0.0,
+          "foot_l": 0.0,
+          "ball_l": 0.0,
+          "calf_r": 0.0,
+          "foot_r": 0.0,
+          "ball_r": 0.0
+        },
+        "Gloves": {
+          "lowerarm_l": 0.0,
+          "hand_l": 0.0,
+          "index_02_l": 0.0,
+          "middle_03_l": 0.0,
+          "lowerarm_r": 0.0,
+          "hand_r": 0.0,
+          "thumb_02_r": 0.0
+        }
+      },
+      "face_visible": true,
+      "hair_visible": false,
+      "actual_body_lod": 1,
+      "actual_armour_lods": {
+        "Boots": 0,
+        "Pants": 0,
+        "Chest": 0,
+        "Helmet": 0,
+        "Gloves": 0
+      }
+    }
+  ],
+  "authoring": {
+    "revision": 39,
+    "source_sha256": "46d8a9d6b37b5f68fce2b7fb71ed642418ccecc1bacf02585fc1a491c35d5f5b",
+    "gold_dorsal_hand_lames": [
+      "l overlapping dorsal hand lame 0",
+      "l overlapping dorsal hand lame 1",
+      "l overlapping dorsal hand lame 2",
+      "l overlapping dorsal hand lame 3",
+      "r overlapping dorsal hand lame 0",
+      "r overlapping dorsal hand lame 1",
+      "r overlapping dorsal hand lame 2",
+      "r overlapping dorsal hand lame 3"
+    ],
+    "added_rear_thigh_parts": [
+      "Paladin39 r short hamstring plate",
+      "Paladin39 r hamstring vertical forged flute -3.4",
+      "Paladin39 r hamstring vertical forged flute 0",
+      "Paladin39 r hamstring vertical forged flute 3.4",
+      "Paladin39 r hamstring strap rivet -3.5",
+      "Paladin39 r hamstring strap rivet 3.5",
+      "Paladin39 l short hamstring plate",
+      "Paladin39 l hamstring vertical forged flute -3.4",
+      "Paladin39 l hamstring vertical forged flute 0",
+      "Paladin39 l hamstring vertical forged flute 3.4",
+      "Paladin39 l hamstring strap rivet -3.5",
+      "Paladin39 l hamstring strap rivet 3.5"
+    ],
+    "unchanged_existing_objects": 478,
+    "fingers_and_straps_unchanged": true,
+    "plate_dimensions_cm": [
+      15.6,
+      22.0
+    ],
+    "plate_thickness_cm": 0.24,
+    "gold_facing_width_cm": [
+      0.78,
+      1.1
+    ],
+    "design": "Broad nearly rectangular silver rear-thigh guards over the existing straps, no connection to front cuisses; only small rounded corners, two strap-line rivets, knee fold free",
+    "skin": "Same-side rear lining ray-sampled barycentric weights; reference bind unchanged",
+    "gold_boot_accents": {
+      "parts": [
+        "l White Knight closed pointed sabaton",
+        "l White Knight closed sabaton toe cap",
+        "l White Knight four articulated instep lame 3",
+        "r White Knight closed pointed sabaton",
+        "r White Knight closed sabaton toe cap",
+        "r White Knight four articulated instep lame 3"
+      ],
+      "coverage": "Toe plus the immediately adjacent foremost instep lame, both feet",
+      "remaining_instep_greave_and_sole_preserved": true,
+      "geometry_and_skin_unchanged": true
+    },
+    "hamstring_relief": {
+      "count_per_plate": 3,
+      "material": "silver",
+      "height_cm": 0.34,
+      "method": "Same tapered forged-flute profile as upper back, oriented vertically; exact plate surface and barycentric weights, no painted ornament"
+    }
+  },
+  "fbx_exchange": {
+    "pants": {
+      "file": "SKM_pants_03.fbx",
+      "vertices": 72384,
+      "triangles": 109640,
+      "bones": 149,
+      "fbx_root_node": "root",
+      "weight_max_error": 5.21540641784668e-08,
+      "unweighted_vertices": 0
+    },
+    "glove": {
+      "file": "SKM_glove_03.fbx",
+      "vertices": 56670,
+      "triangles": 78998,
+      "bones": 70,
+      "fbx_root_node": "root",
+      "weight_max_error": 5.4016709327697754e-08,
+      "unweighted_vertices": 0
+    },
+    "boot": {
+      "file": "SKM_boot_03.fbx",
+      "vertices": 57585,
+      "triangles": 87042,
+      "bones": 149,
+      "fbx_root_node": "root",
+      "weight_max_error": 4.470348358154297e-08,
+      "unweighted_vertices": 0
+    }
+  },
+  "actual_views": [
+    "Paladin39/rear_guards.png",
+    "Paladin39/rear_full.png",
+    "Paladin39/gold_hand.png",
+    "Paladin39/hand_fist.png",
+    "Paladin39/kneel_back.png",
+    "Paladin39/deep_bend.png",
+    "Paladin39/gold_toes.png",
+    "Paladin39/toe_flex.png",
+    "Paladin39/paladin39_motion_walk_front.png",
+    "Paladin39/paladin39_motion_walk_back.png",
+    "Paladin39/paladin39_motion_run_front.png",
+    "Paladin39/paladin39_motion_run_back.png",
+    "Paladin39/paladin39_motion_attack_front.png",
+    "Paladin39/paladin39_motion_attack_back.png",
+    "Paladin39/paladin39_motion_block_front.png",
+    "Paladin39/paladin39_motion_block_back.png",
+    "Paladin39/paladin39_motion_roll_front.png",
+    "Paladin39/paladin39_motion_roll_back.png"
+  ],
+  "visibility": {
+    "Body": true,
+    "Face": true,
+    "Hair": false
+  },
+  "limitations": [
+    "Representative pose screenshots and 13 sampled lining-intersection checks; not an all-frame collision guarantee.",
+    "Original thigh straps, fingers, chest, helmet and boot geometry preserved. No blueprint or shared skeleton edits."
+  ],
+  "editor_restored": true,
+  "commit_push": false
+}

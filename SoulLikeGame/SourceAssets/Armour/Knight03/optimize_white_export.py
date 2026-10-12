@@ -8,7 +8,7 @@ def optimize_white_copy(ob,records):
     # Keep the authored grid on broad reflective plates. Positional error alone
     # is insufficient: a thin reduced plate can retain its silhouette while
     # making its interpolated normals visibly patchy in glancing highlights.
-    if any(w in name for w in ['breastplate','dorsal overlap','waist lame','cuisse','calf backplate']):
+    if any(w in name for w in ['breastplate','dorsal overlap','waist lame','cuisse','calf backplate','fitted rectangular hamstring guard']):
         records.append({'part':ob.get('part'),'component':ob.name,'triangles_before':before,'triangles_after':before,'reduced':False,'reason':'preserve continuous broad-plate shading grid'})
         return
     points=[v.co.copy() for v in original.vertices]

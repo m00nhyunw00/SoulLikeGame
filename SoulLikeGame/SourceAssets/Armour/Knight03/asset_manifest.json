@@ -1,5 +1,5 @@
 {
-  "revision": "white_knight_redesign_37_material25",
+  "revision": "white_knight_paladin_42",
   "pairs": {
     "helmet": [
       "/Game/_Assets/Armour/Meshes/SM_helmet_03",
@@ -52,7 +52,8 @@
     "/Game/_Assets/Armour/Textures/T_knight_03_Metal_ORM",
     "/Game/_Assets/Armour/Textures/T_knight_03_Ornament_Inlay",
     "/Game/_Assets/Armour/Textures/T_knight_03_Ornament_Mask",
-    "/Game/_Assets/Armour/Textures/T_knight_03_Ornament_N"
+    "/Game/_Assets/Armour/Textures/T_knight_03_Ornament_N",
+    "/Game/_Assets/Armour/Materials/MI_knight_03_TanLeather"
   ],
   "assets": [
     {
@@ -83,17 +84,17 @@
     {
       "asset": "/Game/_Assets/Armour/Materials/MI_knight_03_DarkSteel",
       "file": "Content/_Assets/Armour/Materials/MI_knight_03_DarkSteel.uasset",
-      "sha256": "ca31bf6b7f837f6a72b67af516ba1e3e1b9c85aab58e477fc24e76b91b7562f3"
+      "sha256": "772bb8c6deb47fc4786b62496dc843e20361312ba5b9c04dc4d2336937a68d3b"
     },
     {
       "asset": "/Game/_Assets/Armour/Materials/MI_knight_03_Edge",
       "file": "Content/_Assets/Armour/Materials/MI_knight_03_Edge.uasset",
-      "sha256": "c9b10cf35bc8fb3c7bb6c865578a4beba06a0c905ad906295cb9e4c28e1b9633"
+      "sha256": "ce6e0b31b08d6e3415ef3b07d95c872c695925562cd4f48a85d132f2698ac3f5"
     },
     {
       "asset": "/Game/_Assets/Armour/Materials/MI_knight_03_Gold",
       "file": "Content/_Assets/Armour/Materials/MI_knight_03_Gold.uasset",
-      "sha256": "d12f84e3e67d5f7259400e62b0058ee555f2e92cf29d8e665a8cbd6b6bba6b8a"
+      "sha256": "65b003d9e79b96acb20e674e1e30e0ba54ffc1e3f998cb35f46d4b12e582db71"
     },
     {
       "asset": "/Game/_Assets/Armour/Materials/MI_knight_03_Leather",
@@ -128,7 +129,7 @@
     {
       "asset": "/Game/_Assets/Armour/Materials/MI_knight_03_Steel",
       "file": "Content/_Assets/Armour/Materials/MI_knight_03_Steel.uasset",
-      "sha256": "6cd75d2d53282b998a1fd22ecb024b8bd2b704645d1609618f588d252fb489c8"
+      "sha256": "028748ce4f346cffff285dbadede68886d9a420383bd5b85c3dc74027b1a2d58"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/LOD_knight_03_Gloves",
@@ -138,52 +139,52 @@
     {
       "asset": "/Game/_Assets/Armour/Meshes/SKM_boot_03",
       "file": "Content/_Assets/Armour/Meshes/SKM_boot_03.uasset",
-      "sha256": "da1600f6f0a889a09f3010e0823f1a8b504afef7f11c15132d8b7c085d1571e6"
+      "sha256": "ee328e8757794cb0599807b5d80eb2ecb85f7aced79f65d7f57f81df2e64d8ce"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SKM_glove_03",
       "file": "Content/_Assets/Armour/Meshes/SKM_glove_03.uasset",
-      "sha256": "342e2d6da18dbec1df71b67984c21f633fcf5290c9752e857351d9bc5b54ff02"
+      "sha256": "f3cb10f2775b11f4144ac68ae2f1fa1789471344efd6812612e5172b6c4f5116"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SKM_helmet_03",
       "file": "Content/_Assets/Armour/Meshes/SKM_helmet_03.uasset",
-      "sha256": "d4b8b563cb6f3d914dfabf37045aa4b636eb2dbf40c3e8ae3ece84f799aa122e"
+      "sha256": "ea7f0477bb219e84632b86f6a1b48f5a4b26b627f429ea8cbf5d8030fba5de33"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SKM_knight_03",
       "file": "Content/_Assets/Armour/Meshes/SKM_knight_03.uasset",
-      "sha256": "3e8d0dc3113063355192ab6c38ba4c53ba4a3adb641e2f82961157f5578001a4"
+      "sha256": "99b490b59ea604f13a82a55335e69f255b8ae581d31aafd6250507338b077db0"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SKM_pants_03",
       "file": "Content/_Assets/Armour/Meshes/SKM_pants_03.uasset",
-      "sha256": "7091af344a35a795d72748a69bd58a085f88056a2f84f24bbea620f9f5cb571b"
+      "sha256": "186b3efcc6c1837f800a486c7f6724a9cc6fd96499624dc406ad248c35e7b64c"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SM_boot_03",
       "file": "Content/_Assets/Armour/Meshes/SM_boot_03.uasset",
-      "sha256": "13270989bf2707a6c6c6207da01abeb24a17e2ba7385321d6282e88137517207"
+      "sha256": "ee11c1befba6a831b7463d0c5ac28fc346733693b4cca6d9528a0cd0fbb9a6f3"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SM_glove_03",
       "file": "Content/_Assets/Armour/Meshes/SM_glove_03.uasset",
-      "sha256": "e1e1d680286a613885c47abb3c1bcd60502e2d7354f62b8fcb26f2ab0d43aa54"
+      "sha256": "ff75c2c394f77c13ce26dbe254c46378e745f6ea9a3f3f00c0ed2c6ca245546e"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SM_helmet_03",
       "file": "Content/_Assets/Armour/Meshes/SM_helmet_03.uasset",
-      "sha256": "94888fe81d20bf48a71a39cb0c8b063338bd878a732855dd562f551457177f6e"
+      "sha256": "02f0508c272cdebb032f9b30357e7c1ffe57d6300d8c97dfd9bf58628d76bf85"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SM_knight_03",
       "file": "Content/_Assets/Armour/Meshes/SM_knight_03.uasset",
-      "sha256": "a98d084c76653e86e46a71b1bae1c9d78ecc15ce6233f48e1ca3331356436dbe"
+      "sha256": "675bb5b483e247492a7739624534278415ac3de0e590c6aa128c7e3dbea6913a"
     },
     {
       "asset": "/Game/_Assets/Armour/Meshes/SM_pants_03",
       "file": "Content/_Assets/Armour/Meshes/SM_pants_03.uasset",
-      "sha256": "e2aba24efd477c844323849f31e6a83110e5f677e87f0f4601f3c5e2bcfb9b46"
+      "sha256": "f5ac5d6468ca5679b15f5131f1ec1e07792a3c4ad25273f6f9a70540968974d6"
     },
     {
       "asset": "/Game/_Assets/Armour/Textures/T_knight_03_Cloth_D",
@@ -233,32 +234,37 @@
     {
       "asset": "/Game/_Assets/Armour/Textures/T_knight_03_Metal_D",
       "file": "Content/_Assets/Armour/Textures/T_knight_03_Metal_D.uasset",
-      "sha256": "34af0d07e0c878bf3d8e753bad8fddf277b6a34900d8816c2bd6471c92261e75"
+      "sha256": "5b53f44cfc6e220957ecf25d3a091d48982b1c8017b19c6d31416e11290cd8d9"
     },
     {
       "asset": "/Game/_Assets/Armour/Textures/T_knight_03_Metal_N",
       "file": "Content/_Assets/Armour/Textures/T_knight_03_Metal_N.uasset",
-      "sha256": "04b94ae50fc9c90b390108a266968d210c85402a44578fa45d763a622bef2f5b"
+      "sha256": "f94d8cbab1794723dd862b0dcfdb9983725b05269b17862cf32a34a4d1f58c5e"
     },
     {
       "asset": "/Game/_Assets/Armour/Textures/T_knight_03_Metal_ORM",
       "file": "Content/_Assets/Armour/Textures/T_knight_03_Metal_ORM.uasset",
-      "sha256": "eb042dd5909a8f01470e864d1c5cf4a3c0ed5793f3232e599369ced7f3fced69"
+      "sha256": "0af4a161dfe20ff035c3347334285cd8282e3e91dbf518a650cc4ef3077b24e9"
     },
     {
       "asset": "/Game/_Assets/Armour/Textures/T_knight_03_Ornament_Inlay",
       "file": "Content/_Assets/Armour/Textures/T_knight_03_Ornament_Inlay.uasset",
-      "sha256": "f102a0b140518487b2029511ae13e299e4d2814a6a79bcc33ba87b4e6382f114"
+      "sha256": "7c774e5844019491bf7347e8fe0a95069bdd22d5e27dfb87368bc3642d13913d"
     },
     {
       "asset": "/Game/_Assets/Armour/Textures/T_knight_03_Ornament_Mask",
       "file": "Content/_Assets/Armour/Textures/T_knight_03_Ornament_Mask.uasset",
-      "sha256": "cb481a5bc7ce44777fff67fc144c48b00ead53184b35fd551b79d760a17596c0"
+      "sha256": "cb5108019616dccafe5fb82a68666545812a3d6042a1f30e3cab806426bb128d"
     },
     {
       "asset": "/Game/_Assets/Armour/Textures/T_knight_03_Ornament_N",
       "file": "Content/_Assets/Armour/Textures/T_knight_03_Ornament_N.uasset",
-      "sha256": "739a8ba66d569592904c32e7d45497079739b813ec2a4e707105c1a95d67d066"
+      "sha256": "6ff3e37fea629ff94cb64ce0169c7c20fc224201ee9ced3454b734311d420552"
+    },
+    {
+      "asset": "/Game/_Assets/Armour/Materials/MI_knight_03_TanLeather",
+      "file": "Content/_Assets/Armour/Materials/MI_knight_03_TanLeather.uasset",
+      "sha256": "200c04aec9681bfe13e33de6e8777ed56e6f3809b435bf01a795e988cf529b6d"
     }
   ],
   "lod_settings": [

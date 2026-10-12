@@ -13,12 +13,12 @@
   "spawn": {
     "active_layers": 2,
     "burst_count_range": [
-      23,
-      33
+      52,
+      70
     ],
     "duration_seconds": [
-      0.12,
-      0.43
+      0.18,
+      0.5
     ],
     "continuous_rate": 0,
     "loops": 1,
@@ -46,25 +46,25 @@
     "time_dilation": 1,
     "spawns": [
       {
-        "spawn_time": 0.020344100892543793,
+        "spawn_time": 0.33333340287208557,
         "yaw": 0,
         "scale": 1,
         "auto_destroy": true
       },
       {
-        "spawn_time": 0.22841129824519157,
+        "spawn_time": 0.6666670143604279,
         "yaw": 90,
         "scale": 1,
         "auto_destroy": true
       },
       {
-        "spawn_time": 0.4491234980523586,
+        "spawn_time": 1.0000005066394806,
         "yaw": 180,
         "scale": 1,
         "auto_destroy": true
       }
     ],
-    "after_seconds": 1.20910369977355,
+    "after_seconds": 1.3333341181278229,
     "components_valid": [
       false,
       false,
@@ -194,5 +194,18 @@
   "saved_assets": {
     "P_Parry_Sparks": "afbd0474128fdbdd76628f64d84bf0331fa235a9b8984471aacc644af3a7504e",
     "M_Parry_Spark": "ced7aa4b0275eb5c1b941082abeba50b67bc932b6d4efb73cee3bfd19d662194"
+  },
+  "visibility_revision": {
+    "date": "2026-10-12",
+    "change": "Increased burst counts, sprite widths/lengths, lifetime and spread; material unchanged",
+    "camera_distance_cm": 451,
+    "camera_fov_degrees": 80,
+    "final_screenshots": "Preview/VisibilityRevision/after_day_[0-2].png and after_night_[0-2].png",
+    "capture_time_dilation": 0.08,
+    "actual_combat_input_tested": false,
+    "verified_call": "SpawnEmitterAtLocation with default scale, matching ShieldBlockingEffect; BlockingParticle slot assignment and restoration",
+    "gpu_particle_count_note": "get_num_active_particles is GPU accounting, not an exact visible particle count",
+    "restoration": "Own PIE stopped; original editor camera restored; dirty maps and content empty",
+    "previous_preview_note": "Other Preview images document the initial version"
   }
 }

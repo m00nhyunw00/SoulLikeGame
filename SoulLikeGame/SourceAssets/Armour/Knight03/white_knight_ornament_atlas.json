@@ -42,7 +42,7 @@
       "max_recess_cm": 0.075,
       "max_relief_cm": 0.052,
       "curve_supersampling": 3,
-      "gold_inlaid_curves": 0,
+      "gold_inlaid_curves": 1,
       "wear": "hem abrasion and protected-channel patina"
     },
     {
@@ -51,7 +51,7 @@
       "max_recess_cm": 0.075,
       "max_relief_cm": 0.052,
       "curve_supersampling": 3,
-      "gold_inlaid_curves": 0,
+      "gold_inlaid_curves": 1,
       "wear": "hem abrasion and protected-channel patina"
     },
     {
@@ -69,7 +69,7 @@
       "max_recess_cm": 0.075,
       "max_relief_cm": 0.052,
       "curve_supersampling": 3,
-      "gold_inlaid_curves": 0,
+      "gold_inlaid_curves": 2,
       "wear": "hem abrasion and protected-channel patina"
     },
     {
@@ -87,7 +87,7 @@
       "max_recess_cm": 0.075,
       "max_relief_cm": 0.052,
       "curve_supersampling": 3,
-      "gold_inlaid_curves": 2,
+      "gold_inlaid_curves": 0,
       "wear": "hem abrasion and protected-channel patina"
     },
     {
@@ -105,7 +105,7 @@
       "max_recess_cm": 0.075,
       "max_relief_cm": 0.052,
       "curve_supersampling": 3,
-      "gold_inlaid_curves": 0,
+      "gold_inlaid_curves": 2,
       "wear": "hem abrasion and protected-channel patina"
     },
     {
@@ -114,7 +114,7 @@
       "max_recess_cm": 0.075,
       "max_relief_cm": 0.052,
       "curve_supersampling": 3,
-      "gold_inlaid_curves": 0,
+      "gold_inlaid_curves": 2,
       "wear": "hem abrasion and protected-channel patina"
     },
     {

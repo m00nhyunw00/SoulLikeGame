@@ -84,13 +84,13 @@ mel.recompile_material(mat)
 # Four unused wood/smoke layers have zero spawn, and no wood material references.
 for module in (0,18,2,3,1,5):
     edit(obj(f'ParticleModuleRequired_{module}'),material={'refPath':mat.get_path_name()},screenAlignment='PSA_Velocity',interpolationMethod='PSUVIM_None',subImages_Horizontal=1,subImages_Vertical=1,emitterDuration=0.08,emitterLoops=1,bUseLocalSpace=False,bUseVelocityForMotionBlur=False)
-for index,low,high in [(0,16,22),(20,7,11),(3,0,0),(6,0,0),(5,0,0),(7,0,0)]:
+for index,low,high in [(0,34,44),(20,18,26),(3,0,0),(6,0,0),(5,0,0),(7,0,0)]:
     edit(obj(f'ParticleModuleSpawn_{index}'),burstList=[{'count':high,'countLow':low,'time':0.0}] if high else [])
     edit(obj(f'ParticleModuleSpawn_{index}.RequiredDistributionSpawnRate'),constant=0.0)
 
 for size,velocity,rotation,rotation_rate,drag,accel,life,smin,smax,vmin,vmax in [
-    (0,0,0,0,0,0,(0.20,0.43),(0.26,2.4,0.26),(0.48,5.6,0.48),(-245,-245,-55),(245,245,230)),
-    (18,13,16,3,2,10,(0.12,0.29),(0.14,0.6,0.14),(0.30,1.8,0.30),(-125,-125,-45),(125,125,130))]:
+    (0,0,0,0,0,0,(0.28,0.50),(0.80,6.0,0.80),(1.35,11.0,1.35),(-285,-285,-45),(285,285,270)),
+    (18,13,16,3,2,10,(0.18,0.34),(0.38,1.5,0.38),(0.72,3.6,0.72),(-165,-165,-35),(165,165,175))]:
     uniform(f'ParticleModuleLifetime_{size}.DistributionLifetime',*life)
     dist=obj(f'ParticleModuleSize_{size}.DistributionVectorUniform_1')
     edit(dist,lockedAxes='EDVLF_None')

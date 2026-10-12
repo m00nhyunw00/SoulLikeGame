@@ -1,6 +1,6 @@
 {
   "unit": "cm",
-  "revision": "white_knight_redesign_37",
+  "revision": "white_knight_paladin_42",
   "parts": {
     "helmet": {
       "static": "SM_helmet_03",
@@ -13,8 +13,8 @@
         0,
         155.7938385
       ],
-      "vertices": 41908,
-      "triangles": 83212,
+      "vertices": 36805,
+      "triangles": 73018,
       "materials": [
         "Steel",
         "Gold",
@@ -24,7 +24,7 @@
         "Edge",
         "Cloth"
       ],
-      "components": 111
+      "components": 87
     },
     "knight": {
       "static": "SM_knight_03",
@@ -37,8 +37,8 @@
         0,
         117.144
       ],
-      "vertices": 118368,
-      "triangles": 230948,
+      "vertices": 120465,
+      "triangles": 235482,
       "materials": [
         "Steel",
         "Gold",
@@ -48,7 +48,7 @@
         "Edge",
         "Cloth"
       ],
-      "components": 173
+      "components": 169
     },
     "pants": {
       "static": "SM_pants_03",
@@ -61,8 +61,8 @@
         0,
         62.502
       ],
-      "vertices": 47048,
-      "triangles": 93660,
+      "vertices": 61896,
+      "triangles": 123240,
       "materials": [
         "Steel",
         "Gold",
@@ -70,9 +70,10 @@
         "Leather",
         "Mail",
         "Edge",
-        "Cloth"
+        "Cloth",
+        "TanLeather"
       ],
-      "components": 43
+      "components": 61
     },
     "glove": {
       "static": "SM_glove_03",
@@ -85,8 +86,8 @@
         0,
         102.889
       ],
-      "vertices": 47263,
-      "triangles": 93622,
+      "vertices": 41511,
+      "triangles": 82182,
       "materials": [
         "Steel",
         "Gold",
@@ -96,7 +97,7 @@
         "Edge",
         "Cloth"
       ],
-      "components": 115
+      "components": 99
     },
     "boot": {
       "static": "SM_boot_03",
@@ -109,8 +110,8 @@
         0,
         0
       ],
-      "vertices": 32902,
-      "triangles": 65179,
+      "vertices": 45118,
+      "triangles": 89611,
       "materials": [
         "Steel",
         "Gold",

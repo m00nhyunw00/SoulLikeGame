@@ -27,53 +27,38 @@ for tile,role in enumerate(roles):
   arc([(cx,cy+.03*sy),(cx+.06*sx*flip,cy+.5*sy),(cx,cy+sy*.95)],width=3,strength=170,target=r)
   for t in [.23,.42,.60,.75]:
    for side in [-1,1]:arc([(cx,cy+sy*t),(cx+side*sx*.3,cy+sy*(t+.10)),(cx+side*sx*.62*math.sin(math.pi*t),cy+sy*(t+.13))],width=1,strength=150)
- if role=='breast':
-  # The current separate breastplate occupies the full tile width. Converging
-  # curved channels continue the forged ribs without a repeated leaf stamp.
-  for sign in [-1,1]:
-   for k in range(3):arc([(.5+sign*.018,.13),(.5+sign*(.08+k*.025),.33),(.5+sign*(.25+k*.045),.58),(.5+sign*(.29+k*.055),.92)],width=3 if k==0 else 2,strength=210)
- elif role=='plackart':
-  for sign in [-1,1]:
-   for k in range(3):arc([(.5+sign*.02,.12),(.5+sign*.045,.38),(.5+sign*(.33+k*.032),.37),(.5+sign*(.36+k*.028),.83)],width=2,strength=205)
- elif role in ['shoulder','upperarm','forearm','thigh']:
-  for sign in [-1,1]:
-   for k in range(3):arc([(.5+sign*.015,.08),(.5+sign*.06,.38),(.5+sign*(.26+k*.055),.45),(.5+sign*(.30+k*.045),.88)],width=3 if k==0 else 2,strength=195)
- elif role in ['knee','hand']:
-  for k in [-1,0,1]:arc([(.5+k*.07,.14),(.5+k*.11,.46),(.5+k*.12,.84)],width=2,strength=185)
-  for sign in [-1,1]:arc([(.5+sign*.05,.12),(.5+sign*.30,.35),(.5+sign*.40,.73),(.5+sign*.27,.88)],width=3,strength=190)
- elif role=='greave':
-  for sign in [-1,1]:
-   for k in range(2):arc([(.5+sign*.015,.10),(.5+sign*(.02+k*.06),.31),(.5+sign*(.22+k*.03),.50),(.5+sign*(.19+k*.05),.94)],width=2,strength=215)
- elif role=='sabaton':
-  for sign in [-1,1]:arc([(.5+sign*.025,.96),(.5+sign*.07,.75),(.5+sign*.25,.45),(.5+sign*.30,.17)],width=2,strength=195)
- elif role=='visor':
-  for sign in [-1,1]:
-   arc([(.5,.12),(.5+sign*.10,.16),(.5+sign*.37,.24),(.5+sign*.36,.73)],width=3,strength=200)
- elif role=='tasset':
-  arc([(.5,.12),(.5,.54),(.5,.90)],width=2,strength=190)
-  for sign in [-1,1]:arc([(.5+sign*.08,.14),(.5+sign*.28,.46),(.5+sign*.27,.76),(.5+sign*.29,.92)],width=2,strength=195)
- elif role=='back':
-  for sign in [-1,1]:
-   for k in range(3):arc([(.5+sign*(.018+k*.012),.10),(.5+sign*(.07+k*.038),.40),(.5+sign*(.25+k*.052),.67),(.5+sign*(.23+k*.053),.92)],width=2,strength=210)
- elif role=='border':
-  for i in range(12):
-   cx=(i+.5)/12;leaf(cx,.16,.025,.67)
- # Selected narrow gilded channels sit inside wider incised grooves. The
- # remaining engraving stays silver: accents do not flood the white plate.
+ # Restrained heraldic edge frames; no repeated feather/herringbone motifs.
  gold_paths=[]
- if role=='breast':
-  for sign in [-1,1]:gold_paths.append([(.5+sign*.020,.22),(.5+sign*.065,.42),(.5+sign*.15,.64),(.5+sign*.20,.87)])
+ if role in ['breast','back']:
+  for sign in [-1,1]:gold_paths.append([(.5+sign*.36,.16),(.5+sign*.38,.45),(.5+sign*.29,.77),(.5+sign*.13,.91)])
  elif role=='plackart':
-  for sign in [-1,1]:gold_paths.append([(.5+sign*.026,.16),(.5+sign*.07,.34),(.5+sign*.22,.43),(.5+sign*.30,.64)])
+  for sign in [-1,1]:gold_paths.append([(.5+sign*.40,.18),(.5+sign*.35,.31),(.5+sign*.31,.42)])
+ elif role=='shoulder':
+  gold_paths.append([(.14,.13),(.5,.07),(.86,.13)])
+  for sign in [-1,1]:arc([(.5+sign*.26,.24),(.5+sign*.28,.48),(.5+sign*.17,.76)],width=2)
+ elif role=='upperarm':
+  # Also used on the posterior thighs: keep those panels mostly plain silver.
+  gold_paths.append([(.15,.10),(.5,.075),(.85,.10)])
  elif role in ['forearm','thigh','greave']:
-  for sign in [-1,1]:gold_paths.append([(.5+sign*.015,.20),(.5+sign*.05,.43),(.5+sign*.15,.60),(.5+sign*.18,.80)])
- elif role in ['knee','tasset']:
-  for sign in [-1,1]:gold_paths.append([(.5,.24),(.5+sign*.13,.43),(.5+sign*.17,.68)])
- elif role=='back':
-  for sign in [-1,1]:gold_paths.append([(.5+sign*.016,.20),(.5+sign*.05,.45),(.5+sign*.14,.68),(.5+sign*.20,.82)])
+  for sign in [-1,1]:gold_paths.append([(.5+sign*.36,.16),(.5+sign*.34,.46),(.5+sign*.27,.83)])
+  stroke([(.5,.68),(.46,.60),(.5,.52),(.54,.60),(.5,.68)],width=3)
+ elif role=='hand':
+  gold_paths.append([(.20,.19),(.50,.10),(.80,.19)])
+  gold_paths.append([(.23,.78),(.50,.88),(.77,.78)])
+ elif role=='knee':
+  for sign in [-1,1]:arc([(.5+sign*.25,.19),(.5+sign*.30,.46),(.5+sign*.18,.78)],width=2)
+ elif role=='sabaton':
+  for sign in [-1,1]:gold_paths.append([(.5+sign*.12,.83),(.5+sign*.29,.57),(.5+sign*.31,.24)])
+ elif role=='visor':
+  for sign in [-1,1]:gold_paths.append([(.5,.20),(.5+sign*.24,.24),(.5+sign*.36,.42)])
+ elif role=='tasset':
+  for sign in [-1,1]:gold_paths.append([(.5+sign*.35,.18),(.5+sign*.36,.47),(.5+sign*.34,.82)])
+ elif role=='border':
+  stroke([(.08,.40),(.92,.40)],width=2)
+  stroke([(.08,.60),(.92,.60)],width=2)
  for path in gold_paths:
-  arc(path,width=5,strength=230)
-  arc(path,width=2,strength=235,target=g)
+  arc(path,width=29,strength=210)
+  arc(path,width=23,strength=235,target=g)
  active=role not in ['neutral','neutral_spare']
  cut=np.asarray(cuts.filter(ImageFilter.GaussianBlur(.55*SS)).resize((N,N),Image.Resampling.LANCZOS),dtype=np.float32)/255
  relief=np.asarray(raised.filter(ImageFilter.GaussianBlur(1.2*SS)).resize((N,N),Image.Resampling.LANCZOS),dtype=np.float32)/255
@@ -100,6 +85,8 @@ for tile,role in enumerate(roles):
  atlas_m.paste(Image.fromarray(np.uint8(np.clip(packed,0,1)*255)),pos)
  atlas_i.paste(inlay.filter(ImageFilter.GaussianBlur(.32*SS)).resize((N,N),Image.Resampling.LANCZOS),pos)
  records.append({'tile':tile,'role':role,'max_recess_cm':.075,'max_relief_cm':.052,'curve_supersampling':SS,'gold_inlaid_curves':len(gold_paths),'wear':'hem abrasion and protected-channel patina'})
-atlas_n.save(P/'T_knight_03_Ornament_N.png');atlas_m.save(P/'T_knight_03_Ornament_Mask.png');atlas_i.save(P/'T_knight_03_Ornament_Inlay.png')
+for image,suffix in [(atlas_n,'N'),(atlas_m,'Mask'),(atlas_i,'Inlay')]:
+ target=P/('T_knight_03_Ornament_'+suffix+'.png');pending=target.with_suffix('.pending.png')
+ image.save(pending);pending.replace(target)
 (P/'white_knight_ornament_atlas.json').write_text(json.dumps({'size':SIZE,'tile_size':N,'uv_channel':1,'channels':{'R':'recess patina','G':'rubbed edge polish','B':'incised channels','A':'directional scuffs'},'tiles':records},indent=2))
 print('Saved authored 4K chased ornament and localized wear atlas')

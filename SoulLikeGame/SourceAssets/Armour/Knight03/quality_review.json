@@ -1,8 +1,8 @@
 {
   "status": "PASSED_RECORDED_CHECKS",
-  "revision": "white_knight_redesign_37_material25",
+  "revision": "white_knight_paladin_42",
   "supersedes": "5c16717b armour revision32",
-  "scope": "Latest edit: Chest/Pants ownership, merged rear apron, continuous waist lining, smooth broad backplates. Ten asset set retained.",
+  "scope": "Knight03 revision38: fitted back, nonfigurative gold relief, wings, cloth, knee tracking and all-part worn metal.",
   "design": [
     "Standing crown bird removed; shaped larger attached side feathers and pointed helmet.",
     "Independent exterior geometry; series2 used for scale, bind and fitting only.",
@@ -10,29 +10,45 @@
     "Compact elbow couters and seated outer forearm ornament; fitted rear tassets and short curved cloth."
   ],
   "latest_fixes": [
-    "Belt, waist lames and all front/side/rear tassets belong to Chest. Rear metal apron and lining are each one continuous surface with pelvis-only weights.",
-    "Pants keep waist-to-ankle coverage; Body-derived clipped continuous waist and Chest undershirt overlap at the waist.",
-    "Repeated narrow dorsal geometric flutes removed; continuous crowned backplate no longer produces the checker-like direct highlight seen from below.",
-    "Physical intersections between dorsal layers and posterior cuisses removed; broad plate tessellation retained.",
-    "Static meshes updated in place, preserving existing BP3 references and the user-added simple collision."
+    "Body and Face dorsal envelope measured; smooth back crown and upper neck taper fitted closer to character.",
+    "No shield or cross symbols; tapered gold shoulder fillets follow the plate.",
+    "Continuous white rear cloth with gold edge follows padded seat corrective weights.",
+    "Knee shells follow the fitted lining corrective bones; posterior low thigh lames removed, front/side retained.",
+    "Broad curved overlapping helmet feathers and nonrepeating gold plate framing.",
+    "Metal D/N/ORM rebuilt with irregular polish, shallow scratches and restrained patina; four metal instances updated across all five equipment parts.",
+    "Widened curved helmet wing mounting shoes with paired rivets and stronger roots.",
+    "One flexible rear cuisse strap per leg, outer riveted anchors and buckle; medial ends tucked under plate.",
+    "Separate chest gorget and gold rings removed; original helmet nape retained. Back neckline fitted below the nape without a new collar; lower back made continuous with the waist and fitted to a shallow anatomical curve. Broad seated gold facings finish the front and back neckline; thin forearm gold wire decorations removed.",
+    "Lower mask sharpened with a folded central ridge; front breastplate neckline lowered 2.4cm with smooth falloff.",
+    "Body+Face fitted shoulder/underarm mail covers arm-raised skin gaps.",
+    "Back relief replaced by paired forged flutes and a tapered silver central keel; continuous gilt borders follow the actual overlapping plate edges.",
+    "Old dorsal wire hems removed; bottom gold facing uses the same plate surface and weights.",
+    "Upper shoulder corner weights matched to Body/Face motion with at most 4.2mm additional local depth; final block/run/attack captures checked after diagnostic lining-color isolation.",
+    "Lower dorsal plate extended continuously to the cloth attachment; detached rear waist rings and rear belt segments removed. Cloth upper seam follows the connected waist while the lower fabric retains trouser-seat corrective weights.",
+    "Full back profile follows a shallow anatomical curve; lower hem follows a consistent pelvis influence without a central pinch. Removed trial lower vertical flutes. Paired gold sweeps resume the upper outer/axillary ornament below the second horizontal seam and reach the bottom hem, leaving the middle field blank.",
+    "Added fitted silver side closures with rounded armholes and underlapping front/back joins; squared dorsal side tabs tucked into the continuous curve. Forearm feather plates use the existing worn gold material with silver edge highlights.",
+    "Dorsal hand lames changed to the existing worn gold; finger plates and hand articulation preserved.",
+    "Gold toe and adjacent instep lame on both boots; other sections and sole preserved.",
+    "Rear thigh guards end below the gluteal fold and apron; smooth fitted rectangular plates, square corners, continuous gold edge and original straps. Removed vertical flutes and crease causing black band.",
+    "Rear thigh guards end below the gluteal fold and apron; smooth fitted rectangular plates, square corners, continuous gold edge and original straps. Removed vertical flutes and crease causing black band.",
+    "Three real overlapping rear thigh lames following the triceps-guard treatment; warm tan connecting straps and exposed lateral gold buckle frames with prongs.",
+    "Straps changed from warm tan to the muted #6D473C reference brown.",
+    "Rear-thigh gilt borders narrowed to 2.8-3.4mm and given an actual shallow 0.8mm crown, seated to existing plate geometry."
   ],
   "numerical": [
-    "Static/Skeletal corresponding geometry and pivot offsets",
-    "Exact reference bind, hierarchy and normalized weights",
-    "Documented measured-player centerline corrective weights; no unexpected opposite-limb weights",
-    "UV0/UV1, matching material slots, valid normals/tangents, four LODs",
-    "Exported Skeletal FBX re-imported in Blender with bones and skin checked"
+    "Static/Skeletal matching geometry and offsets",
+    "Reference hierarchy and bind transforms preserved",
+    "Normalized skin weights and valid tangents",
+    "Four Static and Skeletal LODs",
+    "Sampled knee, cloth, strap and outer-anchor checks against pants lining"
   ],
   "actual_checks": [
-    "Original-light front, side, back, rear closeup and matching low back view",
-    "Under-front and under-back skin coverage",
-    "Pants without Chest or Boots; continuous waist edge and full-length lining",
-    "Chest without Pants; belt and single rear apron remain with Chest",
-    "Five representative walk, run, attack, block and roll poses; exact LeaderPose bone tracking",
-    "Kneeling attack frame on both knees and deep knee in roll",
-    "Four actual gear LODs; LOD3 is intended for distant use and loses fine detail",
-    "Fresh live Static thumbnails of the changed Chest and Pants",
-    "Fresh final quarter/back/low-back after all motion checks"
+    "Final front/back/side and third-person views in original DevMap lighting",
+    "Close material comparison with the unchanged series2 chest",
+    "Wings and mounting shoes, nape and back in idle/two-handed idle",
+    "Rear thigh fasteners, knee bend, kneeling attack and deep roll",
+    "Five final representative movement/attack/block poses, Body/Face visible",
+    "Live Static thumbnails of helmet/chest/pants/gloves"
   ],
   "visibility": {
     "Body": true,
@@ -41,11 +57,25 @@
     "other_grooms": "preserved"
   },
   "limitations": [
-    "Sampled poses and views do not guarantee every animation frame or expression.",
-    "Flexible mail and rigid overlapping plates may intersect in extreme flexion; inspected knees, waist and soles show no exposed skin with the full set.",
-    "Fine engraving uses normal maps; major ridges, overlaps, bevels and silhouettes are geometry."
+    "Representative poses and nine sampled roll times; not a guarantee for every animation frame.",
+    "The torso BVH check covers selected Body torso triangles, not all Face/arm surfaces. Shoulder/neck coverage was reviewed in actual Unreal images after adding the fitted Body+Face mail.",
+    "Two-handed screenshots use the two-handed idle pose without a weapon attached.",
+    "Rear white fabric uses skin weights; no cloth simulation was added.",
+    "Existing unrelated dirty external actor packages were preserved; no BP or shared skeleton changes."
   ],
-  "fresh_review": "white37r_final and white37_static; actual images inspected after saved-mesh edits and motion checks.",
+  "fresh_review": "Final saved revision38 actual views and five representative poses listed in Preview/index.json.",
   "remaining": [],
-  "preserved_user_changes": "Existing BP3, DevMap actor placements, unrelated Helmet01/AI/skills, and Static3 collision choices preserved. Only the changed Chest/Pants assets and owned source/evidence are in this commit."
+  "preserved_user_changes": "Existing BP references, map actors, shared skeletons, unrelated effects and source edits preserved. No commit or push.",
+  "previous_revision": "white_knight_redesign_37_material25",
+  "current_validation": "paladin_polish_validation.json",
+  "latest_evidence": "paladin_hamstring_gilt_rims_validation.json and Preview/Paladin42",
+  "evidence": "Preview/index.json and paladin_polish_validation.json",
+  "commit_push": "Not performed; user commits manually.",
+  "editor_restored": {
+    "own_pie_stopped": true,
+    "original_camera_restored": true,
+    "observer_3_ended": true,
+    "unrelated_dirty_packages_preserved": true
+  },
+  "completed_at": "2026-10-12T22:11:23.104831"
 }

@@ -1,0 +1,60 @@
+{
+  "revision": 39,
+  "source_sha256": "46d8a9d6b37b5f68fce2b7fb71ed642418ccecc1bacf02585fc1a491c35d5f5b",
+  "gold_dorsal_hand_lames": [
+    "l overlapping dorsal hand lame 0",
+    "l overlapping dorsal hand lame 1",
+    "l overlapping dorsal hand lame 2",
+    "l overlapping dorsal hand lame 3",
+    "r overlapping dorsal hand lame 0",
+    "r overlapping dorsal hand lame 1",
+    "r overlapping dorsal hand lame 2",
+    "r overlapping dorsal hand lame 3"
+  ],
+  "added_rear_thigh_parts": [
+    "Paladin39 r short hamstring plate",
+    "Paladin39 r hamstring vertical forged flute -3.4",
+    "Paladin39 r hamstring vertical forged flute 0",
+    "Paladin39 r hamstring vertical forged flute 3.4",
+    "Paladin39 r hamstring strap rivet -3.5",
+    "Paladin39 r hamstring strap rivet 3.5",
+    "Paladin39 l short hamstring plate",
+    "Paladin39 l hamstring vertical forged flute -3.4",
+    "Paladin39 l hamstring vertical forged flute 0",
+    "Paladin39 l hamstring vertical forged flute 3.4",
+    "Paladin39 l hamstring strap rivet -3.5",
+    "Paladin39 l hamstring strap rivet 3.5"
+  ],
+  "unchanged_existing_objects": 478,
+  "fingers_and_straps_unchanged": true,
+  "plate_dimensions_cm": [
+    15.6,
+    22.0
+  ],
+  "plate_thickness_cm": 0.24,
+  "gold_facing_width_cm": [
+    0.78,
+    1.1
+  ],
+  "design": "Broad nearly rectangular silver rear-thigh guards over the existing straps, no connection to front cuisses; only small rounded corners, two strap-line rivets, knee fold free",
+  "skin": "Same-side rear lining ray-sampled barycentric weights; reference bind unchanged",
+  "gold_boot_accents": {
+    "parts": [
+      "l White Knight closed pointed sabaton",
+      "l White Knight closed sabaton toe cap",
+      "l White Knight four articulated instep lame 3",
+      "r White Knight closed pointed sabaton",
+      "r White Knight closed sabaton toe cap",
+      "r White Knight four articulated instep lame 3"
+    ],
+    "coverage": "Toe plus the immediately adjacent foremost instep lame, both feet",
+    "remaining_instep_greave_and_sole_preserved": true,
+    "geometry_and_skin_unchanged": true
+  },
+  "hamstring_relief": {
+    "count_per_plate": 3,
+    "material": "silver",
+    "height_cm": 0.34,
+    "method": "Same tapered forged-flute profile as upper back, oriented vertically; exact plate surface and barycentric weights, no painted ornament"
+  }
+}
