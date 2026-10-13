@@ -39,6 +39,10 @@ protected:
 	// 픽업 외형의 기준이자 획득 시 생성할 장비 클래스
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item")
 	TSubclassOf<ASLEquipment> EquipmentClass;
+	
+	// 물리 동작 활성화 여부
+	UPROPERTY(EditAnywhere, Category = "Item")
+	bool bSimulatePickupPhysics = true;
 };
 
 

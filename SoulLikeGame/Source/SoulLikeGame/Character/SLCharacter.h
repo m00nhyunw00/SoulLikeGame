@@ -7,6 +7,7 @@
 // Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLCharacter.generated.h"
 
+class ASLChest;
 class USLPotionInventoryComponent;
 class ASLArmour;
 class ASLFistWeapon;
@@ -381,4 +382,11 @@ public:
 protected:
 	// 넉백 회복 대기 종료 후 구르기 허용
 	void UnlockKnockbackRoll();
+	
+private:
+	// 현재 열고 있는 상자
+	TWeakObjectPtr<ASLChest> OpeningChest;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Interaction", meta = (ClampMin = "0.0"))
+	float InteractionRadius = 250.f;
 };

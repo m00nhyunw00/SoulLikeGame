@@ -52,7 +52,7 @@ void ASLPickupItem::OnConstruction(const FTransform& Transform)
 		{
 			// 장비 외형 적용 및 바닥에 떨어지는 물리 동작 활성화
 			Mesh->SetStaticMesh(CDO->MeshAsset);
-			Mesh->SetSimulatePhysics(true);
+			Mesh->SetSimulatePhysics(bSimulatePickupPhysics);
 		}
 	}
 }

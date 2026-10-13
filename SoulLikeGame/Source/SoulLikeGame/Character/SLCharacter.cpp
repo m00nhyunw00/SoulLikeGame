@@ -1,6 +1,7 @@
 #include "SLCharacter.h"
 #include "Character/SLCharacter.h"
 
+#include "EngineUtils.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedPlayerInput.h"
@@ -26,6 +27,8 @@
 #include "Equipments/SLShield.h"
 #include "Equipments/SLWeapon.h"
 #include "Interfaces/SLInteract.h"
+#include "Items/SLChest.h"
+#include "Items/SLPickupItem.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -791,43 +794,90 @@ void ASLCharacter::Rolling()
 
 void ASLCharacter::Interact()
 {
-	FHitResult OutHit;
-	// 시작점과 끝점을 같게 지정해 캐릭터 주변 구형 영역 검사
-	const FVector Start = GetActorLocation();
-	const FVector End = Start;
-	constexpr float Radius = 100.f;
-	
-	TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes;
-	// 상호작용 전용 오브젝트 타입만 검출 대상으로 지정
-	ObjectTypes.Add(UEngineTypes::ConvertToObjectType(COLLISION_OBJECT_INTERACTION));
-	
-	TArray<AActor*> ActorsToIgnore;
-	
-	// 자신을 제외한 단일 히트 검사
-	bool bHit = UKismetSystemLibrary::SphereTraceSingleForObjects(
-	this,
-	Start,
-	End,
-	Radius,
-	ObjectTypes,
-	false,
-	ActorsToIgnore,
-	EDrawDebugTrace::None,
-	OutHit,
-	true
-	);
-	
-	// 검출된 액터에서 상호작용 인터페이스 조회
-	if (bHit)
+	if (IsDeath())
 	{
-		if (AActor* HitActor = OutHit.GetActor())
+		return;
+	}
+
+	// 상자 열기가 끝날 때까지 상호작용 입력 차단
+	if (OpeningChest.IsValid() && OpeningChest->IsOpening())
+	{
+		return;
+	}
+
+	OpeningChest.Reset();
+
+	const FVector PlayerLocation = GetActorLocation();
+
+	// 범위 안의 열 수 있는 상자 우선 탐색
+	ASLChest* BestChest = nullptr;
+	float BestChestDistance = InteractionRadius;
+
+	for (TActorIterator<ASLChest> It(GetWorld()); It; ++It)
+	{
+		ASLChest* Chest = *It;
+
+		if (!IsValid(Chest) || !Chest->CanOpen())
 		{
-			if (ISLInteract* Interaction = Cast<ISLInteract>(HitActor))
-			{
-				// 요청자로 자신을 전달하고 대상의 상호작용 구현 호출
-				Interaction->Interact(this);
-			}
+			continue;
 		}
+
+		const float Distance = Chest->GetDistanceToBody(PlayerLocation);
+
+		if (Distance <= BestChestDistance)
+		{
+			BestChest = Chest;
+			BestChestDistance = Distance;
+		}
+	}
+
+	if (BestChest)
+	{
+		BestChest->Interact(this);
+
+		if (BestChest->IsOpening())
+		{
+			OpeningChest = BestChest;
+		}
+
+		// 같은 입력으로 아이템 획득까지 진행하지 않도록 종료
+		return;
+	}
+
+	// 열 수 있는 상자가 없으면 주변 픽업 탐색
+	TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes;
+	ObjectTypes.Add(UEngineTypes::ConvertToObjectType(COLLISION_OBJECT_INTERACTION));
+
+	TArray<AActor*> ActorsToIgnore;
+	ActorsToIgnore.Add(this);
+
+	TArray<AActor*> Candidates;
+	UKismetSystemLibrary::SphereOverlapActors(this, PlayerLocation, InteractionRadius, ObjectTypes, ASLPickupItem::StaticClass(), ActorsToIgnore, Candidates);
+
+	ASLPickupItem* BestItem = nullptr;
+	double BestDistanceSquared = FMath::Square(static_cast<double>(InteractionRadius));
+
+	for (AActor* Candidate : Candidates)
+	{
+		ASLPickupItem* Item = Cast<ASLPickupItem>(Candidate);
+
+		if (!IsValid(Item))
+		{
+			continue;
+		}
+
+		const double DistanceSquared = FVector::DistSquared(PlayerLocation, Item->GetActorLocation());
+
+		if (DistanceSquared <= BestDistanceSquared)
+		{
+			BestItem = Item;
+			BestDistanceSquared = DistanceSquared;
+		}
+	}
+
+	if (BestItem)
+	{
+		BestItem->Interact(this);
 	}
 }
 
