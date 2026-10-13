@@ -1,343 +1,37 @@
 {
-  "static": "/Game/_Assets/Armour/Meshes/SM_knight_03",
-  "skeletal": "/Game/_Assets/Armour/Meshes/SKM_knight_03",
-  "static_skeletal_vertex_max_error_cm": 2.807617192956968e-06,
-  "static_skeletal_triangles_equal": true,
-  "bone_hierarchy_and_bind_pose_match": true,
-  "max_bind_translation_error_cm": 0.0,
-  "weight_max_sum_error": 4.936009645462036e-08,
+  "static_skeletal_max_error_cm": 2.807617192956968e-06,
+  "bind_error_cm": 0,
+  "weight_max_sum_error": 5.2619725465774536e-08,
+  "max_influences": 20,
   "unweighted_vertices": 0,
-  "cross_side_influences": 36,
-  "max_influences": 10,
-  "materials": [
-    "Steel",
-    "Gold",
-    "DarkSteel",
-    "Leather",
-    "Mail",
-    "Edge",
-    "Cloth"
+  "invalid_tangents": 0,
+  "uv_channels": [
+    2,
+    2
   ],
   "lods": [
     {
       "lod": 0,
-      "static_triangles": 229539,
-      "skeletal_triangles": 229539
+      "static_triangles": 226710,
+      "skeletal_triangles": 226710
     },
     {
       "lod": 1,
-      "static_triangles": 91816,
-      "skeletal_triangles": 57384
+      "static_triangles": 90683,
+      "skeletal_triangles": 56677
     },
     {
       "lod": 2,
-      "static_triangles": 32135,
-      "skeletal_triangles": 28692
+      "static_triangles": 31740,
+      "skeletal_triangles": 28337
     },
     {
       "lod": 3,
-      "static_triangles": 12624,
-      "skeletal_triangles": 14346
+      "static_triangles": 12469,
+      "skeletal_triangles": 14168
     }
   ],
-  "tangents": [
-    {
-      "type": "static",
-      "invalid": 0
-    },
-    {
-      "type": "skeletal",
-      "invalid": 0
-    }
-  ],
-  "uv_channels": {
-    "static": 2,
-    "skeletal": 2
-  },
-  "high_precision_tangent_basis": {
-    "static": true,
-    "skeletal": true
-  },
-  "preexisting_reference_cross_side_vertices": 32,
-  "unexpected_cross_side_vertices": 0,
-  "inherited_centerline_correctives_on_fitted_lining": [
-    {
-      "vertex": 31880,
-      "body_source_coefficients": {
-        "25": 0.9140450093283582,
-        "26": 0.0859549906716418
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31884,
-      "body_source_coefficients": {
-        "25": 0.34639682574867553,
-        "29": 0.6536031742513244
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31885,
-      "body_source_coefficients": {
-        "25": 0.34639682574867553,
-        "29": 0.6536031742513244
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31886,
-      "body_source_coefficients": {
-        "28": 0.045979074475096506,
-        "29": 0.9540209255249035
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31888,
-      "body_source_coefficients": {
-        "34": 0.05333374288405619,
-        "29": 0.9466662571159438
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31889,
-      "body_source_coefficients": {
-        "34": 1.0
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31890,
-      "body_source_coefficients": {
-        "28": 0.045979074475096506,
-        "29": 0.9540209255249035
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31892,
-      "body_source_coefficients": {
-        "34": 0.05333374288405619,
-        "29": 0.9466662571159438
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31961,
-      "body_source_coefficients": {
-        "245": 0.9140450093283582,
-        "246": 0.08595499067164179
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31964,
-      "body_source_coefficients": {
-        "245": 0.9140450093283582,
-        "246": 0.08595499067164179
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31965,
-      "body_source_coefficients": {
-        "249": 0.6536031742513244,
-        "245": 0.3463968257486756
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31966,
-      "body_source_coefficients": {
-        "249": 0.6536031742513244,
-        "245": 0.3463968257486756
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31967,
-      "body_source_coefficients": {
-        "248": 0.045979074475096526,
-        "249": 0.9540209255249035
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31974,
-      "body_source_coefficients": {
-        "259": 1.0
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31975,
-      "body_source_coefficients": {
-        "249": 0.9466662571159438,
-        "259": 0.053333742884056234
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 31976,
-      "body_source_coefficients": {
-        "249": 0.9466662571159438,
-        "259": 0.053333742884056234
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32366,
-      "body_source_coefficients": {
-        "25": 0.9140450093283582,
-        "26": 0.0859549906716418
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32370,
-      "body_source_coefficients": {
-        "25": 0.34639682574867553,
-        "29": 0.6536031742513244
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32371,
-      "body_source_coefficients": {
-        "25": 0.34639682574867553,
-        "29": 0.6536031742513244
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32372,
-      "body_source_coefficients": {
-        "28": 0.045979074475096506,
-        "29": 0.9540209255249035
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32374,
-      "body_source_coefficients": {
-        "34": 0.05333374288405619,
-        "29": 0.9466662571159438
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32375,
-      "body_source_coefficients": {
-        "34": 1.0
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32376,
-      "body_source_coefficients": {
-        "28": 0.045979074475096506,
-        "29": 0.9540209255249035
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32378,
-      "body_source_coefficients": {
-        "34": 0.05333374288405619,
-        "29": 0.9466662571159438
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32447,
-      "body_source_coefficients": {
-        "245": 0.9140450093283582,
-        "246": 0.08595499067164179
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32450,
-      "body_source_coefficients": {
-        "245": 0.9140450093283582,
-        "246": 0.08595499067164179
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32451,
-      "body_source_coefficients": {
-        "249": 0.6536031742513244,
-        "245": 0.3463968257486756
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32452,
-      "body_source_coefficients": {
-        "249": 0.6536031742513244,
-        "245": 0.3463968257486756
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32453,
-      "body_source_coefficients": {
-        "248": 0.045979074475096526,
-        "249": 0.9540209255249035
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32460,
-      "body_source_coefficients": {
-        "259": 1.0
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32461,
-      "body_source_coefficients": {
-        "249": 0.9466662571159438,
-        "259": 0.053333742884056234
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 32462,
-      "body_source_coefficients": {
-        "249": 0.9466662571159438,
-        "259": 0.053333742884056234
-      },
-      "provenance": "independently reconstructed Body LOD1 skin at clipped waist/crotch lining vertex"
-    },
-    {
-      "vertex": 50724,
-      "reference_vertex": 784,
-      "fitting_offset_cm": 2.6000003126409696,
-      "maximum_weight_difference": 0.0
-    },
-    {
-      "vertex": 50772,
-      "reference_vertex": 751,
-      "fitting_offset_cm": 2.5999981943094475,
-      "maximum_weight_difference": 0.0
-    },
-    {
-      "vertex": 50902,
-      "reference_vertex": 751,
-      "fitting_offset_cm": 2.5999981943094475,
-      "maximum_weight_difference": 0.0
-    },
-    {
-      "vertex": 50911,
-      "reference_vertex": 784,
-      "fitting_offset_cm": 2.6000003126409696,
-      "maximum_weight_difference": 0.0
-    }
-  ],
-  "convex_collision_count": 0,
-  "physics_asset": "None"
+  "saved": true,
+  "static": "/Game/_Assets/Armour/Meshes/SM_knight_03",
+  "skeletal": "/Game/_Assets/Armour/Meshes/SKM_knight_03"
 }

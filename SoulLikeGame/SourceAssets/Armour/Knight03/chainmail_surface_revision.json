@@ -1,0 +1,19 @@
+{
+  "revision": 43,
+  "resolution": 2048,
+  "links_per_u_repeat": 32,
+  "material": "slightly dark grey linked steel rings over dark backing",
+  "changes_geometry": false,
+  "displacement": false,
+  "procedural_seed": 4303,
+  "normal_strength": 1.0,
+  "detail_tiling": 1.0,
+  "tint": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "roughness_bias": 0.0,
+  "edge_wear": 0.0
+}

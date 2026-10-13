@@ -1,6 +1,6 @@
 {
   "unit": "cm",
-  "revision": "white_knight_paladin_42",
+  "revision": "white_knight_paladin_43",
   "parts": {
     "helmet": {
       "static": "SM_helmet_03",
@@ -37,8 +37,8 @@
         0,
         117.144
       ],
-      "vertices": 120465,
-      "triangles": 235482,
+      "vertices": 116866,
+      "triangles": 228284,
       "materials": [
         "Steel",
         "Gold",
@@ -46,9 +46,10 @@
         "Leather",
         "Mail",
         "Edge",
-        "Cloth"
+        "Cloth",
+        "TanLeather"
       ],
-      "components": 169
+      "components": 163
     },
     "pants": {
       "static": "SM_pants_03",
@@ -61,8 +62,8 @@
         0,
         62.502
       ],
-      "vertices": 61896,
-      "triangles": 123240,
+      "vertices": 64025,
+      "triangles": 127538,
       "materials": [
         "Steel",
         "Gold",
@@ -73,7 +74,7 @@
         "Cloth",
         "TanLeather"
       ],
-      "components": 61
+      "components": 47
     },
     "glove": {
       "static": "SM_glove_03",

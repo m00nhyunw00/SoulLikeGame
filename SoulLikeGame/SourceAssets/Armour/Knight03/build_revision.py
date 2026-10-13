@@ -286,8 +286,18 @@ def export(only_parts=None):
         if part=='helmet':
             m=o.modifiers.new('Preserve silhouette with reduced interior tessellation','DECIMATE');m.ratio=.40;m.use_collapse_triangulate=True;bpy.ops.object.modifier_apply(modifier=m.name)
         # No whole-mesh decimation: reference topology, seams and normals survive.
-        bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.dissolve_degenerate(bm,dist=.000005,edges=bm.edges);bm.to_mesh(o.data);bm.free()
-        activate(o);bpy.ops.object.vertex_group_normalize_all(lock_active=False)
+        bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.dissolve_degenerate(bm,dist=.000005,edges=bm.edges)
+        bmesh.ops.triangulate(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free()
+        activate(o)
+        for group in o.vertex_groups:group.lock_weight=False
+        bpy.ops.object.vertex_group_normalize_all(lock_active=False)
+        # Degenerate-edge repair can interpolate a previously locked group in
+        # Blender 5. Normalize the complete final vector before JSON/FBX export.
+        for vertex in o.data.vertices:
+            row=[(g.group,g.weight) for g in vertex.groups];total=sum(w for _,w in row)
+            assert total>1e-8,(part,vertex.index,'unweighted export vertex')
+            if abs(total-1)>1e-6:
+                for group,weight in row:o.vertex_groups[group].add([vertex.index],weight/total,'REPLACE')
         positions=[list(ueco(v.co)) for v in o.data.vertices];groups={g.index:g.name for g in o.vertex_groups}
         weights=[[[groups[g.group],g.weight] for g in v.groups if g.weight>1e-6] for v in o.data.vertices]
         assert all(abs(sum(w for n,w in ws)-1)<.002 for ws in weights)

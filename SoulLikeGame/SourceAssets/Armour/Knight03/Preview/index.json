@@ -1,20 +1,25 @@
 {
-  "revision": "white_knight_paladin_42",
+  "revision": "white_knight_paladin_43",
   "latest_actual_images": [
-    "Paladin42/front.png",
-    "Paladin42/rear_guards.png",
-    "Paladin42/side_guard.png",
-    "Paladin42/lateral_buckle.png",
-    "Paladin42/kneel_back.png",
-    "Paladin42/deep_bend.png"
+    "Paladin43/review_set3_front.png",
+    "Paladin43/review_set3_back.png",
+    "Paladin43/review_set3_side.png",
+    "Paladin43/review_mail_close.png",
+    "Paladin43/review_mixed_front.png",
+    "Paladin43/review_mixed_back.png",
+    "Paladin43/review_walk_back.png",
+    "Paladin43/review_run_back.png",
+    "Paladin43/review_mixed_run.png",
+    "Paladin43/review_roll_front.png"
   ],
   "validation_records": [
-    "white37_waist_results.json",
-    "white37_motion_results.json",
-    "white37_lods_results.json",
-    "white37r_knees_results.json"
+    "Paladin43/asset_verification.json",
+    "Paladin43/cloth_motion_samples.json",
+    "Paladin43/runtime_envelopes.json",
+    "Paladin43/review_capture_complete.json",
+    "Paladin43/protected_assets.json"
   ],
-  "lighting": "Original DevMap directional light and default project rendering; no final CVAR/material overrides",
+  "lighting": "DevMap runtime lighting; directional yaw rotated for the viewed side; camera motion blur off and screen percentage 100 for captures. Temporary changes restored after testing.",
   "previous_images": "Earlier revisions retained as history; not latest completion evidence",
   "paladin38": [
     "Paladin38/final_back.png",

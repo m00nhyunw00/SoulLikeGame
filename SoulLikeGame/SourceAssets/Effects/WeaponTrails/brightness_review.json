@@ -1,0 +1,85 @@
+{
+  "material": "/Game/_Assets/Particle/ParagonKwang/FX/Materials/Trails/M_Kwang_Sword_Trail.M_Kwang_Sword_Trail",
+  "brightness": 0.699999988079071,
+  "original_emissive": "/Game/_Assets/Particle/ParagonKwang/FX/Materials/Trails/M_Kwang_Sword_Trail.M_Kwang_Sword_Trail:MaterialExpressionParticleColor_0",
+  "original_output": "RGB",
+  "parameter": "/Game/_Assets/Particle/ParagonKwang/FX/Materials/Trails/M_Kwang_Sword_Trail.M_Kwang_Sword_Trail:MaterialExpressionScalarParameter_0",
+  "multiply": "/Game/_Assets/Particle/ParagonKwang/FX/Materials/Trails/M_Kwang_Sword_Trail.M_Kwang_Sword_Trail:MaterialExpressionMultiply_1",
+  "referencers": [
+    "/Game/_Assets/Particle/ParagonKwang/FX/Particles/Abilities/Primary/FX/P_Kwang_Primary_Trail_Normal",
+    "/Game/_Assets/Particle/ParagonKwang/FX/Particles/Abilities/Primary/FX/P_Kwang_Primary_Trail_Rare",
+    "/Game/_Assets/Particle/ParagonKwang/FX/Particles/Abilities/Primary/FX/P_Kwang_Primary_Trail_Epic",
+    "/Game/_Assets/Particle/ParagonKwang/FX/Particles/Abilities/Primary/FX/P_Kwang_Primary_Trail_Legendary"
+  ],
+  "saved": true,
+  "change": "Existing particle RGB multiplied by scalar TrailBrightness=0.70 into EmissiveColor; opacity, colours, particle templates and lifetimes unchanged.",
+  "actual_checks": [
+    {
+      "name": "Normal",
+      "brightness_before": 1.0,
+      "brightness_after": 0.7,
+      "active_particles": 20,
+      "animation_time": 0.416,
+      "world": "/Game/_Game/Maps/UEDPIE_0_DevMap.DevMap",
+      "fixed_exposure": 1.0,
+      "exposure_bias": 2.0,
+      "sun_intensity": 0.5,
+      "sky_intensity": 0.2,
+      "fixed_trail_patch_display_luminance_before_after": [
+        0.3062841639055622,
+        0.2855080900360144
+      ]
+    },
+    {
+      "name": "Rare",
+      "brightness_before": 1.0,
+      "brightness_after": 0.7,
+      "active_particles": 20,
+      "animation_time": 0.416,
+      "world": "/Game/_Game/Maps/UEDPIE_0_DevMap.DevMap",
+      "fixed_exposure": 1.0,
+      "exposure_bias": 2.0,
+      "sun_intensity": 0.5,
+      "sky_intensity": 0.2,
+      "fixed_trail_patch_display_luminance_before_after": [
+        0.2857934226490596,
+        0.27009666970788315
+      ]
+    },
+    {
+      "name": "Epic",
+      "brightness_before": 1.0,
+      "brightness_after": 0.7,
+      "active_particles": 20,
+      "animation_time": 0.416,
+      "world": "/Game/_Game/Maps/UEDPIE_0_DevMap.DevMap",
+      "fixed_exposure": 1.0,
+      "exposure_bias": 2.0,
+      "sun_intensity": 0.5,
+      "sky_intensity": 0.2,
+      "fixed_trail_patch_display_luminance_before_after": [
+        0.29335286290516205,
+        0.27697721424569827
+      ]
+    },
+    {
+      "name": "Legendary",
+      "brightness_before": 1.0,
+      "brightness_after": 0.7,
+      "active_particles": 20,
+      "animation_time": 0.416,
+      "world": "/Game/_Game/Maps/UEDPIE_0_DevMap.DevMap",
+      "fixed_exposure": 1.0,
+      "exposure_bias": 2.0,
+      "sun_intensity": 0.5,
+      "sky_intensity": 0.2,
+      "fixed_trail_patch_display_luminance_before_after": [
+        0.3590663058023209,
+        0.3314121134853941
+      ]
+    }
+  ],
+  "map_saved": false,
+  "preview": "Preview",
+  "note": "Display luminance is tone mapped and includes the scene; 30% reduction refers to the material emissive multiplier."
+}

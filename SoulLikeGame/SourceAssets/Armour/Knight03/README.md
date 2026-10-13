@@ -2,6 +2,16 @@
 
 작업 상태와 최종 검증 판정은 `quality_review.json`에 기록한다. 이 문서만으로 품질 통과를 뜻하지 않는다.
 
+## 최신 Revision 43 — Chest2 기준 몸통과 밀착형 허벅지, 길어진 뒤 천
+
+상의는 Chest2의 실제 단면과 웨이트를 기준으로 등·옆구리·허리를 하나의 연속 판금으로 다시 만들었다. 견갑부의 볼륨과 들어간 허리선을 유지하고, 이전 등판 사이의 세로 틈 및 허리의 중복 가로 마감을 제거했다. 가슴 위쪽 입구는 몸에 가깝게 조정했다. 바지는 세 장의 햄스트링 덮개를 허벅지 전체를 감싸는 판금으로 교체하고 다리와의 여유를 줄였다. 세로 각짐과 가로 굴곡을 정리했으며, 금색 장식과 얕은 양각을 유지했다. 뒤쪽 보호 길이를 2.4 cm 늘리되 무릎 뒤는 비워 둔다.
+
+허벅지 크기를 먼저 줄인 뒤 엉덩이 천의 노출 길이를 4 cm 늘려 다시 맞췄다. 천의 위쪽은 등갑옷 안에 들어가고 아래쪽은 Pants1과 Pants3 및 새 허벅지 판금 바깥을 따른다. 내피는 기존 `T_knight_03_Mail_D/N/ORM`과 `MI_knight_03_Mail` 경로에서 어두운 회색 사슬 표면으로 교체했다. 변위나 내피 메시 확장은 사용하지 않는다.
+
+실제 DevMap의 BP_Player Body/Face를 표시한 채 LeaderPose로 착용하고 정지, 걷기, 맨손·한손·양손 달리기/공격, 방어, 깊은 구르기를 확인했다. 1번 바지 조합도 정면·후면과 걷기·달리기를 촬영했다. 총 82개 자세 표본의 허벅지 내피/천 검사와 Static/Skeletal 일치, 원본 bind, 웨이트, 탄젠트, 4단계 LOD, 내보낸 Skeletal FBX 검사를 수행했다. 기록한 대표 자세의 통과이며 모든 애니메이션 프레임을 보증하지 않는다. 기존 부츠 밑창에서 일부 자세에 피부가 노출되는 별도 문제는 `quality_review.json`에 기록했다.
+
+최신 사진과 검사 결과는 `Preview/Paladin43`에 있다. 메시 재현은 Blender 5.0.1에서 `refine_paladin_reference_fit.py`를 실행한다. 기본 입력은 보존한 `ReferenceBasis/paladin42_fit_base.blend`이며 Pants1 측정값도 `ReferenceBasis`에 포함했다. 생성물은 `Saved/AssetEditSessions/20261013_Knight03_Fit/Draft`에 출력하므로 검증 후 정식 소스에 반영한다. 사슬 표면은 `refine_chainmail_surface.py`로 재현한다. 다른 장비의 메시, 기준 2번 장비, 공유 스켈레톤, BP와 맵은 보존했다.
+
 ## 에셋
 
 모든 메시의 Unreal 폴더는 `/Game/_Assets/Armour/Meshes`다. 장갑과 신발은 각각 좌우 한 쌍을 한 에셋으로 묶었다.

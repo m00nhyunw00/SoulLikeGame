@@ -1,334 +1,37 @@
 {
-  "static": "/Game/_Assets/Armour/Meshes/SM_pants_03",
-  "skeletal": "/Game/_Assets/Armour/Meshes/SKM_pants_03",
-  "static_skeletal_vertex_max_error_cm": 1.0986328220496944e-06,
-  "static_skeletal_triangles_equal": true,
-  "bone_hierarchy_and_bind_pose_match": true,
-  "max_bind_translation_error_cm": 0.0,
+  "static_skeletal_max_error_cm": 1.0986328220496944e-06,
+  "bind_error_cm": 0,
   "weight_max_sum_error": 5.21540641784668e-08,
+  "max_influences": 20,
   "unweighted_vertices": 0,
-  "cross_side_influences": 54,
-  "max_influences": 8,
-  "materials": [
-    "Steel",
-    "Gold",
-    "Mail",
-    "Edge"
+  "invalid_tangents": 0,
+  "uv_channels": [
+    2,
+    2
   ],
   "lods": [
     {
       "lod": 0,
-      "static_triangles": 93464,
-      "skeletal_triangles": 93464
+      "static_triangles": 127026,
+      "skeletal_triangles": 127026
     },
     {
       "lod": 1,
-      "static_triangles": 37386,
-      "skeletal_triangles": 23364
+      "static_triangles": 50811,
+      "skeletal_triangles": 31756
     },
     {
       "lod": 2,
-      "static_triangles": 13085,
-      "skeletal_triangles": 11682
+      "static_triangles": 17783,
+      "skeletal_triangles": 15877
     },
     {
       "lod": 3,
-      "static_triangles": 5140,
-      "skeletal_triangles": 5840
+      "static_triangles": 6986,
+      "skeletal_triangles": 7939
     }
   ],
-  "tangents": [
-    {
-      "type": "static",
-      "invalid": 0
-    },
-    {
-      "type": "skeletal",
-      "invalid": 0
-    }
-  ],
-  "uv_channels": {
-    "static": 2,
-    "skeletal": 2
-  },
-  "high_precision_tangent_basis": {
-    "static": true,
-    "skeletal": true
-  },
-  "preexisting_reference_cross_side_vertices": 8,
-  "unexpected_cross_side_vertices": 0,
-  "inherited_centerline_correctives_on_fitted_lining": [
-    {
-      "vertex": 43395,
-      "body_lod1_vertex": 26,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 43398,
-      "body_lod1_vertex": 29,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 43403,
-      "body_lod1_vertex": 34,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 43450,
-      "body_lod1_vertex": 246,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 43453,
-      "body_lod1_vertex": 249,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 43464,
-      "body_lod1_vertex": 259,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 43651,
-      "body_lod1_vertex": 4888,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 43685,
-      "body_lod1_vertex": 4924,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44254,
-      "body_lod1_vertex": 5530,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44259,
-      "body_lod1_vertex": 5535,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44262,
-      "body_lod1_vertex": 5538,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44286,
-      "body_lod1_vertex": 5566,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44295,
-      "body_lod1_vertex": 5577,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44309,
-      "body_lod1_vertex": 5594,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44310,
-      "body_lod1_vertex": 5595,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44361,
-      "body_lod1_vertex": 5652,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44363,
-      "body_lod1_vertex": 5654,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44412,
-      "body_lod1_vertex": 5711,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44414,
-      "body_lod1_vertex": 5713,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44662,
-      "body_lod1_vertex": 6021,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44666,
-      "body_lod1_vertex": 6025,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 44667,
-      "body_lod1_vertex": 6026,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45074,
-      "body_lod1_vertex": 6435,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45113,
-      "body_lod1_vertex": 6491,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45124,
-      "body_lod1_vertex": 6505,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45126,
-      "body_lod1_vertex": 6507,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45133,
-      "body_lod1_vertex": 6514,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45236,
-      "body_lod1_vertex": 26,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45239,
-      "body_lod1_vertex": 29,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45244,
-      "body_lod1_vertex": 34,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45291,
-      "body_lod1_vertex": 246,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45294,
-      "body_lod1_vertex": 249,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45305,
-      "body_lod1_vertex": 259,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45492,
-      "body_lod1_vertex": 4888,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 45526,
-      "body_lod1_vertex": 4924,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46095,
-      "body_lod1_vertex": 5530,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46100,
-      "body_lod1_vertex": 5535,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46103,
-      "body_lod1_vertex": 5538,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46127,
-      "body_lod1_vertex": 5566,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46136,
-      "body_lod1_vertex": 5577,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46150,
-      "body_lod1_vertex": 5594,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46151,
-      "body_lod1_vertex": 5595,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46202,
-      "body_lod1_vertex": 5652,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46204,
-      "body_lod1_vertex": 5654,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46253,
-      "body_lod1_vertex": 5711,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46255,
-      "body_lod1_vertex": 5713,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46503,
-      "body_lod1_vertex": 6021,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46507,
-      "body_lod1_vertex": 6025,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46508,
-      "body_lod1_vertex": 6026,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46915,
-      "body_lod1_vertex": 6435,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46954,
-      "body_lod1_vertex": 6491,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46965,
-      "body_lod1_vertex": 6505,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46967,
-      "body_lod1_vertex": 6507,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    },
-    {
-      "vertex": 46974,
-      "body_lod1_vertex": 6514,
-      "provenance": "exact measured player centerline skin vector; padded sleeve surface"
-    }
-  ],
-  "convex_collision_count": 0,
-  "physics_asset": "None"
+  "saved": true,
+  "static": "/Game/_Assets/Armour/Meshes/SM_pants_03",
+  "skeletal": "/Game/_Assets/Armour/Meshes/SKM_pants_03"
 }
