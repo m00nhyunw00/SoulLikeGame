@@ -7,6 +7,12 @@
 
 class USLCombatComponent;
 
+ESLEquipmentGrade ASLArmour::GetConfiguredGrade() const
+{
+	const FSLDefenceStatRow* Row = StatData.GetRow<FSLDefenceStatRow>(TEXT("BossStartingLoadout"));
+	return Row ? Row->Grade : Grade;
+}
+
 ASLArmour::ASLArmour()
 {
 	// 기본 장비 메시와 루트를 방어구용 Skeletal Mesh 컴포넌트로 교체

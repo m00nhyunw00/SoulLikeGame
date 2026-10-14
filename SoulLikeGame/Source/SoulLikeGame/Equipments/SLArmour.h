@@ -45,4 +45,5 @@ public:
 	FORCEINLINE EArmourType GetArmourType() const { return ArmourType; }
 	// 등급 조회
 	FORCEINLINE ESLEquipmentGrade GetGrade() const { return Grade; }
+	ESLEquipmentGrade GetConfiguredGrade() const;
 };

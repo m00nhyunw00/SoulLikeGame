@@ -7,10 +7,92 @@
 #include "Kismet/GameplayStatics.h"
 #include "UI/SLPlayGuideWidget.h"
 #include "UI/SLCheckpointNotificationWidget.h"
+#include "UI/SLStartMenuWidget.h"
+#include "GameModes/SLGameModeBase.h"
 
 ASLPlayerController::ASLPlayerController()
 {
 	PlayGuideWidgetClass = TSoftClassPtr<USLPlayGuideWidget>(FSoftObjectPath(TEXT("/Game/_Game/UI/WBP_PlayGuide.WBP_PlayGuide_C")));
+}
+
+void ASLPlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+	const ASLGameModeBase* GameMode = GetWorld()->GetAuthGameMode<ASLGameModeBase>();
+	if (!IsLocalController() || !GameMode || !GameMode->ShouldShowStartMenu()) return;
+
+	StartMenuWidget = CreateWidget<USLStartMenuWidget>(this, USLStartMenuWidget::StaticClass());
+	if (!IsValid(StartMenuWidget)) return;
+	bWaitingForGameStart = true;
+	bPausedForStartMenu = !UGameplayStatics::IsGamePaused(this) && SetPause(true);
+	StartMenuWidget->AddToViewport(200);
+	bShowMouseCursor = true;
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(StartMenuWidget->TakeWidget());
+	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+	SetInputMode(InputMode);
+}
+
+bool ASLPlayerController::StartNormalPlay()
+{
+	ASLGameModeBase* GameMode = GetWorld()->GetAuthGameMode<ASLGameModeBase>();
+	if (!bWaitingForGameStart || !GameMode) return false;
+	bBossBattleMode = false;
+	RespawnPotionQuantity = 3;
+	GameMode->RestartPlayer(this);
+	if (!IsValid(GetPawn()))
+	{
+		StartMenuWidget->ShowError(FText::FromString(TEXT("플레이어를 생성하지 못했습니다. PlayerStart를 확인해 주세요.")));
+		return false;
+	}
+	CompleteGameStart();
+	return true;
+}
+
+bool ASLPlayerController::StartBossBattle(ESLEquipmentGrade Grade, ECombatType WeaponType)
+{
+	ASLGameModeBase* GameMode = GetWorld()->GetAuthGameMode<ASLGameModeBase>();
+	if (!bWaitingForGameStart || !GameMode) return false;
+	FText Error;
+	FTransform BossSpawnTransform;
+	if (!GameMode->FindBossSpawnTransform(BossSpawnTransform))
+	{
+		StartMenuWidget->ShowError(FText::FromString(TEXT("현재 맵에 보스전 시작 위치가 없습니다.")));
+		return false;
+	}
+	if (!GameMode->BuildBossLoadout(Grade, WeaponType, StartingLoadout, Error))
+	{
+		StartMenuWidget->ShowError(Error);
+		return false;
+	}
+	bBossBattleMode = true;
+	RespawnPotionQuantity = StartingLoadout.PotionQuantity;
+	GameMode->RestartPlayerAtTransform(this, BossSpawnTransform);
+	if (!IsValid(GetPawn()))
+	{
+		bBossBattleMode = false;
+		StartMenuWidget->ShowError(FText::FromString(TEXT("보스전 플레이어를 생성하지 못했습니다.")));
+		return false;
+	}
+	// 보스전에서는 정문 앞 시작 위치를 고정 부활 지점으로 사용
+	RespawnTransform = FTransform(GetPawn()->GetActorRotation(), GetPawn()->GetActorLocation());
+	bHasRespawnPoint = true;
+	CompleteGameStart();
+	return true;
+}
+
+void ASLPlayerController::CompleteGameStart()
+{
+	bWaitingForGameStart = false;
+	if (IsValid(StartMenuWidget)) StartMenuWidget->RemoveFromParent();
+	StartMenuWidget = nullptr;
+	bShowMouseCursor = false;
+	SetInputMode(FInputModeGameOnly());
+	if (bPausedForStartMenu)
+	{
+		SetPause(false);
+		bPausedForStartMenu = false;
+	}
 }
 
 void ASLPlayerController::SetupInputComponent()
@@ -24,7 +106,7 @@ void ASLPlayerController::SetupInputComponent()
 
 void ASLPlayerController::TogglePlayGuide()
 {
-	if (!IsLocalController() || bRespawnInProgress)
+	if (!IsLocalController() || bRespawnInProgress || bWaitingForGameStart)
 	{
 		return;
 	}
@@ -81,6 +163,8 @@ void ASLPlayerController::ClosePlayGuide()
 
 void ASLPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	if (IsValid(StartMenuWidget)) StartMenuWidget->RemoveFromParent();
+	StartMenuWidget = nullptr;
 	GetWorldTimerManager().ClearTimer(RespawnTimer);
 	GetWorldTimerManager().ClearTimer(RespawnFadeInTimer);
 	if (IsValid(CheckpointNotificationWidget))
@@ -95,6 +179,8 @@ void ASLPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 void ASLPlayerController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
+	// 시작 메뉴 이후 스폰은 BeginPlay보다 Possess가 늦으므로 Pawn 지정 후 HUD 연결
+	if (ASLCharacter* PlayerCharacter = Cast<ASLCharacter>(InPawn)) PlayerCharacter->CreatePlayerHUD();
 	if (!bHasRespawnPoint && IsValid(InPawn))
 	{
 		// 체크포인트에 도달하기 전에는 최초 시작 위치 사용
@@ -105,7 +191,7 @@ void ASLPlayerController::OnPossess(APawn* InPawn)
 
 void ASLPlayerController::SetRespawnCheckpoint(const FTransform& CheckpointTransform)
 {
-	if (bRespawnInProgress)
+	if (bRespawnInProgress || bBossBattleMode || bWaitingForGameStart)
 	{
 		return;
 	}
@@ -158,7 +244,7 @@ void ASLPlayerController::RespawnPlayer()
 {
 	if (ASLCharacter* PlayerCharacter = Cast<ASLCharacter>(GetPawn()))
 	{
-		PlayerCharacter->RespawnAt(RespawnTransform);
+		PlayerCharacter->RespawnAt(RespawnTransform, RespawnPotionQuantity);
 		SetControlRotation(RespawnTransform.Rotator());
 	}
 

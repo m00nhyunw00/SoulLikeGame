@@ -1,7 +1,6 @@
 #include "Character/SLEnemy.h"
 
 #include "AIController.h"
-#include "AssetTypeCategories.h"
 #include "BrainComponent.h"
 #include "SLGameplayTags.h"
 #include "AI/SLEnemyAIController.h"

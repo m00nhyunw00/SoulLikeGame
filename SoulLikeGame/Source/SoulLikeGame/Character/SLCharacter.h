@@ -4,10 +4,12 @@
 #include "GameplayTagContainer.h"
 #include "GameFramework/Character.h"
 #include "Interfaces/SLCombatInterface.h"
+#include "Data/SLStartingLoadout.h"
 // Unreal Header Tool 생성 코드. 항상 마지막 include로 유지
 #include "SLCharacter.generated.h"
 
 class ASLChest;
+class USoundCue;
 class USLPotionInventoryComponent;
 class ASLArmour;
 class ASLFistWeapon;
@@ -32,6 +34,10 @@ protected:
 	// 게임 시작 시 장착할 부위별 기본 방어구
 	UPROPERTY(EditDefaultsOnly, Category = "Equipment | Armour")
 	TArray<TSubclassOf<ASLArmour>> DefaultArmourClasses;
+
+	UPROPERTY(Transient)
+	FSLStartingLoadout StartingLoadout;
+	bool bUseStartingLoadout = false;
 
 private:
 	// 에디터 노출 및 Unreal 가비지 컬렉션 추적
@@ -233,7 +239,11 @@ public:
 	// 이동·몽타주 중단 후 래그돌 전환 및 마지막 타격 충격 적용
 	virtual void OnDeath();
 	// 동일 캐릭터와 장비를 유지하면서 사망 상태와 래그돌 복구
-	void RespawnAt(const FTransform& SpawnTransform);
+	void RespawnAt(const FTransform& SpawnTransform, int32 PotionQuantity = 3);
+	// 지연 스폰 완료 전에만 시작 장비 지정
+	void ConfigureStartingLoadout(const FSLStartingLoadout& Loadout);
+	// 컨트롤러의 Pawn 지정이 끝난 뒤 HUD 생성
+	void CreatePlayerHUD();
 	// 지정 위치의 일반·방어 타격 사운드와 파티클 재생
 	void ImpactEffect(const FVector& Location, bool bBlocked);
 	// 지정 위치에 방패 타격 사운드와 파티클 재생

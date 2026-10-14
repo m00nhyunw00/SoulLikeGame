@@ -6,6 +6,12 @@
 
 class USLAttributeComponent;
 
+ESLEquipmentGrade ASLShield::GetConfiguredGrade() const
+{
+	const FSLDefenceStatRow* Row = StatData.GetRow<FSLDefenceStatRow>(TEXT("BossStartingLoadout"));
+	return Row ? Row->Grade : Grade;
+}
+
 ASLShield::ASLShield()
 {
 	// 방패 데이터 테이블 로드

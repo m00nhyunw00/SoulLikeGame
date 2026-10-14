@@ -9,6 +9,7 @@
 #include "SLEnemy.generated.h"
 
 class USLRotationComponent;
+class USoundCue;
 class ASLWeapon;
 class USLCombatComponent;
 class ATargetPoint;

@@ -142,6 +142,8 @@ public:
 	FORCEINLINE ECombatType GetCombatType() const {return CombatType;}
 	// 등급 조회
 	FORCEINLINE ESLEquipmentGrade GetGrade() const { return Grade; }
+	// 액터 생성 전에도 데이터 테이블 기준 등급 조회
+	ESLEquipmentGrade GetConfiguredGrade() const;
 	
 public:
 	// 지정한 주·보조 판정의 타격 기록 초기화 후 트레이스 시작

@@ -10,6 +10,12 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Particles/ParticleSystemComponent.h"
 
+ESLEquipmentGrade ASLWeapon::GetConfiguredGrade() const
+{
+	const FSLWeaponStatRow* Row = StatData.GetRow<FSLWeaponStatRow>(TEXT("BossStartingLoadout"));
+	return Row ? Row->Grade : Grade;
+}
+
 void ASLWeapon::BeginPlay()
 {
 	// BP에서 선택한 행 조회

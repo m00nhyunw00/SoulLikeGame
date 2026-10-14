@@ -90,25 +90,28 @@ void ASLCharacter::BeginPlay()
 	InitialMeshCollisionProfile = GetMesh()->GetCollisionProfileName();
 	InitialCapsuleCollision = GetCapsuleComponent()->GetCollisionEnabled();
 
-	// 지정된 HUD 클래스로 위젯 인스턴스 생성
-	if (PlayerHUDWidgetClass)
-	{
-		PlayerHUDWidget = CreateWidget<USLPlayerHUDWidget>(GetWorld(), PlayerHUDWidgetClass);
-		if (PlayerHUDWidget)
-		{
-			// 생성된 HUD를 플레이어 화면에 표시
-			PlayerHUDWidget->AddToViewport();
-		}
-	}
-	
-	// 기본 무기인 주먹 생성·장착 및 전투 모드 활성화
-	if (FistWeaponClass)
+	// 일반 플레이는 기존 주먹, 보스전은 선택한 시작 무기 장착
+	TSubclassOf<ASLWeapon> InitialWeaponClass = bUseStartingLoadout ? StartingLoadout.WeaponClass : TSubclassOf<ASLWeapon>(FistWeaponClass.Get());
+	if (InitialWeaponClass)
 	{
 		FActorSpawnParameters SpawnParams;
-		// 장착 시 캐릭터의 전투 컴포넌트를 조회할 수 있도록 소유자 지정
 		SpawnParams.Owner = this;
-		ASLFistWeapon* FistWeapon = GetWorld()->SpawnActor<ASLFistWeapon>(FistWeaponClass, GetActorTransform(), SpawnParams);
-		FistWeapon->EquipItem();
+		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		if (ASLWeapon* InitialWeapon = GetWorld()->SpawnActor<ASLWeapon>(InitialWeaponClass, GetActorTransform(), SpawnParams))
+		{
+			CombatComponent->SetCombatEnabled(true);
+			InitialWeapon->EquipItem();
+		}
+	}
+	if (bUseStartingLoadout && StartingLoadout.ShieldClass)
+	{
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.Owner = this;
+		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		if (ASLShield* InitialShield = GetWorld()->SpawnActor<ASLShield>(StartingLoadout.ShieldClass, GetActorTransform(), SpawnParams))
+		{
+			InitialShield->EquipItem();
+		}
 	}
 	
 	// 기본 방어구의 소유자와 스폰 정책 설정
@@ -129,6 +132,27 @@ void ASLCharacter::BeginPlay()
 			Armour->EquipItem();
 		}
 	}
+	if (bUseStartingLoadout)
+	{
+		PotionInventoryComponent->SetPotionQuantity(StartingLoadout.PotionQuantity);
+	}
+	CreatePlayerHUD();
+}
+
+void ASLCharacter::ConfigureStartingLoadout(const FSLStartingLoadout& Loadout)
+{
+	if (HasActorBegunPlay()) return;
+	StartingLoadout = Loadout;
+	DefaultArmourClasses = Loadout.ArmourClasses;
+	bUseStartingLoadout = true;
+}
+
+void ASLCharacter::CreatePlayerHUD()
+{
+	APlayerController* PlayerController = Cast<APlayerController>(GetController());
+	if (!HasActorBegunPlay() || !PlayerController || PlayerController->GetPawn() != this || !PlayerController->IsLocalController() || !PlayerHUDWidgetClass || IsValid(PlayerHUDWidget)) return;
+	PlayerHUDWidget = CreateWidget<USLPlayerHUDWidget>(PlayerController, PlayerHUDWidgetClass);
+	if (PlayerHUDWidget) PlayerHUDWidget->AddToViewport();
 }
 
 void ASLCharacter::Tick(float DeltaTime)
@@ -520,7 +544,7 @@ void ASLCharacter::OnDeath()
 	}
 }
 
-void ASLCharacter::RespawnAt(const FTransform& SpawnTransform)
+void ASLCharacter::RespawnAt(const FTransform& SpawnTransform, int32 PotionQuantity)
 {
 	GetWorldTimerManager().ClearTimer(DeathWeaponDropTimer);
 	GetWorldTimerManager().ClearTimer(KnockbackRecoveryTimer);
@@ -565,7 +589,7 @@ void ASLCharacter::RespawnAt(const FTransform& SpawnTransform)
 	}
 
 	AttributeComponent->ResetForRespawn();
-	PotionInventoryComponent->SetPotionQuantity(3);
+	PotionInventoryComponent->SetPotionQuantity(PotionQuantity);
 	GetCapsuleComponent()->SetCollisionEnabled(InitialCapsuleCollision);
 	GetCharacterMovement()->StopMovementImmediately();
 	GetCharacterMovement()->ClearAccumulatedForces();
