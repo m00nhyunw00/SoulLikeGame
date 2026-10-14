@@ -25,7 +25,7 @@ protected:
 
 	// 포션 하나를 소비할 때 적용할 체력 회복량
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float PotionHealAmount = 10;
+	float PotionHealAmount = 50;
 
 	// 소유 캐릭터의 메시에서 포션을 부착할 소켓
 	UPROPERTY(EditAnywhere)

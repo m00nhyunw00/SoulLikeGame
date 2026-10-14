@@ -1,0 +1,254 @@
+[
+  {
+    "asset": "/Game/_Assets/UI/T_Boots1_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Boots1",
+    "mesh": "/Game/_Assets/Characters/MetaHumans/Clothing/MedievalPeasant/Nasim/Meshes/SK_Nasim_Peasant_Feet.SK_Nasim_Peasant_Feet",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Boots2_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Boots2",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_boot_04.SKM_boot_04",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Boots3_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Boots3",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_boot_03.SKM_boot_03",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Boots4_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Boots4",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_DKM_Boots.SKM_DKM_Boots",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Chest1_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Chest1",
+    "mesh": "/Game/_Assets/Characters/MetaHumans/Clothing/MedievalPeasant/Nasim/Meshes/SK_Nasim_Peasant_Torso.SK_Nasim_Peasant_Torso",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Chest2_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Chest2",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_knight_01.SKM_knight_01",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Chest3_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Chest3",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_knight_03.SKM_knight_03",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Chest4_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Chest4",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_DKM_Armor.SKM_DKM_Armor",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Gloves2_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Gloves2",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_glove_01.SKM_glove_01",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Gloves3_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Gloves3",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_glove_03.SKM_glove_03",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Gloves4_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Gloves4",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_DKM_Gauntlets.SKM_DKM_Gauntlets",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Helmet2_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Helmet2",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_helmet_01.SKM_helmet_01",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Helmet3_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Helmet3",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_helmet_03.SKM_helmet_03",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Helmet4_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Helmet4",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_DKM_Helmet.SKM_DKM_Helmet",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Pants1_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Pants1",
+    "mesh": "/Game/_Assets/Characters/MetaHumans/Clothing/MedievalPeasant/Nasim/Meshes/SK_Nasim_Peasant_Legs.SK_Nasim_Peasant_Legs",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Pants2_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Pants2",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_pants_05.SKM_pants_05",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Pants3_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Pants3",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_pants_03.SKM_pants_03",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_Pants4_Icon",
+    "blueprint_reference": "/Game/_Game/Blueprints/Equipments/Armour/BP_Pants4",
+    "mesh": "/Game/_Assets/Armour/Meshes/SKM_DKM_Pants.SKM_DKM_Pants",
+    "size": [
+      512,
+      512
+    ],
+    "compression": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+    "group": "<TextureGroup.TEXTUREGROUP_UI: 16>",
+    "srgb": true,
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  }
+]

@@ -16,6 +16,8 @@ class ASLWeapon;
 DECLARE_MULTICAST_DELEGATE_OneParam(FDelegateOnChangedCombat, bool);
 // 주 무기·방패 변경 알림용 C++ 델리게이트 타입
 DECLARE_MULTICAST_DELEGATE(FDelegateOnChangedWeapon);
+// 방어구 변경 알림용 C++ 델리게이트 타입
+DECLARE_MULTICAST_DELEGATE(FDelegateOnChangedArmour);
 
 /** 주 무기·방패·부위별 방어구와 전투 모드를 관리하고 장비·모드 갱신을 알리는 전투 컴포넌트 */
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
@@ -30,6 +32,9 @@ public:
 	// SetWeapon·SetShield에서 공통으로 발신하는 장비 갱신 알림
 	FDelegateOnChangedWeapon OnChangedWeapon;
 	
+	// SetArmour에서 발신하는 방어구 갱신 알림
+	FDelegateOnChangedArmour OnChangedArmour;
+
 protected:
 	// 현재 등록된 주 무기; UPROPERTY로 참조 추적
 	UPROPERTY()

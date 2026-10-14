@@ -1,0 +1,72 @@
+[
+  {
+    "asset": "/Game/_Assets/UI/T_DefaultWeapon_Icon",
+    "slot": "Weapon",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_DefaultShield_Icon",
+    "slot": "Shield",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_DefaultHelmet_Icon",
+    "slot": "Helmet",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_DefaultChest_Icon",
+    "slot": "Chest",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_DefaultPants_Icon",
+    "slot": "Pants",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_DefaultGloves_Icon",
+    "slot": "Gloves",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  },
+  {
+    "asset": "/Game/_Assets/UI/T_DefaultBoots_Icon",
+    "slot": "Boots",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_preserved": true,
+    "umg_texture_brush_verified": true
+  }
+]

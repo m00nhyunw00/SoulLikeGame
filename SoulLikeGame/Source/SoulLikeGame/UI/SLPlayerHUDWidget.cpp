@@ -1,60 +1,83 @@
 #include "UI/SLPlayerHUDWidget.h"
 
-#include "SLPotionWidget.h"
-#include "SLStatBarWidget.h"
+#include "UI/SLEquipmentWidget.h"
+#include "UI/SLPotionWidget.h"
+#include "UI/SLStatBarWidget.h"
 #include "Components/SLAttributeComponent.h"
 #include "Components/SLCombatComponent.h"
 #include "Components/SLPotionInventoryComponent.h"
+#include "Equipments/SLArmour.h"
 #include "Equipments/SLShield.h"
 #include "Equipments/SLWeapon.h"
-#include "SLWeaponWidget.h"
+#include "GameFramework/Pawn.h"
 
 USLPlayerHUDWidget::USLPlayerHUDWidget(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
-	
 }
 
 void USLPlayerHUDWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
-	
-	// 소유 Pawn의 능력치·포션 인벤토리 변경 알림 구독
+
+	// 위젯 재사용 시 장비 알림 중복 구독 방지
+	UnbindEquipmentDelegates();
+
 	if (APawn* OwningPawn = GetOwningPlayerPawn())
 	{
 		if (USLAttributeComponent* Attribute = OwningPawn->GetComponentByClass<USLAttributeComponent>())
 		{
-			// Attribute 변경 알림 구독
 			Attribute->OnAttributeChanged.AddUObject(this, &ThisClass::OnAttributeChanged);
-			// HUD 생성 직후 현재 스태미나, 체력 값으로 초기화
 			Attribute->BroadcastAttributeChanged(ESLAttributeType::Stamina);
 			Attribute->BroadcastAttributeChanged(ESLAttributeType::Health);
 		}
+
 		if (USLPotionInventoryComponent* PotionInventory = OwningPawn->GetComponentByClass<USLPotionInventoryComponent>())
 		{
-			// 포션 수량 변경 알림을 HUD 갱신 콜백에 연결
 			PotionInventory->OnUpdatePotionAmount.AddUObject(this, &ThisClass::OnPotionQuantityChanged);
-			// 구독 직후 현재 보유량으로 포션 수량 표시 초기화
 			PotionInventory->BroadcastPotionUpdate();
 		}
-		
+
 		if (USLCombatComponent* CombatComponent = OwningPawn->GetComponentByClass<USLCombatComponent>())
 		{
+			BoundCombatComponent = CombatComponent;
+
 			CombatComponent->OnChangedWeapon.AddUObject(this, &ThisClass::OnWeaponChanged);
-			CombatComponent->OnChangedWeapon.Broadcast();
+			CombatComponent->OnChangedArmour.AddUObject(this, &ThisClass::OnArmourChanged);
 		}
 	}
+
+	// 현재 장비 또는 빈 슬롯 상태로 초기화
+	OnWeaponChanged();
+	OnArmourChanged();
+}
+
+void USLPlayerHUDWidget::NativeDestruct()
+{
+	UnbindEquipmentDelegates();
+
+	Super::NativeDestruct();
+}
+
+void USLPlayerHUDWidget::UnbindEquipmentDelegates()
+{
+	if (USLCombatComponent* CombatComponent = BoundCombatComponent.Get())
+	{
+		CombatComponent->OnChangedWeapon.RemoveAll(this);
+		CombatComponent->OnChangedArmour.RemoveAll(this);
+	}
+
+	BoundCombatComponent.Reset();
 }
 
 void USLPlayerHUDWidget::OnAttributeChanged(ESLAttributeType AttributeType, float InValue)
 {
-	// 변경된 Attribute에 대응하는 HUD 요소 선택
 	switch (AttributeType)
 	{
 		case ESLAttributeType::Stamina:
-			// 정규화된 스태미나 비율을 ProgressBar에 적용
 			StaminaBarWidget->SetRatio(InValue);
 			break;
+
 		case ESLAttributeType::Health:
 			HealthBarWidget->SetRatio(InValue);
 			break;
@@ -71,40 +94,85 @@ void USLPlayerHUDWidget::OnPotionQuantityChanged(int32 InAmount)
 
 void USLPlayerHUDWidget::OnWeaponChanged()
 {
-	if (const APawn* OwningPawn = GetOwningPlayerPawn())
+	UTexture2D* WeaponIconTexture = nullptr;
+	UTexture2D* ShieldIconTexture = nullptr;
+
+	// 빈 슬롯의 기본 등급과 회색 테두리
+	ESLEquipmentGrade WeaponGrade = ESLEquipmentGrade::Unspecified;
+	ESLEquipmentGrade ShieldGrade = ESLEquipmentGrade::Unspecified;
+
+	if (USLCombatComponent* CombatComponent = BoundCombatComponent.Get())
 	{
-		if (const USLCombatComponent* CombatComponent = OwningPawn->GetComponentByClass<USLCombatComponent>())
+		const ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon();
+
+		// 기존 주먹 상태의 빈 무기 슬롯 표시 유지
+		if (IsValid(MainWeapon) && MainWeapon->GetCombatType() != ECombatType::MeleeFists)
 		{
-			UTexture2D* WeaponIconTexture = BlankIcon;
-			UTexture2D* ShieldIconTexture = BlankIcon;
-			
-			// 무기의 아이콘 선택
-			if (const ASLWeapon* MainWeapon = CombatComponent->GetMainWeapon())
+			if (UTexture2D* EquipmentIcon = MainWeapon->GetEquipmentIcon())
 			{
-				if (MainWeapon->GetCombatType() != ECombatType::MeleeFists)
-				{
-					// 무기 아이콘
-					WeaponIconTexture = MainWeapon->GetEquipmentIcon();
-				}
+				WeaponIconTexture = EquipmentIcon;
 			}
-			
-			// 방패 아이콘 선택
-			if (const ASLShield* Shield = CombatComponent->GetShield())
+
+			WeaponGrade = MainWeapon->GetGrade();
+		}
+
+		const ASLShield* Shield = CombatComponent->GetShield();
+
+		if (IsValid(Shield))
+		{
+			if (UTexture2D* EquipmentIcon = Shield->GetEquipmentIcon())
 			{
-				ShieldIconTexture = Shield->GetEquipmentIcon();
+				ShieldIconTexture = EquipmentIcon;
 			}
-			
-			// 무기 아이콘 적용
-			if (::IsValid(WeaponWidget))
-			{
-				WeaponWidget->SetWeaponImage(WeaponIconTexture);
-			}
-			
-			// 방패 아이콘 적용
-			if (::IsValid(WeaponWidget))
-			{
-				ShieldWidget->SetWeaponImage(ShieldIconTexture);
-			}
+
+			ShieldGrade = Shield->GetGrade();
 		}
 	}
+
+	if (IsValid(WeaponWidget))
+	{
+		WeaponWidget->SetEquipmentDisplay(WeaponIconTexture, WeaponGrade);
+	}
+
+	if (IsValid(ShieldWidget))
+	{
+		ShieldWidget->SetEquipmentDisplay(ShieldIconTexture, ShieldGrade);
+	}
+}
+
+void USLPlayerHUDWidget::OnArmourChanged()
+{
+	UpdateArmourSlot(HelmetWidget, EArmourType::Helmet);
+	UpdateArmourSlot(ChestWidget, EArmourType::Chest);
+	UpdateArmourSlot(PantsWidget, EArmourType::Pants);
+	UpdateArmourSlot(GlovesWidget, EArmourType::Gloves);
+	UpdateArmourSlot(BootsWidget, EArmourType::Boots);
+}
+
+void USLPlayerHUDWidget::UpdateArmourSlot(USLEquipmentWidget* SlotWidget, EArmourType ArmourType)
+{
+	if (!IsValid(SlotWidget))
+	{
+		return;
+	}
+
+	UTexture2D* ArmourIconTexture = nullptr;
+	ESLEquipmentGrade ArmourGrade = ESLEquipmentGrade::Unspecified;
+
+	if (USLCombatComponent* CombatComponent = BoundCombatComponent.Get())
+	{
+		const ASLArmour* Armour = CombatComponent->GetArmour(ArmourType);
+
+		if (IsValid(Armour))
+		{
+			if (UTexture2D* EquipmentIcon = Armour->GetEquipmentIcon())
+			{
+				ArmourIconTexture = EquipmentIcon;
+			}
+
+			ArmourGrade = Armour->GetGrade();
+		}
+	}
+
+	SlotWidget->SetEquipmentDisplay(ArmourIconTexture, ArmourGrade);
 }

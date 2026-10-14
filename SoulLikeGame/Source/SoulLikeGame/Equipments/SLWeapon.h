@@ -140,6 +140,8 @@ public:
 	FORCEINLINE USLWeaponCollisionComponent* GetCollision() const {return WeaponCollision;}
 	// 무기에 지정된 전투 스타일 조회; 전투 모드 활성 여부와는 별개
 	FORCEINLINE ECombatType GetCombatType() const {return CombatType;}
+	// 등급 조회
+	FORCEINLINE ESLEquipmentGrade GetGrade() const { return Grade; }
 	
 public:
 	// 지정한 주·보조 판정의 타격 기록 초기화 후 트레이스 시작

@@ -1,5 +1,7 @@
 #include "Items/SLPotion.h"
 
+#include "Components/StaticMeshComponent.h"
+
 ASLPotion::ASLPotion()
 {
 	PrimaryActorTick.bCanEverTick = false;
@@ -8,4 +10,9 @@ ASLPotion::ASLPotion()
 	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PotionMesh"));
 	SetRootComponent(Mesh);
 	Mesh->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+}
+
+UStaticMesh* ASLPotion::GetMeshAsset() const
+{
+	return IsValid(Mesh) ? Mesh->GetStaticMesh() : nullptr;
 }

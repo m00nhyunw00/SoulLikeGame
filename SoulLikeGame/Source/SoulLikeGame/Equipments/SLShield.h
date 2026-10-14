@@ -54,4 +54,7 @@ public:
 	
 	FORCEINLINE FName GetEquipSocketName() const { return EquipSocketName; }
 	FORCEINLINE FName GetUnequipSocketName() const { return UnequipSocketName; }
+
+	// 등급 조회
+	FORCEINLINE ESLEquipmentGrade GetGrade() const { return Grade; }
 };

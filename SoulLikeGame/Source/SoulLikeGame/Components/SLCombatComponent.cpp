@@ -52,30 +52,36 @@ void USLCombatComponent::SetWeapon(ASLWeapon* NewWeapon)
 
 void USLCombatComponent::SetArmour(ASLArmour* NewArmour)
 {
+	if (!IsValid(NewArmour))
+	{
+		return;
+	}
+
 	const EArmourType ArmourType = NewArmour->GetArmourType();
-	
-	// 이미 같은 부위에 장착된 방어구가 있으면 PickupItem으로 드랍함
-	if (ASLArmour* EquippedArmourPart = GetArmour(ArmourType))
+	ASLArmour* EquippedArmourPart = GetArmour(ArmourType);
+
+	if (EquippedArmourPart == NewArmour)
 	{
-		if (IsValid(EquippedArmourPart))
+		return;
+	}
+
+	// 기존 방어구 드랍 및 장착 해제
+	if (IsValid(EquippedArmourPart))
+	{
+		if (const AActor* OwnerActor = GetOwner())
 		{
-			// 기존 방어구 클래스로 픽업 외형을 구성하기 위한 지연 스폰
-			if (const AActor* OwnerActor = GetOwner())
-			{
-				SpawnPickupItem(OwnerActor,EquippedArmourPart->GetClass());
-			}
-			
-			// 기존 방어구의 방어력 기여분 차감 및 포즈 연동·부착 해제 후 액터 제거
-			EquippedArmourPart->UnequipItem();
-			EquippedArmourPart->Destroy();
+			SpawnPickupItem(OwnerActor, EquippedArmourPart->GetClass());
 		}
-		
-		ArmourMap[ArmourType] = NewArmour;
+
+		EquippedArmourPart->UnequipItem();
+		EquippedArmourPart->Destroy();
 	}
-	else
-	{
-		ArmourMap.Add(ArmourType, NewArmour);
-	}
+
+	// 해당 부위의 방어구 등록 또는 교체
+	ArmourMap.Add(ArmourType, NewArmour);
+
+	// 등록 완료 후 HUD 갱신 알림
+	OnChangedArmour.Broadcast();
 }
 
 void USLCombatComponent::SetShield(ASLShield* NewShield)
@@ -112,12 +118,16 @@ void USLCombatComponent::SetCombatEnabled(const bool bEnabled)
 	}
 }
 
-void USLCombatComponent::SpawnPickupItem(const AActor* OwnerActor,
-                                         const TSubclassOf<ASLEquipment>& NewEquipmentClass) const
+void USLCombatComponent::SpawnPickupItem(const AActor* OwnerActor, const TSubclassOf<ASLEquipment>& NewEquipmentClass) const
 {
 	// OnConstruction 전에 장비 클래스를 전달하기 위한 지연 스폰
 	ASLPickupItem* PickupItem = GetWorld()->SpawnActorDeferred<ASLPickupItem>(ASLPickupItem::StaticClass(), OwnerActor->GetActorTransform(), nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
-	PickupItem->SetEquipmentClass(NewEquipmentClass);
+	if (!IsValid(PickupItem))
+	{
+		return;
+	}
+
+	PickupItem->SetItemClass(NewEquipmentClass);
 	// 지정한 장비 클래스의 기본 메시로 픽업 외형 구성
 	PickupItem->FinishSpawning(OwnerActor->GetActorTransform());
 }
