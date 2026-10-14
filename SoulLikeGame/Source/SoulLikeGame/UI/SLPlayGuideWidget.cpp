@@ -23,6 +23,18 @@ void USLPlayGuideWidget::NativeDestruct()
 
 FReply USLPlayGuideWidget::NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
 {
+	if (InKeyEvent.GetKey() == EKeys::BackSpace)
+	{
+		if (!InKeyEvent.IsRepeat())
+		{
+			if (ASLPlayerController* Controller = Cast<ASLPlayerController>(GetOwningPlayer()))
+			{
+				Controller->ReturnToStartMenu();
+			}
+		}
+		return FReply::Handled();
+	}
+
 	if (InKeyEvent.GetKey() == EKeys::I || InKeyEvent.GetKey() == EKeys::Escape)
 	{
 		if (!InKeyEvent.IsRepeat())

@@ -1,6 +1,8 @@
 #include "AI/SLEnemyAIController.h"
 
 #include "BehaviorTree/BlackboardComponent.h"
+#include "BehaviorTree/BehaviorTreeComponent.h"
+#include "Player/SLPlayerController.h"
 #include "Character/SLCharacter.h"
 #include "Character/SLEnemy.h"
 #include "Components/SLCombatComponent.h"
@@ -20,6 +22,36 @@ void ASLEnemyAIController::StopUpdateTarget()
 	// 반복 갱신을 먼저 중단해 감지 기록에 의한 타깃 재설정 방지
 	GetWorld()->GetTimerManager().ClearTimer(TimerHandle);
 	SetTarget(nullptr);
+}
+
+void ASLEnemyAIController::ResetForPlayerDeath(AActor* Player)
+{
+	TArray<AActor*> KnownActors;
+	AIPerceptionComponent->GetKnownPerceivedActors(nullptr, KnownActors);
+	const bool bWasEngaged = (Blackboard && Blackboard->GetValueAsObject(TEXT("Target")) == Player)
+		|| KnownActors.Contains(Player);
+	AIPerceptionComponent->ForgetAll();
+	SetTarget(nullptr);
+	ClearFocus(EAIFocusPriority::Gameplay);
+	if (!bWasEngaged || !IsValid(ControlledEnemy) || !ControlledEnemy->CanBeTargeted()) return;
+
+	StopMovement();
+	UBehaviorTreeComponent* Tree = Cast<UBehaviorTreeComponent>(BrainComponent);
+	if (Tree) Tree->StopTree(EBTStopMode::Forced);
+	ControlledEnemy->ResetEncounter();
+	if (Blackboard)
+	{
+		for (int32 Key = 0; Key < Blackboard->GetNumKeys(); ++Key)
+		{
+			Blackboard->ClearValue(static_cast<FBlackboard::FKey>(Key));
+		}
+		Blackboard->SetValueAsObject(TEXT("SelfActor"), ControlledEnemy);
+	}
+	RunBehaviorTree(BehaviorTreeAsset);
+	if (const USLCombatComponent* Combat = ControlledEnemy->GetComponentByClass<USLCombatComponent>())
+	{
+		if (const ASLWeapon* Weapon = Combat->GetMainWeapon()) SetAttackDistance(Weapon->GetAttackDistance());
+	}
 }
 
 void ASLEnemyAIController::SetAttackDistance(float InAttackDistance) const
@@ -67,8 +99,20 @@ void ASLEnemyAIController::OnUnPossess()
 	Super::OnUnPossess();
 }
 
-void ASLEnemyAIController::UpdateTarget() const
+void ASLEnemyAIController::UpdateTarget()
 {
+	if (!IsValid(ControlledEnemy) || !ControlledEnemy->CanBeTargeted()) return;
+	const ASLPlayerController* PlayerController = Cast<ASLPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
+	const ASLCharacter* Player = Cast<ASLCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));
+	if (!IsValid(Player) || Player->IsDeath() || (PlayerController && PlayerController->IsRespawning()))
+	{
+		// 사망·부활 연출 중 쌓인 감지 기록도 제거해 예전 위치 추적 방지
+		AIPerceptionComponent->ForgetAll();
+		SetTarget(nullptr);
+		ClearFocus(EAIFocusPriority::Gameplay);
+		ControlledEnemy->ToggleHealthBarVisibility(false);
+		return;
+	}
 	// 감각 종류 제한 없이 과거에 감지하고 아직 잊지 않은 액터 수집
 	TArray<AActor*> OutActors;
 	AIPerceptionComponent->GetKnownPerceivedActors(nullptr, OutActors);

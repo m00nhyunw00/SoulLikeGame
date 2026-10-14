@@ -33,6 +33,7 @@ public:
 public:
 	// 사망·빙의 해제 시 타깃 갱신 중단 및 현재 타깃 해제
 	void StopUpdateTarget();
+	void ResetForPlayerDeath(AActor* Player);
 	
 	// 무기별 공격 거리를 Blackboard에 기록
 	void SetAttackDistance(float InAttackDistance) const;
@@ -42,7 +43,7 @@ protected:
 	virtual void OnUnPossess() override;
 	
 protected:
-	void UpdateTarget() const;
+	void UpdateTarget();
 	// 행동 트리가 참조하는 Blackboard Target 키 갱신; nullptr 전달 시 타깃 해제
 	void SetTarget(AActor* NewTarget) const;
 };

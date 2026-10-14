@@ -71,6 +71,7 @@ ASLEnemy::ASLEnemy()
 void ASLEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+	EncounterStartTransform = GetActorTransform();
 	
 	// 무기 장착
 	if (DefaultWeaponClass)
@@ -93,6 +94,38 @@ void ASLEnemy::BeginPlay()
 	
 	// 체력바 설정
 	SetupHealthBar();
+}
+
+void ASLEnemy::ResetEncounter()
+{
+	if (bDeathHandled) return;
+	GetWorldTimerManager().ClearTimer(ParriedDelayTimerHandle);
+	GetWorldTimerManager().ClearTimer(StunnedDelayTimerHandle);
+	if (UAnimInstance* Anim = GetMesh()->GetAnimInstance())
+	{
+		// 이전 공격 태스크의 종료 콜백이 새 트리에 개입하지 않도록 해제
+		if (UAnimMontage* Montage = Anim->GetCurrentActiveMontage())
+		{
+			FOnMontageEnded EmptyDelegate;
+			Anim->Montage_SetEndDelegate(EmptyDelegate, Montage);
+		}
+		Anim->Montage_Stop(0.f);
+	}
+	if (ASLWeapon* Weapon = CombatComponent->GetMainWeapon())
+	{
+		Weapon->DeactivateCollision(EWeaponCollisionType::MainCollision);
+		Weapon->DeactivateCollision(EWeaponCollisionType::SecondCollision);
+		Weapon->EndWeaponTrail();
+	}
+	GetCharacterMovement()->StopMovementImmediately();
+	SetActorTransform(EncounterStartTransform, false, nullptr, ETeleportType::TeleportPhysics);
+	StateComponent->ResetForRespawn();
+	AttributeComponent->ResetForRespawn();
+	AttributeComponent->ToggleStaminaRegeneration(true);
+	PatrolIndex = 0;
+	bHasDeathHit = false;
+	OnTargeted(false);
+	ToggleHealthBarVisibility(false);
 }
 
 void ASLEnemy::Tick(float DeltaTime)

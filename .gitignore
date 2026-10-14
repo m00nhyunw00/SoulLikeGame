@@ -19,6 +19,8 @@ Saved/
 *.code-workspace
 
 # Build artifacts
+# Presentation artifacts and private build files
+Presentation/
 *.target
 *.modules
 *.dll

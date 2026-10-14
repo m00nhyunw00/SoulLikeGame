@@ -16,6 +16,7 @@
 #include "Components/VerticalBoxSlot.h"
 #include "Components/WidgetSwitcher.h"
 #include "InputCoreTypes.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "Engine/Texture2D.h"
 #include "Player/SLPlayerController.h"
 #include "UObject/ConstructorHelpers.h"
@@ -168,7 +169,16 @@ void USLStartMenuWidget::NativeOnInitialized()
 	BossSize->SetWidthOverride(440.f);
 	BossSize->SetHeightOverride(88.f);
 	BossSize->AddChild(Boss);
-	Main->AddChildToVerticalBox(BossSize)->SetHorizontalAlignment(HAlign_Center);
+	UVerticalBoxSlot* BossSlot = Main->AddChildToVerticalBox(BossSize);
+	BossSlot->SetHorizontalAlignment(HAlign_Center);
+	BossSlot->SetPadding(FMargin(0.f, 0.f, 0.f, 20.f));
+	UButton* Quit = MakeButton(TEXT("QuitGameButton"), FText::FromString(TEXT("게임 종료")), 24);
+	Quit->OnClicked.AddDynamic(this, &ThisClass::QuitGame);
+	USizeBox* QuitSize = WidgetTree->ConstructWidget<USizeBox>();
+	QuitSize->SetWidthOverride(440.f);
+	QuitSize->SetHeightOverride(88.f);
+	QuitSize->AddChild(Quit);
+	Main->AddChildToVerticalBox(QuitSize)->SetHorizontalAlignment(HAlign_Center);
 
 	UVerticalBox* Options = WidgetTree->ConstructWidget<UVerticalBox>();
 	Screens->AddChild(Options);
@@ -221,7 +231,7 @@ void USLStartMenuWidget::SetMenuPage(bool bBossOptions)
 {
 	Screens->SetActiveWidgetIndex(bBossOptions ? 1 : 0);
 	MenuCardSlot->SetPosition(FVector2D(960.f, 540.f));
-	MenuCardSlot->SetSize(bBossOptions ? FVector2D(960.f, 760.f) : FVector2D(900.f, 600.f));
+	MenuCardSlot->SetSize(bBossOptions ? FVector2D(960.f, 760.f) : FVector2D(900.f, 720.f));
 	MenuCard->SetPadding(FMargin(bBossOptions ? 40.f : 36.f));
 	MenuCard->SetBrushColor(FLinearColor(0.009f, 0.011f, 0.013f, bBossOptions ? 0.94f : 0.f));
 	BackgroundShade->SetBrushColor(FLinearColor(0.f, 0.f, 0.f, bBossOptions ? 0.38f : 0.18f));
@@ -246,6 +256,7 @@ void USLStartMenuWidget::ShowError(const FText& Message)
 }
 
 void USLStartMenuWidget::StartNormal() { if (ASLPlayerController* PC = Cast<ASLPlayerController>(GetOwningPlayer())) PC->StartNormalPlay(); }
+void USLStartMenuWidget::QuitGame() { UKismetSystemLibrary::QuitGame(this, GetOwningPlayer(), EQuitPreference::Quit, false); }
 void USLStartMenuWidget::OpenBossOptions() { SetMenuPage(true); RefreshSelections(); }
 void USLStartMenuWidget::BackToMain() { SetMenuPage(false); ErrorText->SetVisibility(ESlateVisibility::Collapsed); }
 void USLStartMenuWidget::StartBoss() { if (ASLPlayerController* PC = Cast<ASLPlayerController>(GetOwningPlayer())) PC->StartBossBattle(SelectedGrade, SelectedWeaponType); }

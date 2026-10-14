@@ -56,6 +56,7 @@ private:
 	void SetMenuPage(bool bBossOptions);
 
 	UFUNCTION() void StartNormal();
+	UFUNCTION() void QuitGame();
 	UFUNCTION() void OpenBossOptions();
 	UFUNCTION() void BackToMain();
 	UFUNCTION() void StartBoss();

@@ -36,6 +36,7 @@ protected:
 
 public:
 	virtual void SeeTarget(AActor* InTargetActor) override;
+	virtual void ResetEncounter() override;
 
 protected:
 	virtual void BeginPlay() override;

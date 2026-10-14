@@ -211,12 +211,14 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		EnhancedInputComponent->BindAction(LeftTargetAction, ETriggerEvent::Started, this, &ThisClass::LeftTarget);
 		EnhancedInputComponent->BindAction(RightTargetAction, ETriggerEvent::Started, this, &ThisClass::RightTarget);
 		
-		// Hold 기준 시간 이상 누르면 방어 유지, 해제 시 방어 종료
+		// Ctrl 입력 동안 방어 유지, 해제·취소 시 방어 종료
 		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Triggered, this, &ThisClass::Blocking);
 		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Completed, this, &ThisClass::BlockingEnd);
 		
-		// 구르기와 같은 방식으로 Hold 완료 전에 놓으면 패링
-		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Canceled, this, &ThisClass::Parrying);
+		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Canceled, this, &ThisClass::BlockingEnd);
+
+		// 우클릭 입력 시작 즉시 패링 시도
+		EnhancedInputComponent->BindAction(ParryAction, ETriggerEvent::Started, this, &ThisClass::Parrying);
 
 		// 포션 마시기
 		EnhancedInputComponent->BindAction(ConsumeAction, ETriggerEvent::Started, this, &ThisClass::Consume);
@@ -1068,13 +1070,12 @@ void ASLCharacter::Blocking()
 	check(StateComponent)
 	check(AttributeComponent)
 	
-	// 방어 입력 처리 시 스태미나 회복 중단
-	AttributeComponent->ToggleStaminaRegeneration(false);
-	
 	if (CombatComponent->GetMainWeapon())
 	{
 		if (CanPlayerBlock())
 		{
+			// 실제 방어 유지 중에만 스태미나 회복 중단
+			AttributeComponent->ToggleStaminaRegeneration(false);
 			// 방어 자세에 맞춰 이동 속도 제한 및 방어 여부 기록
 			GetCharacterMovement()->MaxWalkSpeed = BlockingSpeed;
 			CombatComponent->SetBlockingEnabled(true);
@@ -1093,6 +1094,9 @@ void ASLCharacter::BlockingEnd()
 {
 	check(CombatComponent)
 	check(StateComponent)
+
+	// 방어에 진입하지 못한 입력 해제로 다른 행동 상태를 초기화하지 않도록 제한
+	if (!CombatComponent->IsBlockingEnabled()) return;
 	
 	// 방어 입력 종료 후 지연된 스태미나 회복 요청
 	AttributeComponent->ToggleStaminaRegeneration(true, 0.5f);
@@ -1103,7 +1107,10 @@ void ASLCharacter::BlockingEnd()
 	if (USLAnimInstance* AnimInstance = Cast<USLAnimInstance>(GetMesh()->GetAnimInstance()))
 	{
 		AnimInstance->UpdateBlocking(false);
-		StateComponent->ClearState();
+		if (StateComponent->GetCurrentState() == SLGameplayTags::Character_State_Blocking)
+		{
+			StateComponent->ClearState();
+		}
 	}
 	
 	GetCharacterMovement()->MaxWalkSpeed = NormalSpeed;
@@ -1368,6 +1375,11 @@ bool ASLCharacter::CanDrinkPotion() const
 {
 	check(StateComponent)
 	check(PotionInventoryComponent)
+	check(CombatComponent)
+
+	// 무기를 집어넣었거나 별도 해제가 없는 주먹 상태에서만 음용 허용
+	const ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
+	if (CombatComponent->IsCombatEnabled() && IsValid(Weapon) && Weapon->GetCombatType() != ECombatType::MeleeFists) return false;
 
 	// 포션 음용을 시작할 수 없는 행동·사망 상태 목록
 	FGameplayTagContainer CheckTags;

@@ -10,6 +10,7 @@
 class USLPlayGuideWidget;
 class USLCheckpointNotificationWidget;
 class USLStartMenuWidget;
+class SBorder;
 
 // 플레이 방법 팝업과 입력 모드 관리
 UCLASS()
@@ -25,6 +26,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Game Start")
 	bool StartBossBattle(ESLEquipmentGrade Grade, ECombatType WeaponType);
+
+	UFUNCTION(BlueprintCallable, Category = "Game Start")
+	void ReturnToStartMenu();
 
 	bool IsBossBattleMode() const { return bBossBattleMode; }
 	const FSLStartingLoadout& GetStartingLoadout() const { return StartingLoadout; }
@@ -42,6 +46,7 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupInputComponent() override;
 	virtual void OnPossess(APawn* InPawn) override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
@@ -76,9 +81,25 @@ protected:
 
 private:
 	void CompleteGameStart();
+	void SpawnStartingPlayer();
+	void FinishGameStart();
+	void RemoveStartFade();
+	void ReloadForStartMenu();
+	enum class EStartPhase : uint8 { None, FadeOut, Loading, FadeIn, ReturnFadeOut, MenuFadeIn };
+	EStartPhase StartPhase = EStartPhase::None;
+	TSharedPtr<SBorder> StartFade;
+	FTransform PendingBossSpawnTransform;
+	double StartPhaseTime = 0.0;
+	double StreamingReadyTime = 0.0;
+	double LastLoadingLogTime = 0.0;
+	double LastStreamingCheckTime = 0.0;
+	int32 PendingStreamingRequests = -1;
+	static constexpr float StartFadeDuration = 0.75f;
+	static constexpr float MinimumLoadingDuration = 1.5f;
 	bool bWaitingForGameStart = false;
 	bool bPausedForStartMenu = false;
 	bool bBossBattleMode = false;
+	bool bReturningToStartMenu = false;
 	int32 RespawnPotionQuantity = 3;
 	void RespawnPlayer();
 	void FinishRespawn();

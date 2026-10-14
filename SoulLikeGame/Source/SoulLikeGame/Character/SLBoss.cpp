@@ -24,6 +24,15 @@ void ASLBoss::SeeTarget(AActor* InTargetActor)
 	}
 }
 
+void ASLBoss::ResetEncounter()
+{
+	Super::ResetEncounter();
+	if (IsValid(BossHealthBarWidget)) BossHealthBarWidget->SetVisibility(ESlateVisibility::Hidden);
+	if (IsValid(BossMusic)) BossMusic->FadeOut(0.5f, 0.f);
+	BossMusic = nullptr;
+	bStartedBossMusic = false;
+}
+
 void ASLBoss::BeginPlay()
 {
 	Super::BeginPlay();

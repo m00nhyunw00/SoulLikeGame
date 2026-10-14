@@ -93,7 +93,7 @@ private:
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	UInputAction* BlockAction;
 	
-	// 기존 BP 호환용 참조; 실제 패링 입력은 BlockAction에서 처리
+	// 입력 시작 즉시 패링을 시도하는 독립 액션
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	UInputAction* ParryAction;
 	

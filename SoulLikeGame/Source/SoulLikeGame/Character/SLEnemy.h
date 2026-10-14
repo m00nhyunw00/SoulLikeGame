@@ -92,6 +92,7 @@ private:
 	bool bHasDeathHit = false;
 	// 사망 처리와 래그돌 충격의 중복 실행 방지
 	bool bDeathHandled = false;
+	FTransform EncounterStartTransform;
 	
 protected:
 	// 패링 경직 종료 예약과 액터 종료 시 취소에 사용할 타이머 핸들
@@ -114,6 +115,9 @@ protected:
 	
 public:
 	ASLEnemy();
+
+	// 플레이어 사망 시 살아 있는 적의 전투 상태와 시작 위치 복구
+	virtual void ResetEncounter();
 
 protected:
 	virtual void BeginPlay() override;
