@@ -11,6 +11,22 @@ USLAttributeComponent::USLAttributeComponent()
 
 void USLAttributeComponent::BeginPlay()
 {
+	// BP의 Attribute 컴포넌트에서 선택한 스태미나 데이터 조회
+	const FSLStaminaStatRow* Row = StaminaStatData.GetRow<FSLStaminaStatRow>(TEXT("USLAttributeComponent::BeginPlay"));
+
+	if (Row)
+	{
+		// 기존 기본값을 데이터 테이블 값으로 교체
+		BaseStamina = Row->BaseStamina;
+		MaxStamina = Row->MaxStamina;
+		StaminaRegenRate = Row->StaminaRegenRate;
+	}
+	else
+	{
+		// 조회 실패 시 생성자·BP 기본값 유지
+		UE_LOG(LogTemp, Warning, TEXT("%s: 스태미나 데이터 조회 실패. 기존 기본값 유지. RowName=%s"), *GetPathName(), *StaminaStatData.RowName.ToString());
+	}
+
 	Super::BeginPlay();
 }
 

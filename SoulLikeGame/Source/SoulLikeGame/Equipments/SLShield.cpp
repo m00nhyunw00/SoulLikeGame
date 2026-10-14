@@ -6,6 +6,37 @@
 
 class USLAttributeComponent;
 
+ASLShield::ASLShield()
+{
+	// 방패 데이터 테이블 로드
+	static ConstructorHelpers::FObjectFinder<UDataTable> ShieldTable(TEXT("/Game/_Game/Data/DT_ShieldStats.DT_ShieldStats"));
+
+	if (ShieldTable.Succeeded())
+	{
+		StatData.DataTable = ShieldTable.Object;
+	}
+}
+
+void ASLShield::BeginPlay()
+{
+	// BP에서 선택한 방패 데이터 조회
+	const FSLDefenceStatRow* Row = StatData.GetRow<FSLDefenceStatRow>(TEXT("ASLShield::BeginPlay"));
+
+	if (Row)
+	{
+		// 기존 기본값을 데이터 테이블 값으로 교체
+		DefenseAmount = Row->DefenseAmount;
+		Grade = Row->Grade;
+	}
+	else
+	{
+		// 조회 실패 시 생성자·BP 기본값 유지
+		UE_LOG(LogTemp, Warning, TEXT("%s: 방패 데이터 조회 실패. 기존 기본값 유지. RowName=%s"), *GetName(), *StatData.RowName.ToString());
+	}
+
+	Super::BeginPlay();
+}
+
 void ASLShield::EquipItem()
 {
 	Super::EquipItem();

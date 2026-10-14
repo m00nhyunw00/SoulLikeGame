@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Data/SLCombatStatRows.h>
+
 #include "CoreMinimal.h"
 #include "SLDefine.h"
 #include "Equipments/SLEquipment.h"
@@ -11,6 +13,17 @@ class SOULLIKEGAME_API ASLArmour : public ASLEquipment
 {
 	GENERATED_BODY()
 	
+protected:
+	virtual void BeginPlay() override;
+
+	// 방어구 데이터 테이블과 사용할 행
+	UPROPERTY(EditDefaultsOnly, Category = "Equipment | Data")
+	FDataTableRowHandle StatData;
+
+	// 장비 등급
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Equipment | Data")
+	ESLEquipmentGrade Grade = ESLEquipmentGrade::Unspecified;
+
 protected:
 	// 방어구의 장착 부위 구분
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Equipment | Armour")

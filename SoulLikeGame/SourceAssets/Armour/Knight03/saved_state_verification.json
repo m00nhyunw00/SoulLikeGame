@@ -1,29 +1,33 @@
 {
-  "revision": "white_knight_paladin_43",
+  "revision": "white_knight_paladin_44",
   "saved_packages": [
     "/Game/_Assets/Armour/Meshes/SM_knight_03",
-    "/Game/_Assets/Armour/Meshes/SKM_knight_03",
-    "/Game/_Assets/Armour/Meshes/SM_pants_03",
-    "/Game/_Assets/Armour/Meshes/SKM_pants_03",
-    "/Game/_Assets/Armour/Textures/T_knight_03_Mail_D",
-    "/Game/_Assets/Armour/Textures/T_knight_03_Mail_N",
-    "/Game/_Assets/Armour/Textures/T_knight_03_Mail_ORM",
-    "/Game/_Assets/Armour/Materials/MI_knight_03_Mail"
+    "/Game/_Assets/Armour/Meshes/SKM_knight_03"
   ],
-  "protected_assets_unchanged": 21,
+  "protected_assets_unchanged": 22,
   "source_to_asset": {
-    "Knight03_Construction.blend": "a04ab4cd54fbbe2f482081a355277b18af9d0adb8b117203cc3902047faf4e81",
-    "SM_knight_03.fbx": "f649504e499c3827ef3bb7499d5faec04d009f0892be081dcd9eb7de475d96c3",
-    "SM_pants_03.fbx": "533631806abad10bc4543eb8b67a2fa6f47ebd9f8d986cd8b2a290ff05b7ee83",
-    "knight_03_skin.json": "833f634f014532cd40cf1febdff7a84c0a29c82a489809bd4c6bef079312ec8c",
-    "pants_03_skin.json": "a1e2f20b15316e95b92c56de49ab80c69cbc3c0665fdd092e3b700613d4e4a52",
-    "knight03_model_stats.json": "b4260ed669c3ac02f3f8ba9e1b86d5dab5d222488280af55f084778f9a137b12",
-    "paladin_reference_fit_revision.json": "5dfe0b0a993380c8ea2da5b03d52d37aa1fdc6fc8f58d3297b5a96b7f6b51f92",
-    "white_export_optimization_report.json": "72b590527a6c638ed6e4a8ea4b3e619e830384992e55b29e09f36902b87ea9fe",
-    "chainmail_surface_revision.json": "79efa71f653f5b65da88b3b58da3cbf482b4e6fb09fcc776c4754f68b114f7c9",
-    "T_knight_03_Mail_D.png": "a58037946d7dd8c74d01f59bfd0a133fe6db7eccda79b77e7c39fcfa851bf0aa",
-    "T_knight_03_Mail_N.png": "c6be32050ab5775d6987351f95c669ff3c70d74f2c3fc264b5f93e880d6d0704",
-    "T_knight_03_Mail_ORM.png": "b23cfe6dc091427542de644bf7411ea87fca3c9ddfc438c8b17c40139373b094"
+    "Knight03_Construction.blend": "9d6bd223c559f5481a9940cee3f9609ac8ee890726aaa1b91913b94db0bf0f05",
+    "SM_knight_03.fbx": "d65005e25f538e87a083d654474297dd2f1429a3da1c2974dbd73e78b5362eb7",
+    "SKM_knight_03.fbx": "7614acfe82a8c8cf32c30c15f154de35829cfdc5d9ba27239d047cbd64793e2f",
+    "knight_03_skin.json": "c42a5d9b28d6946930a9b497bad99177d73ba055a12a3912c4892e0c2d29b88a",
+    "knight03_model_stats.json": "05f418ee391a0f4efb5f92cf3a551b39d706fde549e8a853acdbde65efce3d74",
+    "refine_paladin_waist_articulation.py": "cfc746553da41fb8ad0243d8780779b8d10540b0a564a2acbf1cb509de198753",
+    "paladin_waist_articulation_revision.json": "90045250a078e625841646c2b8c53c48b9ef9f5b1f6fc13183a3e435185ee498"
   },
-  "skeletal_exchange": "skeletal_fbx_verification.json"
+  "asset_sha256": {
+    "SM_knight_03.uasset": "f720580784cf4439756648504893a55d4a42b313f6947a2647b13beb788a863f",
+    "SKM_knight_03.uasset": "5d651cb8b2f84d8d54ebd297481e769a93d8a6bde3bcac23ac821d3027cf44c5"
+  },
+  "skeletal_exchange": "skeletal_fbx_verification.json",
+  "editor_state": {
+    "world": "/Game/_Game/Maps/DevMap.DevMap",
+    "pie": "Idle",
+    "dirty_content": [
+      "/Game/_Assets/Characters/Dark_Knight_Male/Meshes/Parts/SKM_DKM_Gauntlets1"
+    ],
+    "dirty_maps": [
+      "/Game/__ExternalActors__/_Game/Maps/DevMap/8/HL/CWRKW558ZTIC7LOTQ9WXCI"
+    ],
+    "preservation_note": "Original dirty SKM_DKM_Gauntlets1 retained. BP_Pickup21 referencing the edited SM_knight_03 is now dirty in memory; its external actor package was not saved or discarded. No editor map/Blueprint edits were intentionally made. PIE stopped and viewport camera/original active asset tab restored."
+  }
 }

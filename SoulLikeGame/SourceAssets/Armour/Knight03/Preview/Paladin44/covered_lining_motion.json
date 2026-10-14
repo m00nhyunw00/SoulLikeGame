@@ -1,0 +1,1262 @@
+[
+  {
+    "pose": "Common/MM_Walk_InPlace @ 0.13666666746139527",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5062326714396477,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.7955182790756226,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.683536097407341,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Common/MM_Walk_InPlace @ 0.44416666924953463",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.509528063237667,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.7776431180536747,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.675796262919903,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Common/MM_Walk_InPlace @ 0.751666671037674",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5221706312149763,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.770733594894409,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6768855080008507,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Common/MM_Walk_InPlace @ 1.0591666728258133",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.505877450108528,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8035526424646378,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.679091662168503,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Common/MM_Walk_InPlace @ 1.3666666746139526",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.512245060876012,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8124590199440718,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6907216235995293,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Common/MM_Walk_InPlace @ 1.6741666764020922",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.526104837656021,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.763329863548279,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6892784163355827,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Common/MM_Walk_InPlace @ 1.9816666781902315",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.508537545800209,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.790382780134678,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.66582490503788,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Common/MM_Walk_InPlace @ 2.2891666799783708",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5126202777028084,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8134180195629597,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.687422089278698,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Common/MM_Walk_InPlace @ 2.5966666817665103",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.524211924523115,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.724089354276657,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6690435707569122,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Run_Combat/Run_Combat_Forward @ 0.03333333432674408",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.519249379634857,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.850362233351916,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.7154343724250793,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Run_Combat/Run_Combat_Forward @ 0.10833333656191826",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5256870090961456,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.6374022364616394,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.5886520128697157,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Run_Combat/Run_Combat_Forward @ 0.18333333879709246",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5323569029569626,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.293434262275696,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.486850298475474,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Run_Combat/Run_Combat_Forward @ 0.25833334103226663",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.3008643746434245,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -2.821379691362381,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.2365045249462128,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Run_Combat/Run_Combat_Forward @ 0.3333333432674408",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.530773788690567,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.108404368162155,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.3627025596797466,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Run_Combat/Run_Combat_Forward @ 0.408333345502615",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.8653851225972176,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -2.821553587913513,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.141112834215164,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Run_Combat/Run_Combat_Forward @ 0.4833333477377892",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.6680468544363976,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -2.6724878549575806,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.0558352768421173,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Run_Combat/Run_Combat_Forward @ 0.5583333499729634",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.318398706614971,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.0975699424743652,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.2628632932901382,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Run_Combat/Run_Combat_Forward @ 0.6333333522081376",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5142395347356796,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.399184435606003,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.440353535115719,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Run_Combat/TwoHanded_Combat_Run_F @ 0.04000000059604645",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.6506440863013268,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.316708132624626,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.215066868811846,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Run_Combat/TwoHanded_Combat_Run_F @ 0.13000000193715097",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.7926556886886829,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.268479820340872,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.2042912486940622,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Run_Combat/TwoHanded_Combat_Run_F @ 0.22000000327825547",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.5329077357746428,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.12246910110116,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.1092951372265816,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Run_Combat/TwoHanded_Combat_Run_F @ 0.31000000461936",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.6458367056911811,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.178734924644232,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.1475339643657207,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Run_Combat/TwoHanded_Combat_Run_F @ 0.4000000059604645",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.088258923497051,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -2.8916229717433453,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -1.981678118929267,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Run_Combat/TwoHanded_Combat_Run_F @ 0.490000007301569",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -0.7043395119253546,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -2.7697908990085125,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -1.941302758641541,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Run_Combat/TwoHanded_Combat_Run_F @ 0.5800000086426735",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.4334985909517854,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.305107451044023,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.2783088600263,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Run_Combat/TwoHanded_Combat_Run_F @ 0.6700000099837781",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.5969993388280272,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.3838366317213513,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.3413015818223357,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Run_Combat/TwoHanded_Combat_Run_F @ 0.7600000113248826",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -1.0737401903606951,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.143906969577074,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.129489241167903,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01 @ 0.05833333134651184",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5447710901498795,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8116295337677,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6935444474220276,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01 @ 0.1895833268761635",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5210510841570795,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.5935877319425344,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6569307488389313,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01 @ 0.32083332240581514",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.546527471393347,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.9082562625408173,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6357872299849987,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01 @ 0.4520833179354668",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.509920597076416,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.60664302110672,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.5740808844566345,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01 @ 0.5833333134651184",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.540987193584442,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8455089330673218,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6932195648550987,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01 @ 0.7145833089947701",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.554588948827586,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8708661571145058,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.701323013752699,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01 @ 0.8458333045244218",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.551896410062909,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.7997270673513412,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.693771656602621,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01 @ 0.9770833000540734",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5504742320626974,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.378697246313095,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.4679698795080185,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Attack/ComboAttack_Light/Combo_Attack_Light_01 @ 1.108333295583725",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5512308590114117,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.5492472052574158,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.5790082812309265,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Attack/Light_Attack/TwoHanded_Light_Attack01 @ 0.11333333253860474",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.565304160118103,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.883737590163946,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.706799991428852,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Attack/Light_Attack/TwoHanded_Light_Attack01 @ 0.3683333307504654",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5633733570575714,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.717697045765817,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6765586137771606,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Attack/Light_Attack/TwoHanded_Light_Attack01 @ 0.6233333289623261",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.51763360388577,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.876201778650284,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.640667974948883,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Attack/Light_Attack/TwoHanded_Light_Attack01 @ 0.8783333271741868",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.530574896838516,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8552794754505157,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.7197710275650024,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Attack/Light_Attack/TwoHanded_Light_Attack01 @ 1.1333333253860474",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5337028056383133,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8357822524849325,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.5474809408187866,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Attack/Light_Attack/TwoHanded_Light_Attack01 @ 1.388333323597908",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5221544951200485,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8421362387016416,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.4682031869888306,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Attack/Light_Attack/TwoHanded_Light_Attack01 @ 1.643333321809769",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.568011850118637,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.886698141694069,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.705102115869522,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Attack/Light_Attack/TwoHanded_Light_Attack01 @ 1.8983333200216295",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5490006543695927,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.859919862356037,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6993767297826707,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "TwoHanded/Attack/Light_Attack/TwoHanded_Light_Attack01 @ 2.15333331823349",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5524164092494175,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.7958701997995377,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.641499325633049,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Blocking/Block_Idle @ 0.5",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.545231574680656,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.862341970205307,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.72746030241251,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Blocking/Block_Idle @ 1.625",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.545773041609209,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.863789290189743,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.7284786701202393,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Blocking/Block_Idle @ 2.75",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.545379008864984,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.860122963786125,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.7258472442626953,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Blocking/Block_Idle @ 3.875",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5466159725328907,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8620251268148422,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.727693885564804,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Blocking/Block_Idle @ 5.0",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5447628726251423,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8599953651428223,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.7259381115436554,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Blocking/Block_Idle @ 6.125",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5456694705644622,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8611886352300644,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.727225035429001,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Blocking/Block_Idle @ 7.250000000000001",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5450203323271126,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8601967245340347,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.7262415811419487,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Blocking/Block_Idle @ 8.375",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.54624334955588,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.861692890524864,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.7273071110248566,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Blocking/Block_Idle @ 9.5",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.546310490812175,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8634024262428284,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.7281693518161774,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Roll/Roll_F_0 @ 0.0550000011920929",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.537425433518365,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.842832438647747,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.700431267163367,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Roll/Roll_F_0 @ 0.17875000387430193",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.536576807498932,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.82852054387331,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.7004290614277124,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Roll/Roll_F_0 @ 0.30250000655651094",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5196521878242493,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.058149576187134,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.343648910522461,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Roll/Roll_F_0 @ 0.42625000923872",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.467510681512067,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -2.944613467901945,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.324770597741008,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Roll/Roll_F_0 @ 0.550000011920929",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.514380604028702,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.584418645594269,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.5686633377335966,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Roll/Roll_F_0 @ 0.673750014603138",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5415921211242676,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8489298075437546,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6846011877059937,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Roll/Roll_F_0 @ 0.797500017285347",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5275781750679016,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8027687072753906,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6050955504179,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Roll/Roll_F_0 @ 0.9212500199675561",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5415394753217697,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.773517519235611,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.675999443978071,
+        "outside_over_half_mm": 0
+      }
+    }
+  },
+  {
+    "pose": "Sword_and_Shield/Roll/Roll_F_0 @ 1.045000022649765",
+    "lining": {
+      "Paladin38 body-fitted shoulder and underarm mail": {
+        "samples": 220,
+        "max_signed_cm": -2.5398269978468306,
+        "outside_over_half_mm": 0
+      },
+      "White Knight continuous fitted waist undershirt": {
+        "samples": 208,
+        "max_signed_cm": -3.8470661342144012,
+        "outside_over_half_mm": 0
+      },
+      "White Knight fitted mail and padded enclosure knight": {
+        "samples": 97,
+        "max_signed_cm": -2.6928960252553225,
+        "outside_over_half_mm": 0
+      }
+    }
+  }
+]

@@ -1,6 +1,6 @@
 {
   "unit": "cm",
-  "revision": "white_knight_paladin_43",
+  "revision": "white_knight_paladin_44",
   "parts": {
     "helmet": {
       "static": "SM_helmet_03",
@@ -37,8 +37,8 @@
         0,
         117.144
       ],
-      "vertices": 116866,
-      "triangles": 228284,
+      "vertices": 126804,
+      "triangles": 248116,
       "materials": [
         "Steel",
         "Gold",
@@ -49,7 +49,7 @@
         "Cloth",
         "TanLeather"
       ],
-      "components": 163
+      "components": 174
     },
     "pants": {
       "static": "SM_pants_03",

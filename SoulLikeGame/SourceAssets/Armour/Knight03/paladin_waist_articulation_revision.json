@@ -1,0 +1,83 @@
+{
+  "revision": 44,
+  "changed_parts": [
+    "knight"
+  ],
+  "protected_objects": 315,
+  "new": [
+    "Paladin44 upper articulated back and flank cuirass",
+    "Paladin44 pelvis mounted posterior fauld",
+    "Paladin44 upper divided gilt sweep -1",
+    "Paladin44 lower divided gilt sweep -1",
+    "Paladin44 upper divided gilt sweep  1",
+    "Paladin44 lower divided gilt sweep  1",
+    "Paladin44 continuous rear waist leather belt",
+    "Paladin44 smooth armhole seated gold facing -1",
+    "Paladin44 rounded armhole gold return -1",
+    "Paladin44 smooth armhole seated gold facing 1",
+    "Paladin44 rounded armhole gold return 1"
+  ],
+  "changed": [
+    "Paladin38 breast swept shoulder fillet -1",
+    "Paladin38 breast swept shoulder fillet 1",
+    "Paladin38 dorsal bottom seated gold facing",
+    "Paladin38 dorsal flute gilt inset -1",
+    "Paladin38 dorsal flute gilt inset 1",
+    "Paladin38 dorsal tapered medial keel",
+    "Paladin38 plackart swept border -1",
+    "Paladin38 plackart swept border 1",
+    "Paladin38 seated back neckline gold facing",
+    "Paladin38 seated front neckline gold facing",
+    "Paladin38 swept dorsal forged flute -1",
+    "Paladin38 swept dorsal forged flute 1",
+    "White Knight continuous plackart chased sweep",
+    "White Knight continuous plackart chased sweep.001",
+    "White Knight continuous plackart chased sweep.002",
+    "White Knight continuous plackart chased sweep.003",
+    "White Knight plackart chased upper channel",
+    "White Knight plackart pointed upper hem inlaid gilt border",
+    "White Knight raised silver chase edge",
+    "White Knight raised silver chase edge.001",
+    "White Knight raised silver chase edge.002",
+    "White Knight raised silver chase edge.003",
+    "White Knight raised swept plackart",
+    "White Knight recessed side fastening",
+    "White Knight recessed side fastening.001",
+    "White Knight recessed side fastening.002",
+    "White Knight recessed side fastening.003",
+    "White Knight swept keeled breastplate",
+    "Paladin38 body-fitted shoulder and underarm mail",
+    "White Knight continuous fitted waist undershirt",
+    "White Knight fitted mail and padded enclosure knight"
+  ],
+  "removed": [
+    "Paladin43 continuous anatomical back and flank cuirass",
+    "Paladin38 lower continued axillary gilt sweep -1",
+    "Paladin38 lower continued axillary gilt sweep 1"
+  ],
+  "covered_rear_lining": {
+    "adjusted_vertices": 662,
+    "minimum_radial_seat_cm": 0.85,
+    "shared_torso_skin": true,
+    "shoulder_opening_kept_flexible": true,
+    "body_mesh_unchanged": true
+  },
+  "joint": {
+    "upper_bottom_cm": 104.6,
+    "pelvis_fauld_top_cm": 112.0,
+    "bind_overlap_cm": 7.4,
+    "belt_height_cm": [
+      108.3,
+      111.3
+    ],
+    "hidden_sliding_tab_inset_cm": 1.6,
+    "lower_skin": "pelvis 1.0",
+    "upper_skin": "shared torso-only spine_02/03/04; concealed overlap eases to pelvis below belt"
+  },
+  "protected_parts_unchanged": true,
+  "armpit": {
+    "gold_facing_width_cm": 0.4,
+    "rolled_edge_radius_cm": 0.115,
+    "arm_bone_influence_removed_from_torso": true
+  }
+}

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Data/SLCombatStatRows.h>
+
 #include "CoreMinimal.h"
 #include "Equipments/SLEquipment.h"
 #include "SLShield.generated.h"
@@ -10,7 +12,22 @@ class SOULLIKEGAME_API ASLShield : public ASLEquipment
 {
 	GENERATED_BODY()
 	
+public:
+	ASLShield();
+
 protected:
+	virtual void BeginPlay() override;
+
+	// 방패 데이터 테이블과 사용할 행
+	UPROPERTY(EditDefaultsOnly, Category = "Equipment | Data")
+	FDataTableRowHandle StatData;
+
+	// 장비 등급
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Equipment | Data")
+	ESLEquipmentGrade Grade = ESLEquipmentGrade::Unspecified;
+
+protected:
+
 	// 검·방패 스타일의 전투 모드에서 사용할 장착 소켓
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	FName EquipSocketName;

@@ -10,14 +10,42 @@ class USLCombatComponent;
 ASLArmour::ASLArmour()
 {
 	// 기본 장비 메시와 루트를 방어구용 Skeletal Mesh 컴포넌트로 교체
-	if (USkeletalMeshComponent* SkeletalMesh = CreateDefaultSubobject<USkeletalMeshComponent>("ArmourMesh"))
+	if (USkeletalMeshComponent* SkeletalMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("ArmourMesh")))
 	{
 		// 부모가 생성한 기본 Static Mesh 컴포넌트 제거
 		Mesh->DestroyComponent();
-		
+
 		Mesh = SkeletalMesh;
 		RootComponent = SkeletalMesh;
 	}
+
+	// 방어구 데이터 테이블 로드
+	static ConstructorHelpers::FObjectFinder<UDataTable> ArmourTable(TEXT("/Game/_Game/Data/DT_ArmourStats.DT_ArmourStats"));
+
+	if (ArmourTable.Succeeded())
+	{
+		StatData.DataTable = ArmourTable.Object;
+	}
+}
+
+void ASLArmour::BeginPlay()
+{
+	// BP에서 선택한 방어구 데이터 조회
+	const FSLDefenceStatRow* Row = StatData.GetRow<FSLDefenceStatRow>(TEXT("ASLArmour::BeginPlay"));
+
+	if (Row)
+	{
+		// 기존 기본값을 데이터 테이블 값으로 교체
+		DefenseAmount = Row->DefenseAmount;
+		Grade = Row->Grade;
+	}
+	else
+	{
+		// 조회 실패 시 생성자·BP 기본값 유지
+		UE_LOG(LogTemp, Warning, TEXT("%s: 방어구 데이터 조회 실패. 기존 기본값 유지. RowName=%s"), *GetName(), *StatData.RowName.ToString());
+	}
+
+	Super::BeginPlay();
 }
 
 void ASLArmour::EquipItem()

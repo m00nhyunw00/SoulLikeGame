@@ -12,6 +12,23 @@
 
 void ASLWeapon::BeginPlay()
 {
+	// BP에서 선택한 행 조회
+	const FSLWeaponStatRow* Row = StatData.GetRow<FSLWeaponStatRow>(TEXT("ASLWeapon::BeginPlay"));
+
+	if (Row)
+	{
+		// 기존 기본값을 데이터 테이블 값으로 교체
+		BaseDamage = Row->BaseDamage;
+		Grade = Row->Grade;
+		DamageMultiplierMap = Row->DamageMultiplierMap;
+		StaminaCostMap = Row->StaminaCostMap;
+	}
+	else
+	{
+		// 조회 실패 시 생성자·BP 기본값 유지
+		UE_LOG(LogTemp, Warning, TEXT("%s: 무기 데이터 조회 실패. 기존 기본값 유지. RowName=%s"), *GetName(), *StatData.RowName.ToString());
+	}
+
 	Super::BeginPlay();
 
 	if (!Mesh)
@@ -25,32 +42,40 @@ void ASLWeapon::BeginPlay()
 	// 드롭 이후 이동 감쇠
 	Mesh->SetLinearDamping(0.2f);
 
-	// 질량 증가 비교 시 활성화: 자동 계산 질량의 2배
+	// 자동 계산 질량의 2배 적용
 	Mesh->SetMassScale(NAME_None, 2.f);
 }
 
 ASLWeapon::ASLWeapon()
 {
-	// 주·보조 무기의 타격 대상을 각각 검출할 컴포넌트 생성
-	WeaponCollision = CreateDefaultSubobject<USLWeaponCollisionComponent>("MainCollision");
-	SecondWeaponCollision = CreateDefaultSubobject<USLWeaponCollisionComponent>("SecondCollision");
+	// 주·보조 무기의 타격 판정 컴포넌트 생성
+	WeaponCollision = CreateDefaultSubobject<USLWeaponCollisionComponent>(TEXT("MainCollision"));
+	SecondWeaponCollision = CreateDefaultSubobject<USLWeaponCollisionComponent>(TEXT("SecondCollision"));
 
-	// 타격 알림을 무기의 데미지 처리 함수에 연결
+	// 타격 알림과 데미지 처리 함수 연결
 	WeaponCollision->OnHitActor.AddUObject(this, &ThisClass::OnHitActor);
 	SecondWeaponCollision->OnHitActor.AddUObject(this, &ThisClass::OnHitActor);
-	
-	// 공격 태그별 기본 스태미나 비용 설정
+
+	// 데이터 조회 실패 시 사용할 기본 스태미나 비용
 	StaminaCostMap.Add(SLGameplayTags::Character_Attack_Light, 7.f);
 	StaminaCostMap.Add(SLGameplayTags::Character_Attack_Running, 12.f);
 	StaminaCostMap.Add(SLGameplayTags::Character_Attack_Special, 15.f);
 	StaminaCostMap.Add(SLGameplayTags::Character_Attack_Heavy, 20.f);
-	
-	// 기본 데미지보다 강한 공격에 적용할 배율 등록
+
+	// 데이터 조회 실패 시 사용할 기본 데미지 배율
 	DamageMultiplierMap.Add(SLGameplayTags::Character_Attack_Heavy, 1.8f);
 	DamageMultiplierMap.Add(SLGameplayTags::Character_Attack_Running, 1.8f);
 	DamageMultiplierMap.Add(SLGameplayTags::Character_Attack_Special, 2.1f);
-	
-	// 무기 메시를 기준으로 소켓을 조회할 잔상 컴포넌트
+
+	// 무기 데이터 테이블 로드
+	static ConstructorHelpers::FObjectFinder<UDataTable> WeaponTable(TEXT("/Game/_Game/Data/DT_WeaponStats.DT_WeaponStats"));
+
+	if (WeaponTable.Succeeded())
+	{
+		StatData.DataTable = WeaponTable.Object;
+	}
+
+	// 무기 잔상 컴포넌트 생성
 	WeaponTrail = CreateDefaultSubobject<UParticleSystemComponent>(TEXT("WeaponTrail"));
 
 	WeaponTrail->SetupAttachment(Mesh);

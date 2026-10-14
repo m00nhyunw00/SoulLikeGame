@@ -10,8 +10,8 @@
   },
   "knight": {
     "file": "SKM_knight_03.fbx",
-    "vertices": 140749,
-    "triangles": 226710,
+    "vertices": 153383,
+    "triangles": 246542,
     "bones": 149,
     "fbx_root_node": "root",
     "weight_max_error": 5.2619725465774536e-08,

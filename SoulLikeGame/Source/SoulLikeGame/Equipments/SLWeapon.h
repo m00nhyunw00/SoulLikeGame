@@ -5,6 +5,7 @@
 #include "SLDefine.h"
 #include "Components/SLWeaponCollisionComponent.h"
 #include "Equipments/SLEquipment.h"
+#include "Data/SLCombatStatRows.h"
 #include "SLWeapon.generated.h"
 
 class USLMontageActionData;
@@ -68,6 +69,14 @@ protected:
 	
 // Data Section
 protected:
+	// 데이터 테이블과 사용할 행
+	UPROPERTY(EditDefaultsOnly, Category = "Equipment | Data")
+	FDataTableRowHandle StatData;
+
+	// 테이블에서 가져온 장비 등급
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Equipment | Data")
+	ESLEquipmentGrade Grade = ESLEquipmentGrade::Unspecified;
+
 	// 공격별 소모 스태미나 데이터
 	UPROPERTY(EditAnywhere)
 	TMap<FGameplayTag, float> StaminaCostMap;

@@ -4,6 +4,7 @@
 #include "SLDefine.h"
 #include "Components/ActorComponent.h"
 #include "Engine/Engine.h"
+#include "Data/SLCombatStatRows.h"
 #include "SLAttributeComponent.generated.h"
 
 DECLARE_MULTICAST_DELEGATE_TwoParams(FDelegateOnAttributeChanged, ESLAttributeType, float);
@@ -22,6 +23,11 @@ public:
 	// 체력 소진 시 사망 처리 구독자에게 알림
 	FOnDeath OnDeath;
 	
+protected:
+	// 소유 캐릭터에 적용할 스태미나 데이터
+	UPROPERTY(EditDefaultsOnly, Category = "Stamina | Data")
+	FDataTableRowHandle StaminaStatData;
+
 protected:
 	// 현재 스태미나
 	UPROPERTY(EditAnywhere, Category="Stamina")

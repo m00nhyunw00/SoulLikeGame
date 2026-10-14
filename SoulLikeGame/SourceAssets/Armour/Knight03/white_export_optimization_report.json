@@ -1299,6 +1299,308 @@
       "volume_relative_error": 0.0035514561251854815
     },
     {
+      "part": "pants",
+      "component": "l White Knight oblique cuisse overlap 0.001",
+      "triangles_before": 3380,
+      "triangles_after": 3380,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "l White Knight oblique cuisse overlap 1.001",
+      "triangles_before": 3380,
+      "triangles_after": 3380,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "l White Knight shield poleyn lame 0.001",
+      "triangles_before": 3568,
+      "triangles_after": 892,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.028561647981405258,
+      "volume_relative_error": 0.002220178418578578
+    },
+    {
+      "part": "pants",
+      "component": "l White Knight shield poleyn lame 1.001",
+      "triangles_before": 3568,
+      "triangles_after": 892,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.008769484236836433,
+      "volume_relative_error": 0.00848382046303664
+    },
+    {
+      "part": "pants",
+      "component": "l White Knight shield poleyn lame 2.001",
+      "triangles_before": 3568,
+      "triangles_after": 892,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.008052265271544456,
+      "volume_relative_error": 0.0036538736120854676
+    },
+    {
+      "part": "pants",
+      "component": "r White Knight oblique cuisse overlap 0.001",
+      "triangles_before": 3380,
+      "triangles_after": 3380,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "r White Knight oblique cuisse overlap 1.001",
+      "triangles_before": 3380,
+      "triangles_after": 3380,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "r White Knight shield poleyn lame 0.001",
+      "triangles_before": 3568,
+      "triangles_after": 3568,
+      "reduced": false,
+      "maximum_sample_surface_error_cm": 0.0,
+      "volume_relative_error": 0.0
+    },
+    {
+      "part": "pants",
+      "component": "r White Knight shield poleyn lame 1.001",
+      "triangles_before": 3568,
+      "triangles_after": 892,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.008779305964708328,
+      "volume_relative_error": 0.007161903513254186
+    },
+    {
+      "part": "pants",
+      "component": "r White Knight shield poleyn lame 2.001",
+      "triangles_before": 3568,
+      "triangles_after": 892,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.02245505340397358,
+      "volume_relative_error": 0.0048267796771647165
+    },
+    {
+      "part": "pants",
+      "component": "White Knight cuisse rolled lip.002",
+      "triangles_before": 1292,
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "White Knight cuisse rolled lip.003",
+      "triangles_before": 1292,
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "White Knight cuisse rolled lip.006",
+      "triangles_before": 1292,
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "White Knight cuisse rolled lip.007",
+      "triangles_before": 1292,
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "White Knight diagonal cuisse fine gilt lip.004",
+      "triangles_before": 1292,
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "White Knight diagonal cuisse fine gilt lip.005",
+      "triangles_before": 1292,
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "White Knight diagonal cuisse fine gilt lip.006",
+      "triangles_before": 1292,
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "White Knight diagonal cuisse fine gilt lip.007",
+      "triangles_before": 1292,
+      "triangles_after": 1292,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "White Knight poleyn rolled hem.006",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.020484598353505135,
+      "volume_relative_error": 0.015633083426350503
+    },
+    {
+      "part": "pants",
+      "component": "White Knight poleyn rolled hem.007",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.024365801364183426,
+      "volume_relative_error": 0.010975725750519638
+    },
+    {
+      "part": "pants",
+      "component": "White Knight poleyn rolled hem.008",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.02191101759672165,
+      "volume_relative_error": 0.007156096083399954
+    },
+    {
+      "part": "pants",
+      "component": "White Knight poleyn rolled hem.009",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.020487260073423386,
+      "volume_relative_error": 0.006009397469684541
+    },
+    {
+      "part": "pants",
+      "component": "White Knight poleyn rolled hem.010",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.02169312722980976,
+      "volume_relative_error": 0.010150246182709766
+    },
+    {
+      "part": "pants",
+      "component": "White Knight poleyn rolled hem.011",
+      "triangles_before": 1292,
+      "triangles_after": 322,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.021913135424256325,
+      "volume_relative_error": 0.0015623068915932015
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 l continuous wraparound cuisse.001",
+      "triangles_before": 35328,
+      "triangles_after": 35328,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 43 l posterior cuisse gilt sweep -1.001",
+      "triangles_before": 1296,
+      "triangles_after": 1296,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 43 l posterior cuisse gilt sweep 1.001",
+      "triangles_before": 1296,
+      "triangles_after": 1296,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 l cuisse knee flexion gilt rim.001",
+      "triangles_before": 2060,
+      "triangles_after": 2060,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 l cuisse upper gilt rim.001",
+      "triangles_before": 2060,
+      "triangles_after": 2060,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 l posterior forged spear relief.001",
+      "triangles_before": 2192,
+      "triangles_after": 548,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.005288512911647558,
+      "volume_relative_error": 0.006045498193965937
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 r continuous wraparound cuisse.001",
+      "triangles_before": 35328,
+      "triangles_after": 35328,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 43 r posterior cuisse gilt sweep -1.001",
+      "triangles_before": 1296,
+      "triangles_after": 1296,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 43 r posterior cuisse gilt sweep 1.001",
+      "triangles_before": 1296,
+      "triangles_after": 1296,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 r cuisse knee flexion gilt rim.001",
+      "triangles_before": 2060,
+      "triangles_after": 2060,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 r cuisse upper gilt rim.001",
+      "triangles_before": 2060,
+      "triangles_after": 2060,
+      "reduced": false,
+      "reason": "preserve continuous broad-plate shading grid"
+    },
+    {
+      "part": "pants",
+      "component": "Paladin43 r posterior forged spear relief.001",
+      "triangles_before": 2192,
+      "triangles_after": 548,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.0051899864338338375,
+      "volume_relative_error": 2.005111038838603e-05
+    },
+    {
       "part": "knight",
       "component": "l White Knight closed tapered rerebrace.001",
       "triangles_before": 7040,
@@ -1493,8 +1795,8 @@
       "triangles_before": 3476,
       "triangles_after": 868,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0069505940191447735,
-      "volume_relative_error": 0.011739272247015986
+      "maximum_sample_surface_error_cm": 0.007399231195449829,
+      "volume_relative_error": 0.004296185958446386
     },
     {
       "part": "knight",
@@ -1531,24 +1833,6 @@
       "reduced": false,
       "maximum_sample_surface_error_cm": 0.0,
       "volume_relative_error": 0.0
-    },
-    {
-      "part": "knight",
-      "component": "Paladin38 lower continued axillary gilt sweep -1.001",
-      "triangles_before": 2216,
-      "triangles_after": 554,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.008199619129300117,
-      "volume_relative_error": 0.00788959258344224
-    },
-    {
-      "part": "knight",
-      "component": "Paladin38 lower continued axillary gilt sweep 1.001",
-      "triangles_before": 2216,
-      "triangles_after": 554,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.01047602854669094,
-      "volume_relative_error": 0.005076364929078259
     },
     {
       "part": "knight",
@@ -2141,313 +2425,128 @@
     },
     {
       "part": "knight",
-      "component": "Paladin43 continuous anatomical back and flank cuirass.001",
-      "triangles_before": 53936,
-      "triangles_after": 53936,
+      "component": "Paladin44 upper articulated back and flank cuirass.001",
+      "triangles_before": 49296,
+      "triangles_after": 49296,
       "reduced": false,
       "reason": "preserve continuous broad-plate shading grid"
     },
     {
-      "part": "pants",
-      "component": "l White Knight oblique cuisse overlap 0.001",
-      "triangles_before": 3380,
-      "triangles_after": 3380,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight oblique cuisse overlap 1.001",
-      "triangles_before": 3380,
-      "triangles_after": 3380,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight shield poleyn lame 0.001",
-      "triangles_before": 3568,
-      "triangles_after": 892,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.028561647981405258,
-      "volume_relative_error": 0.002220178418578578
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight shield poleyn lame 1.001",
-      "triangles_before": 3568,
-      "triangles_after": 892,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.008769484236836433,
-      "volume_relative_error": 0.00848382046303664
-    },
-    {
-      "part": "pants",
-      "component": "l White Knight shield poleyn lame 2.001",
-      "triangles_before": 3568,
-      "triangles_after": 892,
-      "reduced": true,
-      "maximum_sample_surface_error_cm": 0.008052265271544456,
-      "volume_relative_error": 0.0036538736120854676
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight oblique cuisse overlap 0.001",
-      "triangles_before": 3380,
-      "triangles_after": 3380,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight oblique cuisse overlap 1.001",
-      "triangles_before": 3380,
-      "triangles_after": 3380,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "r White Knight shield poleyn lame 0.001",
-      "triangles_before": 3568,
-      "triangles_after": 3568,
+      "part": "knight",
+      "component": "Paladin44 pelvis mounted posterior fauld.001",
+      "triangles_before": 15656,
+      "triangles_after": 15656,
       "reduced": false,
       "maximum_sample_surface_error_cm": 0.0,
       "volume_relative_error": 0.0
     },
     {
-      "part": "pants",
-      "component": "r White Knight shield poleyn lame 1.001",
-      "triangles_before": 3568,
-      "triangles_after": 892,
+      "part": "knight",
+      "component": "Paladin44 upper divided gilt sweep -1.001",
+      "triangles_before": 1064,
+      "triangles_after": 266,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.008779305964708328,
-      "volume_relative_error": 0.007161903513254186
+      "maximum_sample_surface_error_cm": 0.008219528011977673,
+      "volume_relative_error": 0.023486219231387495
     },
     {
-      "part": "pants",
-      "component": "r White Knight shield poleyn lame 2.001",
-      "triangles_before": 3568,
-      "triangles_after": 892,
+      "part": "knight",
+      "component": "Paladin44 lower divided gilt sweep -1.001",
+      "triangles_before": 1086,
+      "triangles_after": 270,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.02245505340397358,
-      "volume_relative_error": 0.0048267796771647165
+      "maximum_sample_surface_error_cm": 0.005735060665756464,
+      "volume_relative_error": 0.016113782754963002
     },
     {
-      "part": "pants",
-      "component": "White Knight cuisse rolled lip.002",
-      "triangles_before": 1292,
-      "triangles_after": 1292,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "White Knight cuisse rolled lip.003",
-      "triangles_before": 1292,
-      "triangles_after": 1292,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "White Knight cuisse rolled lip.006",
-      "triangles_before": 1292,
-      "triangles_after": 1292,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "White Knight cuisse rolled lip.007",
-      "triangles_before": 1292,
-      "triangles_after": 1292,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "White Knight diagonal cuisse fine gilt lip.004",
-      "triangles_before": 1292,
-      "triangles_after": 1292,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "White Knight diagonal cuisse fine gilt lip.005",
-      "triangles_before": 1292,
-      "triangles_after": 1292,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "White Knight diagonal cuisse fine gilt lip.006",
-      "triangles_before": 1292,
-      "triangles_after": 1292,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "White Knight diagonal cuisse fine gilt lip.007",
-      "triangles_before": 1292,
-      "triangles_after": 1292,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "White Knight poleyn rolled hem.006",
-      "triangles_before": 1292,
-      "triangles_after": 322,
+      "part": "knight",
+      "component": "Paladin44 upper divided gilt sweep  1.001",
+      "triangles_before": 1064,
+      "triangles_after": 266,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.020484598353505135,
-      "volume_relative_error": 0.015633083426350503
+      "maximum_sample_surface_error_cm": 0.008908470161259174,
+      "volume_relative_error": 0.019361645888034573
     },
     {
-      "part": "pants",
-      "component": "White Knight poleyn rolled hem.007",
-      "triangles_before": 1292,
-      "triangles_after": 322,
+      "part": "knight",
+      "component": "Paladin44 lower divided gilt sweep  1.001",
+      "triangles_before": 1088,
+      "triangles_after": 272,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.024365801364183426,
-      "volume_relative_error": 0.010975725750519638
+      "maximum_sample_surface_error_cm": 0.005981324706226587,
+      "volume_relative_error": 0.009861716195847081
     },
     {
-      "part": "pants",
-      "component": "White Knight poleyn rolled hem.008",
-      "triangles_before": 1292,
-      "triangles_after": 322,
+      "part": "knight",
+      "component": "Paladin44 continuous rear waist leather belt.001",
+      "triangles_before": 6520,
+      "triangles_after": 1630,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.02191101759672165,
-      "volume_relative_error": 0.007156096083399954
+      "maximum_sample_surface_error_cm": 0.005815007723867893,
+      "volume_relative_error": 0.0010837425562300051
     },
     {
-      "part": "pants",
-      "component": "White Knight poleyn rolled hem.009",
-      "triangles_before": 1292,
-      "triangles_after": 322,
+      "part": "knight",
+      "component": "Paladin44 rear belt matching stitched welt.002",
+      "triangles_before": 1736,
+      "triangles_after": 780,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.020487260073423386,
-      "volume_relative_error": 0.006009397469684541
+      "maximum_sample_surface_error_cm": 0.0029700009617954493,
+      "volume_relative_error": 0.004841612700807518
     },
     {
-      "part": "pants",
-      "component": "White Knight poleyn rolled hem.010",
-      "triangles_before": 1292,
-      "triangles_after": 322,
+      "part": "knight",
+      "component": "Paladin44 rear belt matching stitched welt.003",
+      "triangles_before": 1736,
+      "triangles_after": 780,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.02169312722980976,
-      "volume_relative_error": 0.010150246182709766
+      "maximum_sample_surface_error_cm": 0.0027445899322628975,
+      "volume_relative_error": 0.000820037445057209
     },
     {
-      "part": "pants",
-      "component": "White Knight poleyn rolled hem.011",
-      "triangles_before": 1292,
-      "triangles_after": 322,
+      "part": "knight",
+      "component": "Paladin44 seated posterior fauld gold roll.001",
+      "triangles_before": 3216,
+      "triangles_after": 804,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.021913135424256325,
-      "volume_relative_error": 0.0015623068915932015
+      "maximum_sample_surface_error_cm": 0.016647038981318474,
+      "volume_relative_error": 0.0063041856421024445
     },
     {
-      "part": "pants",
-      "component": "Paladin43 l continuous wraparound cuisse.001",
-      "triangles_before": 35328,
-      "triangles_after": 35328,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 43 l posterior cuisse gilt sweep -1.001",
-      "triangles_before": 1296,
-      "triangles_after": 1296,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 43 l posterior cuisse gilt sweep 1.001",
-      "triangles_before": 1296,
-      "triangles_after": 1296,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 l cuisse knee flexion gilt rim.001",
-      "triangles_before": 2060,
-      "triangles_after": 2060,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 l cuisse upper gilt rim.001",
-      "triangles_before": 2060,
-      "triangles_after": 2060,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 l posterior forged spear relief.001",
-      "triangles_before": 2192,
-      "triangles_after": 548,
+      "part": "knight",
+      "component": "Paladin44 smooth armhole seated gold facing -1.001",
+      "triangles_before": 1676,
+      "triangles_after": 754,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.005288512911647558,
-      "volume_relative_error": 0.006045498193965937
+      "maximum_sample_surface_error_cm": 0.0053471764549613,
+      "volume_relative_error": 0.008909877156159873
     },
     {
-      "part": "pants",
-      "component": "Paladin43 r continuous wraparound cuisse.001",
-      "triangles_before": 35328,
-      "triangles_after": 35328,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 43 r posterior cuisse gilt sweep -1.001",
-      "triangles_before": 1296,
-      "triangles_after": 1296,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 43 r posterior cuisse gilt sweep 1.001",
-      "triangles_before": 1296,
-      "triangles_after": 1296,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 r cuisse knee flexion gilt rim.001",
-      "triangles_before": 2060,
-      "triangles_after": 2060,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 r cuisse upper gilt rim.001",
-      "triangles_before": 2060,
-      "triangles_after": 2060,
-      "reduced": false,
-      "reason": "preserve continuous broad-plate shading grid"
-    },
-    {
-      "part": "pants",
-      "component": "Paladin43 r posterior forged spear relief.001",
-      "triangles_before": 2192,
-      "triangles_after": 548,
+      "part": "knight",
+      "component": "Paladin44 rounded armhole gold return -1.001",
+      "triangles_before": 2576,
+      "triangles_after": 1674,
       "reduced": true,
-      "maximum_sample_surface_error_cm": 0.0051899864338338375,
-      "volume_relative_error": 2.005111038838603e-05
+      "maximum_sample_surface_error_cm": 0.021526513621211052,
+      "volume_relative_error": 0.010855047601806667
+    },
+    {
+      "part": "knight",
+      "component": "Paladin44 smooth armhole seated gold facing 1.001",
+      "triangles_before": 1676,
+      "triangles_after": 754,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.004405736457556486,
+      "volume_relative_error": 0.01937947051940414
+    },
+    {
+      "part": "knight",
+      "component": "Paladin44 rounded armhole gold return 1.001",
+      "triangles_before": 2576,
+      "triangles_after": 1674,
+      "reduced": true,
+      "maximum_sample_surface_error_cm": 0.020523210987448692,
+      "volume_relative_error": 0.0019298028108343246
     }
   ]
 }
