@@ -137,3 +137,12 @@ void USLAttributeComponent::RegenerateStaminaHandler()
 		ToggleStaminaRegeneration(false);
 	}
 }
+
+void USLAttributeComponent::ResetForRespawn()
+{
+	ToggleStaminaRegeneration(false);
+	BaseHealth = MaxHealth;
+	BaseStamina = MaxStamina;
+	BroadcastAttributeChanged(ESLAttributeType::Health);
+	BroadcastAttributeChanged(ESLAttributeType::Stamina);
+}

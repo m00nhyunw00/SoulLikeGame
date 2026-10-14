@@ -60,6 +60,9 @@ public:
 	// 사망 상태를 제외한 현재 상태 태그 초기화
 	void ClearState();
 
+	// 부활 시에만 사망 상태와 이전 행동의 지연 콜백 해제
+	void ResetForRespawn();
+
 	// 컨테이너에 현재 상태와 정확히 같은 태그가 있는지 확인
 	bool IsCurrentStateEqualToAny(const FGameplayTagContainer& TagsToCheck) const;
 };

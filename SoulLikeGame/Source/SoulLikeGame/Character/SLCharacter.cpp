@@ -34,6 +34,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "PhysicsEngine/ConstraintInstance.h"
 #include "Sound/SoundCue.h"
+#include "Player/SLPlayerController.h"
 
 ASLCharacter::ASLCharacter()
 {
@@ -85,6 +86,9 @@ ASLCharacter::ASLCharacter()
 void ASLCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	InitialMeshRelativeTransform = GetMesh()->GetRelativeTransform();
+	InitialMeshCollisionProfile = GetMesh()->GetCollisionProfileName();
+	InitialCapsuleCollision = GetCapsuleComponent()->GetCollisionEnabled();
 
 	// 지정된 HUD 클래스로 위젯 인스턴스 생성
 	if (PlayerHUDWidgetClass)
@@ -212,7 +216,8 @@ float ASLCharacter::TakeDamage(float Damage, const FDamageEvent& DamageEvent, AC
     check(StateComponent)
 
     // 사망 처리 이후 중복 피격 방지
-    if (bDeathHandled)
+    const ASLPlayerController* PlayerController = Cast<ASLPlayerController>(GetController());
+    if (bDeathHandled || (PlayerController && PlayerController->IsRespawning()))
     {
         return 0.f;
     }
@@ -426,6 +431,12 @@ void ASLCharacter::OnDeath()
 		return;
 	}
 	bDeathHandled = true;
+	PotionInventoryComponent->DespawnPotion();
+	AttributeComponent->ToggleStaminaRegeneration(false);
+	if (TargetingComponent->IsLockOn())
+	{
+		TargetingComponent->ToggleLockOn();
+	}
 
 	// 래그돌 전환 전 이동·몽타주 중단으로 기존 동작 제어 해제
 	GetCharacterMovement()->StopMovementImmediately();
@@ -440,10 +451,12 @@ void ASLCharacter::OnDeath()
 		Weapon->DeactivateCollision(EWeaponCollisionType::MainCollision);
 		Weapon->DeactivateCollision(EWeaponCollisionType::SecondCollision);
 
-		FTimerHandle DropWeaponTimerHandle;
+		Weapon->EndWeaponTrail();
+		DeathWeaponCollisionProfile = Weapon->Mesh->GetCollisionProfileName();
+		bDeathWeaponGravity = Weapon->Mesh->IsGravityEnabled();
 
 		GetWorld()->GetTimerManager().SetTimer(
-			DropWeaponTimerHandle,
+			DeathWeaponDropTimer,
 			FTimerDelegate::CreateWeakLambda(Weapon, [Weapon]()
 			{
 				// 0.2초 뒤, 그 시점의 손 위치에서 분리
@@ -501,6 +514,64 @@ void ASLCharacter::OnDeath()
 		ApplyDeathImpulse();
 	}
 	bHasDeathHit = false;
+	if (ASLPlayerController* PlayerController = Cast<ASLPlayerController>(GetController()))
+	{
+		PlayerController->RequestRespawn();
+	}
+}
+
+void ASLCharacter::RespawnAt(const FTransform& SpawnTransform)
+{
+	GetWorldTimerManager().ClearTimer(DeathWeaponDropTimer);
+	GetWorldTimerManager().ClearTimer(KnockbackRecoveryTimer);
+	GetWorldTimerManager().ClearTimer(ComboResetTimerHandle);
+	ResetCombo();
+	StopAnimMontage();
+	PotionInventoryComponent->DespawnPotion();
+
+	// 래그돌을 해제하고 캡슐 기준의 원래 메시 위치·충돌 복원
+	USkeletalMeshComponent* CharacterMesh = GetMesh();
+	CharacterMesh->SetAllBodiesSimulatePhysics(false);
+	CharacterMesh->SetSimulatePhysics(false);
+	CharacterMesh->SetAllBodiesPhysicsBlendWeight(0.f);
+	CharacterMesh->SetConstraintProfileForAll(NAME_None, true);
+	CharacterMesh->AttachToComponent(GetCapsuleComponent(), FAttachmentTransformRules::KeepRelativeTransform);
+	CharacterMesh->SetRelativeTransform(InitialMeshRelativeTransform);
+	CharacterMesh->SetCollisionProfileName(InitialMeshCollisionProfile);
+	SetActorLocationAndRotation(SpawnTransform.GetLocation(), SpawnTransform.Rotator(), false, nullptr, ETeleportType::TeleportPhysics);
+	CharacterMesh->ResetAnimInstanceDynamics(ETeleportType::TeleportPhysics);
+
+	StateComponent->ResetForRespawn();
+	bDeathHandled = false;
+	bKnockbackRollLocked = false;
+	bHasDeathHit = false;
+	bEnabledIFrame = false;
+	bSprinting = false;
+	bFacingEnemy = false;
+	OpeningChest.Reset();
+	CombatComponent->SetBlockingEnabled(false);
+	if (USLAnimInstance* AnimInstance = Cast<USLAnimInstance>(CharacterMesh->GetAnimInstance()))
+	{
+		AnimInstance->UpdateBlocking(false);
+	}
+
+	// 새 장비를 생성하지 않고 사망 시 떨어뜨린 동일 무기를 다시 부착
+	if (ASLWeapon* Weapon = CombatComponent->GetMainWeapon(); IsValid(Weapon))
+	{
+		Weapon->Mesh->SetSimulatePhysics(false);
+		Weapon->Mesh->SetCollisionProfileName(DeathWeaponCollisionProfile);
+		Weapon->Mesh->SetEnableGravity(bDeathWeaponGravity);
+		Weapon->AttachToOwner(CombatComponent->IsCombatEnabled() ? Weapon->GetEquipSocketName() : Weapon->GetUnequipSocketName());
+	}
+
+	AttributeComponent->ResetForRespawn();
+	PotionInventoryComponent->SetPotionQuantity(3);
+	GetCapsuleComponent()->SetCollisionEnabled(InitialCapsuleCollision);
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->ClearAccumulatedForces();
+	ConsumeMovementInputVector();
+	GetCharacterMovement()->MaxWalkSpeed = NormalSpeed;
+	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 }
 
 void ASLCharacter::ApplyDeathImpulse()

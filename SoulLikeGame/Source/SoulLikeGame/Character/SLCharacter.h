@@ -232,6 +232,8 @@ public:
 	virtual float TakeDamage(float Damage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 	// 이동·몽타주 중단 후 래그돌 전환 및 마지막 타격 충격 적용
 	virtual void OnDeath();
+	// 동일 캐릭터와 장비를 유지하면서 사망 상태와 래그돌 복구
+	void RespawnAt(const FTransform& SpawnTransform);
 	// 지정 위치의 일반·방어 타격 사운드와 파티클 재생
 	void ImpactEffect(const FVector& Location, bool bBlocked);
 	// 지정 위치에 방패 타격 사운드와 파티클 재생
@@ -257,6 +259,12 @@ private:
 	bool bHasDeathHit = false;
 	// 사망 처리와 래그돌 충격의 중복 실행 방지
 	bool bDeathHandled = false;
+	FTransform InitialMeshRelativeTransform = FTransform::Identity;
+	FName InitialMeshCollisionProfile;
+	ECollisionEnabled::Type InitialCapsuleCollision = ECollisionEnabled::QueryAndPhysics;
+	FName DeathWeaponCollisionProfile;
+	bool bDeathWeaponGravity = false;
+	FTimerHandle DeathWeaponDropTimer;
 	
 	// 넉백으로 인한 구르기 차단 여부
 	bool bKnockbackRollLocked = false;

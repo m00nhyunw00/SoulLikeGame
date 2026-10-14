@@ -1,6 +1,7 @@
 #include "Components/SLStateComponent.h"
 
 #include "Kismet/KismetSystemLibrary.h"
+#include "Engine/LatentActionManager.h"
 
 USLStateComponent::USLStateComponent()
 {
@@ -61,4 +62,11 @@ void USLStateComponent::ClearState()
 bool USLStateComponent::IsCurrentStateEqualToAny(const FGameplayTagContainer& TagsToCheck) const
 {
 	return TagsToCheck.HasTagExact(CurrentState);
+}
+
+void USLStateComponent::ResetForRespawn()
+{
+	GetWorld()->GetLatentActionManager().RemoveActionsForObject(this);
+	CurrentState = FGameplayTag::EmptyTag;
+	bMovementInputEnabled = true;
 }

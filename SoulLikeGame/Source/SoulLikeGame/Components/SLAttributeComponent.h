@@ -105,6 +105,9 @@ public:
 	// 외부 회복량 반영 및 체력 변경 알림
 	void HealPlayer(float HealAmount);
 
+	// 장비 방어력을 유지하고 체력·스태미나를 최대치로 복구
+	void ResetForRespawn();
+
 private:
 	// 타이머 주기마다 실행할 스태미나 회복 처리
 	void RegenerateStaminaHandler();
