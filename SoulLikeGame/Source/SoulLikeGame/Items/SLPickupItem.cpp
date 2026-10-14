@@ -78,6 +78,7 @@ void ASLPickupItem::OnConstruction(const FTransform& Transform)
 	// 메시 교체 후 픽업 자체의 충돌과 물리 설정 적용
 	Mesh->SetSimulatePhysics(false);
 	Mesh->SetStaticMesh(DisplayMesh);
+	Mesh->SetRelativeScale3D(FVector(PickupScale));
 	Mesh->SetCollisionEnabled(DisplayMesh ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 	Mesh->SetSimulatePhysics(DisplayMesh && bSimulatePickupPhysics);
 }
