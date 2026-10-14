@@ -183,12 +183,12 @@ void ASLCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		EnhancedInputComponent->BindAction(LeftTargetAction, ETriggerEvent::Started, this, &ThisClass::LeftTarget);
 		EnhancedInputComponent->BindAction(RightTargetAction, ETriggerEvent::Started, this, &ThisClass::RightTarget);
 		
-		// 입력 발생 중 방어 진입, 입력 종료 시 방어 해제
+		// Hold 기준 시간 이상 누르면 방어 유지, 해제 시 방어 종료
 		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Triggered, this, &ThisClass::Blocking);
 		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Completed, this, &ThisClass::BlockingEnd);
 		
-		// 입력 시작 시 패링 동작 요청
-		EnhancedInputComponent->BindAction(ParryAction, ETriggerEvent::Started, this, &ThisClass::Parrying);
+		// 구르기와 같은 방식으로 Hold 완료 전에 놓으면 패링
+		EnhancedInputComponent->BindAction(BlockAction, ETriggerEvent::Canceled, this, &ThisClass::Parrying);
 
 		// 포션 마시기
 		EnhancedInputComponent->BindAction(ConsumeAction, ETriggerEvent::Started, this, &ThisClass::Consume);

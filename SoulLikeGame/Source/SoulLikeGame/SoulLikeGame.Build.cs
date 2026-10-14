@@ -24,11 +24,12 @@ public class SoulLikeGame : ModuleRules
 				"GameplayTags",		// 게임플레이 태그 시스템
 				"AnimGraphRuntime",	// CalculateDirection 등 런타임 애니메이션 유틸리티
 				"NavigationSystem",	// 내비게이션 기반 경로 탐색과 이동 지점 조회
-				"Niagara"			// Niagara 이펙트 제어
+				"Niagara",			// Niagara 이펙트 제어
+				"UMG"				// HUD 및 플레이 방법 위젯
 			});
 
 		// 이 모듈의 내부 구현에서만 사용할 비공개 의존성
-		PrivateDependencyModuleNames.AddRange(new string[] { });
+		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
 
 		// Slate UI 사용 시 활성화
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });

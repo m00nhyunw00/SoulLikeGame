@@ -83,11 +83,11 @@ private:
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	UInputAction* RightTargetAction;
 	
-	// 방어 모드 입력
+	// 짧게 누르면 패링, 길게 누르면 방어하는 공통 입력
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	UInputAction* BlockAction;
 	
-	// 패링 입력
+	// 기존 BP 호환용 참조; 실제 패링 입력은 BlockAction에서 처리
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	UInputAction* ParryAction;
 	
