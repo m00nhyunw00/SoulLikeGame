@@ -352,6 +352,7 @@ void ASLPlayerController::ClosePlayGuide()
 
 void ASLPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	ClearAudioListenerAttenuationOverride();
 	RemoveStartFade();
 	if (IsValid(StartMenuWidget)) StartMenuWidget->RemoveFromParent();
 	StartMenuWidget = nullptr;
@@ -369,6 +370,11 @@ void ASLPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 void ASLPlayerController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
+	// 거리별 음량은 캐릭터 위치를 따르고 소리 방향은 기본 카메라 기준 유지
+	if (IsLocalController() && IsValid(InPawn))
+	{
+		SetAudioListenerAttenuationOverride(InPawn->GetRootComponent(), FVector::ZeroVector);
+	}
 	// 시작 메뉴 이후 스폰은 BeginPlay보다 Possess가 늦으므로 Pawn 지정 후 HUD 연결
 	if (ASLCharacter* PlayerCharacter = Cast<ASLCharacter>(InPawn)) PlayerCharacter->CreatePlayerHUD();
 	if (!bHasRespawnPoint && IsValid(InPawn))
@@ -377,6 +383,12 @@ void ASLPlayerController::OnPossess(APawn* InPawn)
 		RespawnTransform = FTransform(InPawn->GetActorRotation(), InPawn->GetActorLocation());
 		bHasRespawnPoint = true;
 	}
+}
+
+void ASLPlayerController::OnUnPossess()
+{
+	ClearAudioListenerAttenuationOverride();
+	Super::OnUnPossess();
 }
 
 void ASLPlayerController::SetRespawnCheckpoint(const FTransform& CheckpointTransform)

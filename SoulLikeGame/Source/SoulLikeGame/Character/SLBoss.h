@@ -37,6 +37,11 @@ protected:
 public:
 	virtual void SeeTarget(AActor* InTargetActor) override;
 	virtual void ResetEncounter() override;
+	bool IsEncounterActive() const { return bEncounterActive; }
+
+private:
+	// 배경음악 에셋 유무와 독립적인 보스 전투 상태
+	bool bEncounterActive = false;
 
 protected:
 	virtual void BeginPlay() override;

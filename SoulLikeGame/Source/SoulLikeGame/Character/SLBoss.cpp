@@ -9,7 +9,8 @@ void ASLBoss::SeeTarget(AActor* InTargetActor)
 	// 유효한 타깃 감지 알림을 받으면 보스 체력바 표시
 	if (IsValid(InTargetActor))
 	{
-		BossHealthBarWidget->SetVisibility(ESlateVisibility::Visible);
+		bEncounterActive = true;
+		if (IsValid(BossHealthBarWidget)) BossHealthBarWidget->SetVisibility(ESlateVisibility::Visible);
 	}
 	
 	// 타깃 감지 알림 시 배경음악을 최초 한 번만 생성하고 페이드인
@@ -27,6 +28,7 @@ void ASLBoss::SeeTarget(AActor* InTargetActor)
 void ASLBoss::ResetEncounter()
 {
 	Super::ResetEncounter();
+	bEncounterActive = false;
 	if (IsValid(BossHealthBarWidget)) BossHealthBarWidget->SetVisibility(ESlateVisibility::Hidden);
 	if (IsValid(BossMusic)) BossMusic->FadeOut(0.5f, 0.f);
 	BossMusic = nullptr;
@@ -61,6 +63,7 @@ void ASLBoss::BeginPlay()
 
 void ASLBoss::OnDeath()
 {
+	bEncounterActive = false;
 	// 기본 적의 사망 처리 후 화면의 보스 체력바 숨김
 	Super::OnDeath();
 

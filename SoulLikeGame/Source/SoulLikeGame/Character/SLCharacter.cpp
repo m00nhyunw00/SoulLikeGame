@@ -132,10 +132,8 @@ void ASLCharacter::BeginPlay()
 			Armour->EquipItem();
 		}
 	}
-	if (bUseStartingLoadout)
-	{
-		PotionInventoryComponent->SetPotionQuantity(StartingLoadout.PotionQuantity);
-	}
+	// 일반 플레이는 포션 3개, 보스전은 선택 난이도의 시작 수량 적용
+	PotionInventoryComponent->SetPotionQuantity(bUseStartingLoadout ? StartingLoadout.PotionQuantity : 3);
 	CreatePlayerHUD();
 }
 
@@ -1146,12 +1144,37 @@ void ASLCharacter::Consume()
 {
 	check(StateComponent)
 
-	if (CanDrinkPotion())
+	if (!CanDrinkPotion() || !IsValid(DrinkingMontage)) return;
+
+	const ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
+	if (CombatComponent->IsCombatEnabled() && IsValid(Weapon) && Weapon->GetCombatType() != ECombatType::MeleeFists)
 	{
-		// 음용 상태와 애니메이션 시작; 실제 소비·회복은 DrinkPotion에서 별도 처리
-		StateComponent->SetState(SLGameplayTags::Character_State_DrinkingPotion);
-		PlayAnimMontage(DrinkingMontage);
+		UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
+		UAnimMontage* UnequipMontage = Weapon->GetMontageForTag(SLGameplayTags::Character_Action_Unequip);
+		if (!IsValid(AnimInstance) || !IsValid(UnequipMontage)) return;
+
+		StateComponent->SetState(SLGameplayTags::Character_State_GeneralAction);
+		if (PlayAnimMontage(UnequipMontage) <= 0.f)
+		{
+			StateComponent->ClearState();
+			return;
+		}
+
+		// 무장 해제가 정상 종료된 경우에만 음용 연결, 피격·사망에 의한 중단은 취소
+		FOnMontageEnded OnUnequipEnded;
+		OnUnequipEnded.BindWeakLambda(this, [this](UAnimMontage* Montage, bool bInterrupted)
+		{
+			if (bInterrupted || IsDeath() || CombatComponent->IsCombatEnabled()) return;
+			if (StateComponent->GetCurrentState() == SLGameplayTags::Character_State_GeneralAction) StateComponent->ClearState();
+			Consume();
+		});
+		AnimInstance->Montage_SetEndDelegate(OnUnequipEnded, UnequipMontage);
+		return;
 	}
+
+	// 실제 수량 차감과 회복은 기존 음용 애니메이션의 Notify에서 처리
+	StateComponent->SetState(SLGameplayTags::Character_State_DrinkingPotion);
+	if (PlayAnimMontage(DrinkingMontage) <= 0.f) StateComponent->ClearState();
 }
 
 FGameplayTag ASLCharacter::GetAttackPerform() const
@@ -1376,10 +1399,6 @@ bool ASLCharacter::CanDrinkPotion() const
 	check(StateComponent)
 	check(PotionInventoryComponent)
 	check(CombatComponent)
-
-	// 무기를 집어넣었거나 별도 해제가 없는 주먹 상태에서만 음용 허용
-	const ASLWeapon* Weapon = CombatComponent->GetMainWeapon();
-	if (CombatComponent->IsCombatEnabled() && IsValid(Weapon) && Weapon->GetCombatType() != ECombatType::MeleeFists) return false;
 
 	// 포션 음용을 시작할 수 없는 행동·사망 상태 목록
 	FGameplayTagContainer CheckTags;

@@ -21,7 +21,7 @@ public:
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	int32 PotionQuantity = 10;
+	int32 PotionQuantity = 3;
 
 	// 포션 하나를 소비할 때 적용할 체력 회복량
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
