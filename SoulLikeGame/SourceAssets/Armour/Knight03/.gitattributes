@@ -1,4 +1,0 @@
-# Editable construction and exchange meshes use the repository's Git LFS workflow.
-*.blend filter=lfs diff=lfs merge=lfs -text
-*.fbx filter=lfs diff=lfs merge=lfs -text
-*.tga filter=lfs diff=lfs merge=lfs -text

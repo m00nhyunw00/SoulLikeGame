@@ -1,6 +1,0 @@
-{
-  "baseline_sha256": "833f634f014532cd40cf1febdff7a84c0a29c82a489809bd4c6bef079312ec8c",
-  "coordinate_tolerance_cm": 0.002,
-  "complete_weight_tolerance": 3.0618043793392846e-05,
-  "proof": "Existing opposite-side lining influences match revision43 at the same coordinate. Source vectors match; saved Unreal weights allow two 16-bit normalization steps."
-}
